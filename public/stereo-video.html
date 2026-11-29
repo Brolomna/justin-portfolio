@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<title>Stereo Video Player</title>
+<style>
+:root{color-scheme:dark;--bg:#070b12;--panel:#101925;--line:#263548;--muted:#91a1b5;--text:#edf4ff;--accent:#55e6bd;--cyan:#63caff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17334a 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,100%);margin:auto;padding:clamp(14px,3vw,30px)}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #3c7f82;border-radius:13px;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:20px;background:#102a30}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800}.brand h1{font-size:clamp(20px,4vw,28px);margin:1px 0 0;letter-spacing:-.04em}.back{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:13px}
+.panel{background:linear-gradient(145deg,#111d2a,#0b121c);border:1px solid var(--line);border-radius:20px;padding:clamp(13px,2.5vw,22px);box-shadow:0 18px 50px #0003}.upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.file-label{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#062019;padding:11px 16px;border-radius:12px;font-weight:800}.file-label input{display:none}.file-name{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.stage{margin-top:16px;background:#03060a;border:1px solid #263344;border-radius:16px;overflow:hidden;position:relative}.stage-head{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;color:var(--muted);font-size:12px;border-bottom:1px solid #202b38}.views{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#020407;align-items:stretch}.eye{min-width:0;position:relative;overflow:hidden;background:#05080d;aspect-ratio:9/16;max-height:min(68vh,720px)}.eye video{display:block;width:100%;height:100%;object-fit:contain;background:#05080d}.eye-label{position:absolute;top:9px;left:9px;font-size:10px;letter-spacing:.12em;color:#eaf4ff;background:#07111dcc;border:1px solid #ffffff24;padding:4px 7px;border-radius:6px;pointer-events:none}.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:22px;color:#8292a6;font-size:13px}.empty strong{display:block;color:#dce8f5;font-size:15px;margin-bottom:6px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #34475b;background:#172333;color:var(--text);padding:10px 14px;border-radius:11px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#062019;font-weight:800}.btn:disabled{opacity:.4;cursor:not-allowed}.timeline{display:flex;align-items:center;gap:10px;margin-top:14px}.timeline input{flex:1;min-width:0;accent-color:var(--accent)}.time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;min-width:82px;text-align:right}.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.control{background:#0b141f;border:1px solid #223144;border-radius:13px;padding:13px}.control label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#dce7f4;margin-bottom:9px}.control output{color:var(--accent);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--accent)}.control select{width:100%;background:#111e2c;color:var(--text);border:1px solid #33475c;border-radius:9px;padding:9px}.full{grid-column:1/-1}.hint{margin:15px 2px 0;color:var(--muted);font-size:12px}.hint strong{color:#dce8f5}.notice{margin-top:15px;border-left:3px solid #d8a85a;background:#241d12;color:#d8c7a5;padding:11px 13px;border-radius:0 10px 10px 0;font-size:12px}.footer{margin:18px 3px 0;color:#687b90;font-size:11px;text-align:center}
+@media(max-width:600px){.shell{padding:13px}.settings{grid-template-columns:1fr}.eye{aspect-ratio:1/1.48;max-height:52vh}.back{padding:8px 10px}.brand{gap:9px}.mark{width:36px;height:36px}.timeline{gap:7px}.time{min-width:72px;font-size:11px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+ <div class="brand"><div class="mark">3D</div><div><div class="eyebrow">STEREO LAB</div><h1>Stereo Video Player</h1></div></div>
+ <a class="back" href="./">← Portfolio</a>
+</header>
+<section class="panel">
+ <div class="upload">
+  <label class="file-label">＋ Choose video<input id="file" type="file" accept="video/*"></label>
+  <span class="file-name" id="fileName">Choose a video from your device</span>
+ </div>
+ <div class="stage">
+  <div class="stage-head"><span id="modeLabel">2D → offset stereo preview</span><span>LEFT EYE&nbsp; / &nbsp;RIGHT EYE</span></div>
+  <div class="views" id="views">
+   <div class="eye"><video id="left" playsinline preload="metadata"></video><span class="eye-label">LEFT</span><div class="empty" id="empty"><div><strong>Your video appears here</strong>Choose a video to start</div></div></div>
+   <div class="eye"><video id="right" playsinline preload="metadata"></video><span class="eye-label">RIGHT</span></div>
+  </div>
+ </div>
+ <div class="toolbar">
+  <button class="btn primary" id="play" disabled>▶ Play</button>
+  <button class="btn" id="restart" disabled>↺ Restart</button>
+  <button class="btn" id="mute" disabled>Sound: on</button>
+  <button class="btn" id="fullscreen">⛶ Fullscreen</button>
+ </div>
+ <div class="timeline"><span class="time" id="current">00:00</span><input id="seek" type="range" min="0" max="1000" value="0" disabled><span class="time" id="duration">00:00</span></div>
+ <div class="settings">
+  <div class="control"><label for="mode">Input mode</label><select id="mode"><option value="offset">2D video + fixed offset</option><option value="sbs">Existing side-by-side 3D video</option><option value="tb">Existing top/bottom 3D video</option></select></div>
+  <div class="control"><label for="fit">Video framing</label><select id="fit"><option value="contain">Fit entire frame</option><option value="cover">Fill each eye</option></select></div>
+  <div class="control"><label for="x">Horizontal offset <output id="xOut">14 px</output></label><input id="x" type="range" min="-60" max="60" step="1" value="14"></div>
+  <div class="control"><label for="y">Vertical offset <output id="yOut">0.6 px</output></label><input id="y" type="range" min="-20" max="20" step="0.1" value="0.6"></div>
+  <div class="control"><label for="scale">Offset scale <output id="scaleOut">1.0×</output></label><input id="scale" type="range" min="0.25" max="3" step="0.05" value="1"></div>
+  <div class="control"><label for="layout">Eye layout</label><select id="layout"><option value="side">Side by side</option><option value="stack">Top and bottom</option></select></div>
+  <div class="control full"><label><span>Viewing tip</span><span>Parallel-view stereo</span></label><div class="hint" style="margin:0">For side-by-side viewing, relax your focus and look through the two panels. Some viewers find cross-eyed viewing easier; this page does not force either method.</div></div>
+ </div>
+ <div class="notice"><strong>Depth note:</strong> In “2D video + fixed offset” mode, both eyes see the same frame with a small displacement. This gives a simple floating-plane effect, not object-by-object 3D depth. For real stereo depth, choose a video already encoded as side-by-side or top/bottom 3D.</div>
+ <p class="hint">Your video is processed locally in this browser. It is not uploaded to a server. Large files may use substantial memory.</p>
+</section>
+<p class="footer">Stereo Lab · Local playback · No account or upload required</p>
+</main>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const left=$('left'),right=$('right'),file=$('file'),play=$('play'),seek=$('seek');
+ let url=null,raf=0,seeking=false,muted=false;
+ const fmt=s=>{if(!Number.isFinite(s))return '00:00';const m=Math.floor(s/60),sec=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')};
+ function mode(){return $('mode').value}
+ function apply(){
+  const m=mode(),x=Number($('x').value)*Number($('scale').value),y=Number($('y').value)*Number($('scale').value);
+  $('xOut').textContent=$('x').value+' px';$('yOut').textContent=Number($('y').value).toFixed(1)+' px';$('scaleOut').textContent=Number($('scale').value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'×';
+  const fit=$('fit').value;
+  left.style.objectFit=fit;right.style.objectFit=fit;
+  left.style.transform='none';right.style.transform='none';
+  left.style.width=right.style.width='100%';left.style.height=right.style.height='100%';
+  if(m==='offset'){right.style.transform='translate('+x+'px,'+y+'px)';$('modeLabel').textContent='2D → offset stereo preview';}
+  else if(m==='sbs'){
+   // Both eye windows display one half of the original SBS frame.
+   left.style.width=right.style.width='200%';left.style.maxWidth=right.style.maxWidth='none';
+   left.style.transform='translateX(0)';right.style.transform='translateX(-50%)';
+   left.style.objectFit=right.style.objectFit='fill';
+   $('modeLabel').textContent='SBS source → left / right eye';
+  } else {
+   left.style.height=right.style.height='200%';left.style.maxHeight=right.style.maxHeight='none';
+   left.style.transform='translateY(0)';right.style.transform='translateY(-50%)';
+   left.style.objectFit=right.style.objectFit='fill';
+   $('modeLabel').textContent='Top / bottom source → left / right eye';
+  }
+  $('views').style.gridTemplateColumns=$('layout').value==='side'?'1fr 1fr':'1fr';
+  $('views').style.gridTemplateRows=$('layout').value==='side'?'1fr':'1fr 1fr';
+  document.querySelectorAll('.eye').forEach(el=>{el.style.aspectRatio=$('layout').value==='side'?'9/16':'16/9';el.style.maxHeight=$('layout').value==='side'?'min(68vh,720px)':'36vh'});
+ }
+ function sync(){if(!url)return;const d=left.duration;if(Number.isFinite(d)&&d>0){if(Math.abs(right.currentTime-left.currentTime)>.12)right.currentTime=left.currentTime;}if(!seeking){seek.value=String(Math.round((left.currentTime/d)*1000)||0);$('current').textContent=fmt(left.currentTime);$('duration').textContent=fmt(d)}if(!left.paused&&!left.ended)raf=requestAnimationFrame(sync)}
+ function stopSync(){if(raf)cancelAnimationFrame(raf);raf=0}
+ async function start(){if(!url)return;try{await Promise.all([left.play(),right.play()]);play.textContent='Ⅱ Pause';stopSync();raf=requestAnimationFrame(sync)}catch(e){play.textContent='▶ Play';}}
+ function pause(){left.pause();right.pause();stopSync();play.textContent='▶ Play'}
+ file.addEventListener('change',()=>{
+  const f=file.files&&file.files[0];if(!f)return;
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);
+  pause();left.src=url;right.src=url;left.load();right.load();
+  $('fileName').textContent=f.name;$('empty').hidden=true;
+  play.disabled=false;$('restart').disabled=false;$('mute').disabled=false;seek.disabled=false;
+  left.muted=false;right.muted=true;muted=false;$('mute').textContent='Sound: on';
+  left.addEventListener('loadedmetadata',function ready(){left.removeEventListener('loadedmetadata',ready);right.currentTime=0;$('duration').textContent=fmt(left.duration);seek.value=0;apply();});
+ });
+ left.addEventListener('play',()=>{if(right.paused)right.play().catch(()=>{});if(!raf)raf=requestAnimationFrame(sync)});
+ left.addEventListener('pause',()=>{if(!left.ended&&!right.paused)right.pause();stopSync();});
+ left.addEventListener('seeked',()=>{if(Math.abs(right.currentTime-left.currentTime)>.04)right.currentTime=left.currentTime});
+ left.addEventListener('ended',()=>{pause()});
+ play.addEventListener('click',()=>left.paused?start():pause());
+ $('restart').addEventListener('click',()=>{left.currentTime=0;right.currentTime=0;start()});
+ $('mute').addEventListener('click',()=>{muted=!muted;left.muted=muted;right.muted=true;$('mute').textContent='Sound: '+(muted?'off':'on')});
+ seek.addEventListener('input',()=>{seeking=true;$('current').textContent=fmt(Number(seek.value)/1000*left.duration)});
+ seek.addEventListener('change',()=>{const t=Number(seek.value)/1000*left.duration;left.currentTime=t;right.currentTime=t;seeking=false});
+ ['x','y','scale','mode','fit','layout'].forEach(id=>$(id).addEventListener('input',apply));
+ $('fullscreen').addEventListener('click',async()=>{const stage=document.querySelector('.stage');try{if(!document.fullscreenElement)await stage.requestFullscreen();else await document.exitFullscreen()}catch(e){}});
+ apply();
+ window.addEventListener('pagehide',()=>{pause();if(url)URL.revokeObjectURL(url)});
+})();
+</script>
+</body>
+</html>
