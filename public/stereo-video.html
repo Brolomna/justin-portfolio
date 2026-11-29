@@ -42,7 +42,7 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,1
  <div class="timeline"><span class="time" id="current">00:00</span><input id="seek" type="range" min="0" max="1000" value="0" disabled><span class="time" id="duration">00:00</span></div>
  <div class="settings">
   <div class="control"><label for="mode">Input mode</label><select id="mode"><option value="offset">2D video + fixed offset</option><option value="sbs">Existing side-by-side 3D video</option><option value="tb">Existing top/bottom 3D video</option></select></div>
-  <div class="control"><label for="fit">Video framing</label><select id="fit"><option value="contain">Fit entire frame</option><option value="cover">Fill / crop</option><option value="fill">Stretch to fill</option></select></div>
+  <div class="control"><label for="fit">Video framing</label><select id="fit"><option value="contain">Fit entire frame</option><option value="cover">Fill / crop · Center</option><option value="cover-top">Fill · Top</option><option value="cover-bottom">Fill · Bottom</option><option value="cover-left">Fill · Left</option><option value="cover-right">Fill · Right</option><option value="fill">Stretch to fill</option></select></div>
   <div class="control"><label for="x">Horizontal offset <output id="xOut">14 px</output></label><input id="x" type="range" min="-60" max="60" step="1" value="14"></div>
   <div class="control"><label for="y">Vertical offset <output id="yOut">0.6 px</output></label><input id="y" type="range" min="-20" max="20" step="0.1" value="0.6"></div>
   <div class="control"><label for="scale">Offset scale <output id="scaleOut">1.0×</output></label><input id="scale" type="range" min="0.25" max="3" step="0.05" value="1"></div>
@@ -65,8 +65,11 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,1
   const m=mode(),x=Number($('x').value)*Number($('scale').value),y=Number($('y').value)*Number($('scale').value);
   $('xOut').textContent=$('x').value+' px';$('yOut').textContent=Number($('y').value).toFixed(1)+' px';$('scaleOut').textContent=Number($('scale').value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'×';
   const fit=$('fit').value;
-  left.style.objectFit=fit;right.style.objectFit=fit;
-  const fitNames={contain:'Fit',cover:'Fill / Crop',fill:'Stretch'};
+  const fitType=fit.startsWith('cover')?'cover':fit;
+  const fitPosition=fit==='cover-top'?'center top':fit==='cover-bottom'?'center bottom':fit==='cover-left'?'left center':fit==='cover-right'?'right center':'center center';
+  left.style.objectFit=fitType;right.style.objectFit=fitType;
+  left.style.objectPosition=fitPosition;right.style.objectPosition=fitPosition;
+  const fitNames={contain:'Fit',cover:'Fill · Center','cover-top':'Fill · Top','cover-bottom':'Fill · Bottom','cover-left':'Fill · Left','cover-right':'Fill · Right',fill:'Stretch'};
   const fsFit=$('fsFit');if(fsFit){fsFit.textContent='View: '+fitNames[fit];fsFit.setAttribute('aria-label','Current framing '+fitNames[fit]+'. Tap to change framing.');}
   left.style.transform='none';right.style.transform='none';
   left.style.width=right.style.width='100%';left.style.height=right.style.height='100%';
@@ -148,7 +151,7 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,1
  $('fullscreenLandscape').addEventListener('click',()=>enterFullscreen('landscape'));
  $('fsExit').addEventListener('click',()=>document.exitFullscreen().catch(()=>{}));
  $('fsPlay').addEventListener('click',()=>left.paused?start():pause());
- const fitCycle=['contain','cover','fill'];
+ const fitCycle=['contain','cover','cover-top','cover-bottom','cover-left','cover-right','fill'];
  $('fsFit').addEventListener('click',()=>{const current=fitCycle.indexOf($('fit').value);$('fit').value=fitCycle[(current+1)%fitCycle.length];apply();});
  document.addEventListener('fullscreenchange',()=>{const stage=document.querySelector('.stage');if(!document.fullscreenElement){stage.classList.remove('portrait-mode','landscape-mode');if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock()}catch(e){}}}else{apply()}});
  left.addEventListener('play',()=>{$('fsPlay').textContent='Ⅱ Pause'});left.addEventListener('pause',()=>{$('fsPlay').textContent='▶ Play'});
