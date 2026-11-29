@@ -70,7 +70,19 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,1
   const fsFit=$('fsFit');if(fsFit){fsFit.textContent='View: '+fitNames[fit];fsFit.setAttribute('aria-label','Current framing '+fitNames[fit]+'. Tap to change framing.');}
   left.style.transform='none';right.style.transform='none';
   left.style.width=right.style.width='100%';left.style.height=right.style.height='100%';
-  if(m==='offset'){right.style.transform='translate('+x+'px,'+y+'px)';$('modeLabel').textContent='2D → offset stereo preview';}
+  if(m==='offset'){
+   // Split the parallax evenly between both eyes, then overscan slightly
+   // so the translated frames never expose a black strip at the center seam.
+   const dx=x/2,dy=y/2;
+   const vw=document.querySelector('.eye')?.clientWidth||540;
+   const vh=document.querySelector('.eye')?.clientHeight||900;
+   const overscan=Math.max(1,Math.abs(dx)/vw*2,Math.abs(dy)/vh*2);
+   const zoom=1+overscan;
+   left.style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')';
+   right.style.transform='translate('+(-dx)+'px,'+(-dy)+'px) scale('+zoom+')';
+   left.style.transformOrigin=right.style.transformOrigin='center center';
+   $('modeLabel').textContent='2D → offset stereo preview';
+  }
   else if(m==='sbs'){
    // Both eye windows display one half of the original SBS frame.
    left.style.width=right.style.width='200%';left.style.maxWidth=right.style.maxWidth='none';
