@@ -99,7 +99,25 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,1
   $('views').style.gridTemplateRows=$('layout').value==='side'?'1fr':'1fr 1fr';
   document.querySelectorAll('.eye').forEach(el=>{el.style.aspectRatio=$('layout').value==='side'?'9/16':'16/9';el.style.maxHeight=$('layout').value==='side'?'min(68vh,720px)':'36vh'});
  }
- function sync(){if(!url)return;const d=left.duration;if(Number.isFinite(d)&&d>0){if(Math.abs(right.currentTime-left.currentTime)>.12)right.currentTime=left.currentTime;}if(!seeking){seek.value=String(Math.round((left.currentTime/d)*1000)||0);$('current').textContent=fmt(left.currentTime);$('duration').textContent=fmt(d)}if(!left.paused&&!left.ended)raf=requestAnimationFrame(sync)}
+ function sync(){
+  if(!url)return;
+  const d=left.duration;
+  if(Number.isFinite(d)&&d>0){
+   // The left decoder is the master clock. Recover the right decoder if
+   // Android/browser buffering pauses it independently.
+   if(!left.paused&&!left.ended&&right.paused&&right.readyState>=2){
+    right.play().catch(()=>{});
+   }
+   if(right.readyState>=2&&Math.abs(right.currentTime-left.currentTime)>.075){
+    try{right.currentTime=left.currentTime}catch(e){}
+   }
+  }
+  if(!seeking&&Number.isFinite(d)&&d>0){
+   seek.value=String(Math.round((left.currentTime/d)*1000)||0);
+   $('current').textContent=fmt(left.currentTime);$('duration').textContent=fmt(d);
+  }
+  if(!left.paused&&!left.ended)raf=requestAnimationFrame(sync);
+ }
  function stopSync(){if(raf)cancelAnimationFrame(raf);raf=0}
  async function start(){if(!url)return;try{await Promise.all([left.play(),right.play()]);play.textContent='Ⅱ Pause';stopSync();raf=requestAnimationFrame(sync)}catch(e){play.textContent='▶ Play';}}
  function pause(){left.pause();right.pause();stopSync();play.textContent='▶ Play'}
@@ -113,7 +131,10 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,1
   left.addEventListener('loadedmetadata',function ready(){left.removeEventListener('loadedmetadata',ready);right.currentTime=0;$('duration').textContent=fmt(left.duration);seek.value=0;apply();});
  });
  left.addEventListener('play',()=>{if(right.paused)right.play().catch(()=>{});if(!raf)raf=requestAnimationFrame(sync)});
- left.addEventListener('pause',()=>{if(!left.ended&&!right.paused)right.pause();stopSync();});
+ left.addEventListener('pause',()=>{if(!left.ended&&!right.paused)right.pause();stopSync()});
+ right.addEventListener('waiting',()=>{if(!left.paused&&!left.ended){setTimeout(()=>{if(!left.paused&&right.paused)right.play().catch(()=>{})},120)}});
+ right.addEventListener('stalled',()=>{if(!left.paused&&!left.ended){right.load();right.currentTime=left.currentTime;right.play().catch(()=>{})}});
+ right.addEventListener('playing',()=>{if(!raf&&!left.paused)raf=requestAnimationFrame(sync)});
  left.addEventListener('seeked',()=>{if(Math.abs(right.currentTime-left.currentTime)>.04)right.currentTime=left.currentTime});
  left.addEventListener('ended',()=>{pause()});
  play.addEventListener('click',()=>left.paused?start():pause());
