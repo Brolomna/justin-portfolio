@@ -133,7 +133,7 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,1
  left.addEventListener('play',()=>{if(right.paused)right.play().catch(()=>{});if(!raf)raf=requestAnimationFrame(sync)});
  left.addEventListener('pause',()=>{if(!left.ended&&!right.paused)right.pause();stopSync()});
  right.addEventListener('waiting',()=>{if(!left.paused&&!left.ended){setTimeout(()=>{if(!left.paused&&right.paused)right.play().catch(()=>{})},120)}});
- right.addEventListener('stalled',()=>{if(!left.paused&&!left.ended){right.load();right.currentTime=left.currentTime;right.play().catch(()=>{})}});
+ right.addEventListener('stalled',()=>{if(!left.paused&&!left.ended){try{right.currentTime=left.currentTime}catch(e){}right.play().catch(()=>{})}});
  right.addEventListener('playing',()=>{if(!raf&&!left.paused)raf=requestAnimationFrame(sync)});
  left.addEventListener('seeked',()=>{if(Math.abs(right.currentTime-left.currentTime)>.04)right.currentTime=left.currentTime});
  left.addEventListener('ended',()=>{pause()});
