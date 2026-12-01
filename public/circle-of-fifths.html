@@ -79,6 +79,7 @@ const progressions=[
 {name:'Jazz turnaround',roman:'Imaj7 – vi7 – ii7 – V7',degrees:[0,5,1,4],type:'jazz'},
 {name:'Jazz ii–V–I',roman:'ii7 – V7 – Imaj7',degrees:[1,4,0],type:'jazz'},
 {name:'Minor jazz cadence',roman:'iiø7 – V7 – i6',degrees:[1,4,0],type:'minor-jazz'},
+{name:'12-bar blues',roman:'I7 ×4 · IV7 ×2 · I7 ×2 · V7 · IV7 · I7 · V7',degrees:[0,0,0,0,3,3,0,0,4,3,0,4],type:'dominant'},
 {name:'Bossa nova',roman:'Imaj7 – vi7 – ii7 – V7',degrees:[0,5,1,4],type:'jazz'},
 {name:'Blues colour',roman:'I7 – IV7 – I7 – V7',degrees:[0,3,0,4],type:'dominant'}
 ];
@@ -92,7 +93,7 @@ function progressionChord(d,type){
  if(type==='dominant')return [root,root+4,root+7,root+10];
  return seventhFormulas[seventhQualities[mk][d]].map(x=>root+x);
 }
-function progressionName(p){return p.degrees.map(d=>pitch(progressionChord(d,p.type)[0])+(p.type==='triad'?triadQualities[mode][d]==='min'?'m':triadQualities[mode][d]==='dim'?'dim':'':p.type==='dominant'?'7':p.type==='minor-jazz'&&d===0?'m6':seventhQualities[mode][d])).join(' · ')}
+function progressionName(p){return p.degrees.map(d=>{const q=p.type==='triad'?triadQualities[mode][d]==='min'?'m':triadQualities[mode][d]==='dim'?'dim':'':p.type==='dominant'?'7':(p.type==='minor'||p.type==='minor-jazz')&&d===4?'7':p.type==='minor-jazz'&&d===0?'m6':seventhQualities[mode][d];return pitch(progressionChord(d,p.type)[0])+q}).join(' · ')}
 async function playProgression(p){for(const d of p.degrees){await play(progressionChord(d,p.type));await new Promise(r=>setTimeout(r,820))}}
 function renderProgressions(){
  $('progressions').innerHTML=progressions.map((p,i)=>'<div class="progression"><strong>'+p.name+'</strong><div class="roman">'+p.roman+'</div><div class="chord-names">'+progressionName(p)+'</div><button class="primary" data-progression="'+i+'">▶ Play progression</button></div>').join('');
@@ -176,7 +177,7 @@ function chordDiagram(shape){
  // nut and fret lines
  for(let i=0;i<6;i++){let x=x0+i*xGap;svg+='<line x1="'+x+'" y1="'+y0+'" x2="'+x+'" y2="'+(y0+4*yGap)+'" stroke="#aab5d0" stroke-width="'+(i===0||i===5?1.5:1)+'"/>'}
  for(let j=0;j<=4;j++){let y=y0+j*yGap;svg+='<line x1="'+x0+'" y1="'+y+'" x2="'+(x0+5*xGap)+'" y2="'+y+'" stroke="'+(j===0?'#eef2ff':'#65749a')+'" stroke-width="'+(j===0?3:1)+'"/>'}
- for(let i=0;i<6;i++){let fr=shape.frets[i],finger=shape.fingers[i];if(fr>0&&fr<=4){let x=x0+i*xGap,y=y0+(fr-.5)*yGap;svg+='<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="#8b6bd6" stroke="#d9c2ff" stroke-width="1"/><text x="'+x+'" y="'+(y+3)+'" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">'+(finger||'•')+'</text>'}}
+ const barreSeen=new Set();for(let i=0;i<6;i++){let fr=shape.frets[i],finger=shape.fingers[i];if(fr>0&&fr<=4&&finger){let group=[];for(let j=0;j<6;j++)if(shape.frets[j]===fr&&shape.fingers[j]===finger)group.push(j);let key=fr+'-'+finger;if(group.length>1&&!barreSeen.has(key)){barreSeen.add(key);let x1=x0+group[0]*xGap,x2=x0+group[group.length-1]*xGap,y=y0+(fr-.5)*yGap;svg+='<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#8b6bd6" stroke-width="14" stroke-linecap="round"/>'}}}for(let i=0;i<6;i++){let fr=shape.frets[i],finger=shape.fingers[i];if(fr>0&&fr<=4){let x=x0+i*xGap,y=y0+(fr-.5)*yGap;svg+='<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="#8b6bd6" stroke="#d9c2ff" stroke-width="1"/><text x="'+x+'" y="'+(y+3)+'" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">'+(finger||'•')+'</text>'}}
  for(let j=1;j<=4;j++)svg+='<text x="120" y="'+(y0+(j-.5)*yGap+3)+'" fill="#aab5d0" font-size="7">'+j+'</text>';
  svg+='</svg>';return svg;
 }
