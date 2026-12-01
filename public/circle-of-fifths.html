@@ -35,7 +35,33 @@ function pitch(n){return names[((n%12)+12)%12]}
 function tonicMidi(k){return keyMidi[k]||60}
 function scaleFor(k,m){let root=tonicMidi(k)+(m==='minor'?-3:0),ints=m==='minor'?minorIntervals:majorIntervals;return ints.map(x=>root+x)}
 function chordNotes(root,type){let map={maj6:[0,4,7,9],min6:[0,3,7,9],dom7:[0,4,7,10],maj7:[0,4,7,11],min7:[0,3,7,10],m7b5:[0,3,6,10]};return map[type].map(x=>root+x)}
-function play(freqs,duration=.42){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=window.audioCtx||(window.audioCtx=new Ctx());ctx.resume();freqs.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*Math.pow(2,(f-69)/12);g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.012);o.stop(ctx.currentTime+duration+.04)})}
+function play(freqs,duration=2.25){
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+ const ctx=window.audioCtx||(window.audioCtx=new Ctx());ctx.resume();
+ const now=ctx.currentTime,spread=freqs.length>1?0.042:0;
+ freqs.forEach((f,i)=>{
+  const start=now+i*spread,base=440*Math.pow(2,(f-69)/12);
+  const body=ctx.createGain(),filter=ctx.createBiquadFilter();
+  filter.type='lowpass';filter.frequency.setValueAtTime(2600,start);filter.frequency.exponentialRampToValueAtTime(850,start+0.35);filter.Q.value=0.55;
+  body.gain.setValueAtTime(0.0001,start);body.gain.exponentialRampToValueAtTime(0.105,start+0.012);
+  body.gain.exponentialRampToValueAtTime(0.038,start+0.22);
+  body.gain.setValueAtTime(0.038,start+Math.max(0.25,duration*0.48));
+  body.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  filter.connect(body);body.connect(ctx.destination);
+  [[1,1],[2,0.28],[3,0.10]].forEach(([partial,level])=>{
+   const osc=ctx.createOscillator(),g=ctx.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(base*partial,start);
+   g.gain.value=level;osc.connect(g);g.connect(filter);
+   osc.start(start);osc.stop(start+duration+0.03);
+  });
+  // A tiny pick transient gives the attack a more acoustic, strummed character.
+  const noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*0.035),ctx.sampleRate),data=noiseBuffer.getChannelData(0);
+  for(let j=0;j<data.length;j++)data[j]=(Math.random()*2-1)*(1-j/data.length);
+  const noise=ctx.createBufferSource(),ng=ctx.createGain(),hp=ctx.createBiquadFilter();
+  noise.buffer=noiseBuffer;hp.type='highpass';hp.frequency.value=1800;ng.gain.setValueAtTime(0.018,start);ng.gain.exponentialRampToValueAtTime(0.0001,start+0.035);
+  noise.connect(hp);hp.connect(ng);ng.connect(filter);noise.start(start);noise.stop(start+0.04);
+ });
+}
 function seq(ns,d=.35){ns.forEach((n,i)=>setTimeout(()=>play([n],d),i*(d*1000+.06)))}
 function renderWheel(){let svg=$('wheel'),cx=220,cy=220,r=164;svg.innerHTML='<circle cx="220" cy="220" r="115" fill="#111a2d" stroke="#34415f"/><text x="220" y="211" class="center-label">CIRCLE</text><text x="220" y="229" class="center-label">OF FIFTHS</text>';keys.forEach((k,i)=>{let a=(-90+i*30)*Math.PI/180,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),rel=['A','E','B','F♯','C♯','G♯','D♯','B♭','F','C','G','D'][i];let g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','node'+(selected===k?' active':''));g.setAttribute('tabindex','0');g.innerHTML='<circle cx="'+x+'" cy="'+y+'" r="25"/><text x="'+x+'" y="'+(y+4)+'">'+(mode==='major'?k:rel)+'</text><text class="minor" x="'+x+'" y="'+(y+17)+'">'+(mode==='major'?rel+'m':'rel. maj')+'</text>';g.addEventListener('click',()=>{selected=k;update()});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){selected=k;update()}});svg.appendChild(g)})}
 function update(){renderWheel();let root=tonicMidi(selected),isMin=mode==='minor';let tonic=isMin?root-3:root,sc=scaleFor(selected,mode),roman=isMin?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°'];let chordset=isMin?minorChords:majorChords;$('keyName').textContent=isMin?pitch(root-3)+' minor':selected+' major';$('relative').textContent=isMin?'Relative major: '+selected:'Relative minor: '+pitch(root-3)+' minor';$('scaleNotes').innerHTML=sc.map((n,i)=>'<span>'+pitch(n)+'<small>'+['1','2','3','4','5','6','7'][i]+'</small></span>').join('');$('chords').innerHTML=roman.map((r,i)=>{let ns=chordset[i][1].map(x=>sc[i]+x);return '<div class="chord" data-i="'+i+'"><strong>'+r+' · '+pitch(sc[i])+(chordset[i][0]==='maj7'?'maj7':chordset[i][0]==='min7'?'m7':chordset[i][0]==='dom7'?'7':'m7♭5')+'</strong><small>'+ns.map(pitch).join(' · ')+'</small></div>'}).join('');document.querySelectorAll('.chord').forEach(el=>el.addEventListener('click',()=>{let i=+el.dataset.i;play(chordset[i][1].map(x=>sc[i]+x))}));}
