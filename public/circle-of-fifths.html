@@ -6,6 +6,67 @@
 <style>
 :root{color-scheme:dark;--bg:#0c1020;--panel:#151c31;--panel2:#1c2740;--ink:#eef2ff;--muted:#aab5d0;--accent:#a78bfa;--gold:#f4c76b;--line:#34415f;--green:#7dd3a7}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#29345a 0,#0c1020 48%);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1150px;margin:auto;padding:28px 18px 80px}h1,h2,h3{line-height:1.15}h1{font-size:clamp(2.2rem,6vw,4.2rem);margin:.25em 0}h2{font-size:1.7rem}p{color:var(--muted)}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800}.hero{padding:32px 0 22px}.panel{background:linear-gradient(145deg,#19223a,#11182a);border:1px solid var(--line);border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 18px 50px #0003}.layout{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(280px,.9fr);gap:18px}.circle-wrap{display:grid;place-items:center;min-height:360px}.circle-wrap svg{width:min(100%,500px);height:auto;overflow:visible}.node{cursor:pointer;outline:none}.wheel-sector{cursor:pointer;stroke:#7180a3;stroke-width:1.15;transition:fill .16s,stroke .16s}.wheel-sector.major{fill:#293858}.wheel-sector.minor{fill:#392f5c}.wheel-sector:hover,.wheel-sector:focus{stroke:var(--gold);stroke-width:3;outline:none}.wheel-sector.active{fill:#7256a8;stroke:#e3d4ff;stroke-width:2.5}.wheel-text{fill:#fff;text-anchor:middle;dominant-baseline:middle;font-weight:800;pointer-events:none}.wheel-text.major{font-size:17px}.wheel-text.minor{font-size:15px;fill:#d7c9ff}.center-label{fill:#dce4ff;text-anchor:middle;font-size:12px;font-weight:700}.ring-caption{fill:#aab5d0;text-anchor:middle;font-size:9px;letter-spacing:1px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pill,button,select{border:1px solid #485779;border-radius:999px;background:#202b45;color:var(--ink);padding:10px 14px;font:inherit;cursor:pointer}.pill.active,button.primary{background:#7656b5;border-color:#a78bfa}.pill:hover,button:hover{filter:brightness(1.18)}select{border-radius:12px}label{color:var(--muted);font-size:.9rem;display:grid;gap:5px}.detail-title{font-size:2.5rem;margin:4px 0}.chord-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.chord{background:#202b45;border:1px solid var(--line);border-radius:14px;padding:12px}.chord strong{display:block;font-size:1.2rem}.chord small{color:var(--muted)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--gold)}.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.steps span{background:#222e49;border-radius:10px;padding:10px 3px;text-align:center;font-weight:700}.steps small{display:block;color:var(--muted);font-weight:400}.fretboard{display:grid;gap:8px}.shape{border:1px solid var(--line);border-radius:14px;padding:12px;background:#202b45}.shape code{font-size:1.1rem;color:var(--gold)}.shape p{margin:5px 0 0}.shape-layout{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center}.chord-diagram{width:126px;max-width:100%;height:auto;display:block}.diagram-legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.78rem;margin-top:10px}.finger-key{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.finger-key span{background:#263653;border:1px solid #485779;border-radius:999px;padding:5px 9px;font-size:.8rem}.shape .muted{font-size:.8rem}.chord-group-title{grid-column:1/-1;color:var(--gold);font-weight:800;margin:8px 0 0}.chord{cursor:pointer}.chord:hover{border-color:var(--accent)}.viz-wrap{margin-top:16px;padding:14px;background:#111a2d;border:1px solid var(--line);border-radius:16px}.chord-viz{width:100%;max-width:560px;height:auto;display:block;margin:auto}.progression-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.progression{background:#202b45;border:1px solid var(--line);border-radius:14px;padding:14px}.progression strong{display:block}.progression .roman{color:var(--gold);font-weight:750}.progression .chord-names{color:var(--muted);font-size:.88rem;min-height:2.5em}.progression button{margin-top:8px}@media(max-width:420px){.shape-layout{grid-template-columns:112px 1fr}.chord-diagram{width:110px}}.note{border-left:3px solid var(--accent);padding:8px 14px;background:#1b2340;border-radius:0 12px 12px 0}.muted{font-size:.9rem;color:var(--muted)}footer{padding:30px 0;color:var(--muted);font-size:.85rem}@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:15px}.circle-wrap{min-height:300px}.steps{grid-template-columns:repeat(4,1fr)}}
+
+/* Harmony Lab visual refresh */
+:root{--bg:#090e1c;--panel:#131d32;--panel2:#1a2944;--ink:#f2f5ff;--muted:#a8b5d2;--accent:#ad91ff;--gold:#e9c77a;--line:#31415f}
+body{background:radial-gradient(ellipse at 50% -18%,#37436e 0,#111a30 36%,#090e1c 76%);letter-spacing:.005em}
+main{max-width:1220px;padding-top:clamp(20px,4vw,46px)}
+.hero{padding:26px 0 28px;max-width:820px}
+.hero h1{letter-spacing:-.055em;font-weight:800}
+.hero p{font-size:1.05rem;max-width:650px}
+.panel{background:linear-gradient(145deg,rgba(25,38,64,.96),rgba(14,22,39,.98));border:1px solid #344464;border-radius:24px;box-shadow:0 22px 65px #0004,inset 0 1px #ffffff08;padding:clamp(16px,2.3vw,24px)}
+.panel h2{letter-spacing:-.025em}
+button,.pill,select{transition:transform .16s ease,background .16s ease,border-color .16s ease,filter .16s ease}
+button:active,.pill:active{transform:scale(.98)}
+.chord-row{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}
+.chord-card{appearance:none;text-align:left;color:var(--ink);font:inherit;min-width:0;display:flex;flex-direction:column;gap:9px;padding:13px;background:linear-gradient(145deg,#253552,#1a2740);border:1px solid #3b4d70;border-radius:16px;cursor:pointer}
+.chord-card:hover{border-color:#b29aff;background:linear-gradient(145deg,#304267,#202e4b);transform:translateY(-2px)}
+.chord-card .card-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.chord-card .roman{font-size:.76rem;color:#c8b9f1;font-weight:750;letter-spacing:.04em}
+.chord-card strong{font-size:1.28rem;letter-spacing:-.025em}
+.chord-card .card-kind{font-size:.78rem;color:#d7c9ff}
+.chord-card .card-notes{font-size:.86rem;color:#d6def2;line-height:1.4}
+.chord-card .card-degrees{display:flex;flex-wrap:wrap;gap:5px}
+.chord-card .degree-chip{font-size:.72rem;color:#e4d9ff;background:#3a3157;border:1px solid #66538f;border-radius:7px;padding:2px 6px}
+.chord-card .listen-hint{font-size:.73rem;color:#a8b5d2;display:flex;align-items:center;gap:5px}
+.chord-group-title{grid-column:1/-1;color:#e9c77a;font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:13px 0 0;padding-bottom:7px;border-bottom:1px solid #34415f}
+.harmony-panel{overflow:hidden;position:relative}
+.harmony-panel:before{content:"";position:absolute;right:-100px;top:-140px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#8d72d522,transparent 70%);pointer-events:none}
+.harmony-header{position:relative;display:flex;justify-content:space-between;gap:15px;align-items:flex-start;flex-wrap:wrap}
+.harmony-search-wrap{position:relative;margin:18px 0 12px}
+.harmony-search{width:100%;padding:17px 18px;border:1px solid #53668d;border-radius:15px;background:#0d172a;color:#fff;font:600 1.04rem system-ui;outline:none;box-shadow:inset 0 2px 9px #0003}
+.harmony-search:focus{border-color:#b49cff;box-shadow:0 0 0 3px #a78bfa24}
+.harmony-search::placeholder{color:#8290ae}
+.search-hint{font-size:.79rem;color:var(--muted);margin:7px 2px 0}
+.example-chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 19px}
+.example-chips button{font-size:.79rem;padding:7px 11px;background:#202d49;border-color:#3e5074}
+.chord-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);gap:14px;position:relative}
+.chord-result-main,.chord-explain{border:1px solid #344766;border-radius:18px;background:linear-gradient(145deg,#1b2a46,#121d32);padding:18px;min-width:0}
+.chord-result-title{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:13px}
+.chord-result-title h3{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.06em;margin:0}
+.chord-result-title span{color:#c6b6f3;font-size:.9rem;margin-bottom:6px}
+.chord-facts{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.chord-fact{padding:8px 11px;border-radius:10px;background:#263957;border:1px solid #465a7f;min-width:57px;text-align:center}
+.chord-fact b{display:block;font-size:1.05rem;color:#fff}
+.chord-fact small{display:block;color:#c2cde3;font-size:.68rem;margin-top:1px}
+.chord-result-notes{font-size:.9rem;color:#d6def2;line-height:1.6}
+.chord-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chord-actions button{border-radius:12px}
+.chord-explain h4{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:#e9c77a;margin:2px 0 7px}
+.chord-explain p{font-size:.9rem;margin:0 0 15px;color:#c1cce2}
+.chord-explain p:last-child{margin-bottom:0}
+.chord-error{padding:15px;border:1px solid #795c5a;border-radius:14px;background:#3a252c;color:#ffd7d0}
+.harmony-families{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px;margin-top:18px}
+.harmony-family{border:1px solid #344766;border-radius:13px;padding:11px;background:#17243c}
+.harmony-family b{display:block;font-size:.84rem;color:#e5d9ff;margin-bottom:4px}
+.harmony-family span{font-size:.75rem;color:#aab7d3;line-height:1.4}
+.harmony-foot{font-size:.78rem;color:#92a1bf;margin-top:14px}
+.viz-wrap{background:#101a2e;border-radius:16px;border-color:#344766}
+.progression{background:linear-gradient(145deg,#263653,#1a2740);border-color:#3b4e72}
+.progression:hover{border-color:#8f79cb}
+.shape{background:#1b2942}
+@media(max-width:700px){.chord-result{grid-template-columns:1fr}.chord-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.chord-row{grid-template-columns:1fr}.harmony-search{padding:14px}.chord-result-main,.chord-explain{padding:14px}}
 </style>
 </head>
 <body><main>
@@ -14,10 +75,21 @@
 <div class="panel"><div class="controls"><span class="eyebrow">Interactive wheel</span><button id="majorMode" class="pill active">Major keys</button><button id="minorMode" class="pill">Relative minors</button></div><div class="circle-wrap"><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="Clickable circle of fifths"></svg></div><p class="muted">Clockwise = up a perfect fifth (7 semitones). Counterclockwise = up a perfect fourth (5 semitones). The outer ring is major; the separate inner ring is relative minor. Each matching pair shares one slice. Click either ring to select it.</p></div>
 <div class="panel"><div class="eyebrow">Selected key</div><div class="detail-title" id="keyName">C major</div><p id="relative">Relative minor: A minor</p><div class="controls"><button id="playScale" class="primary">▶ Play scale</button><button id="playArpeggio">▶ Play I chord</button></div><h3>Scale notes</h3><div class="steps" id="scaleNotes"></div><h3 style="margin-top:24px">Chords in this scale</h3><div class="chord-row" id="chords"></div><p class="muted">Explore all seven diatonic triads and all seven diatonic seventh chords. Tap any chord to hear it.</p></div>
 </section>
-<section class="panel"><div class="eyebrow">Chord explorer</div><h2>Sixths, sevenths & inversions</h2><p>A sixth chord adds the scale's sixth above the root. A seventh chord adds a seventh above the root. Inversions change which chord tone is lowest; they do not change the chord's identity.</p><div class="controls">
-<label>Chord<select id="chordType"><option value="maj6">Major 6 (6)</option><option value="min6">Minor 6 (m6)</option><option value="dom7">Dominant 7 (7)</option><option value="maj7">Major 7 (maj7)</option><option value="min7">Minor 7 (m7)</option><option value="m7b5">Half-diminished (m7♭5)</option></select></label>
-<label>Inversion<select id="inversion"><option value="0">Root position</option><option value="1">1st inversion</option><option value="2">2nd inversion</option><option value="3">3rd inversion</option></select></label>
-</div><div id="chordInfo" class="note" style="margin-top:14px"></div><div class="viz-wrap"><div id="chordViz"></div></div><div class="controls" style="margin-top:14px"><button id="playCustom" class="primary">▶ Hear this voicing</button></div></section>
+<section class="panel harmony-panel" id="harmonyLibrary">
+<div class="harmony-header"><div><div class="eyebrow">Chord dictionary · intervals · ear training</div><h2>Harmony Library</h2><p>Look up a chord by its symbol. Hear the shape of its sound, see the notes and interval numbers, and understand what gives it its character.</p></div></div>
+<div class="harmony-search-wrap"><input id="chordSearch" class="harmony-search" type="search" autocomplete="off" spellcheck="false" value="Cmaj7" placeholder="Search any chord — e.g. F#m7b5, Bb7#9, Dsus4" aria-label="Search for a chord symbol"><div class="search-hint">Try a root + chord symbol. Examples: C · Am · F#m7b5 · Bb7#9 · Dsus4 · C6/9</div></div>
+<div class="example-chips" aria-label="Chord examples"><button type="button" data-chord-example="C">C</button><button type="button" data-chord-example="Am">Am</button><button type="button" data-chord-example="G7">G7</button><button type="button" data-chord-example="Cmaj7">Cmaj7</button><button type="button" data-chord-example="F#m7b5">F#m7♭5</button><button type="button" data-chord-example="Bb7#9">Bb7♯9</button><button type="button" data-chord-example="Dsus4">Dsus4</button><button type="button" data-chord-example="C6/9">C6/9</button></div>
+<div id="chordLookup" aria-live="polite"></div>
+<div class="harmony-families">
+<div class="harmony-family"><b>Triads</b><span>Major · minor · diminished · augmented · power</span></div>
+<div class="harmony-family"><b>Suspended & added</b><span>sus2 · sus4 · add9 · add11 · 6/9</span></div>
+<div class="harmony-family"><b>Seventh colours</b><span>7 · maj7 · m7 · m(maj7) · ø7 · dim7</span></div>
+<div class="harmony-family"><b>Extended harmony</b><span>9ths · 11ths · 13ths · major and minor extensions</span></div>
+<div class="harmony-family"><b>Altered dominants</b><span>♭5 · ♯5 · ♭9 · ♯9 · ♯11 · ♭13 · alt</span></div>
+<div class="harmony-family"><b>Slash chords</b><span>Inversions and alternate bass notes, e.g. C/E or G/B</span></div>
+</div>
+<div class="harmony-foot">Chord formulas show scale degrees from the root. Extended chords can be voiced with omitted tones on guitar; the library shows the full theoretical recipe.</div>
+</section>
 <section class="panel"><div class="eyebrow">Progression playground</div><h2>Try these chord progressions</h2><p class="muted">These examples transpose to the selected key. Press play to hear each progression on the acoustic-guitar samples.</p><div id="progressions" class="progression-grid"></div></section>
 <section class="layout"><div class="panel"><div class="eyebrow">Guitar starter shapes</div><h2>Try these on guitar</h2><div class="fretboard" id="guitarShapes"></div><p class="muted">Strings are shown low E to high e. x = don't play; 0 = open string. These are common open-position voicings.</p></div><div class="panel"><div class="eyebrow">How the circle helps</div><h2>Key relationships</h2><p><b>Adjacent keys</b> share many notes and often sound natural together. C and G differ by one note (F becomes F♯). C and F differ by one note (B becomes B♭).</p><p><b>Relative major/minor</b> share a key signature and all seven pitch classes: C major ↔ A minor, G major ↔ E minor, F major ↔ D minor.</p><p><b>Common progressions</b>: C–F–G–C (I–IV–V–I), C–Am–F–G (I–vi–IV–V), and Am–Dm–E7–Am (i–iv–V7–i, using harmonic minor's G♯).</p><div class="note">The circle contains all 12 pitch classes. Keep moving by fifths and you eventually return to the same pitch class after 12 steps. It has no further “edge.”</div></div></section>
 <section class="panel"><div class="eyebrow">The theory behind it</div><h2>Major vs natural minor chord quality</h2><div class="table-wrap"><table><thead><tr><th>Scale degree</th><th>C major</th><th>A natural minor</th></tr></thead><tbody><tr><td>I / i</td><td>Cmaj7</td><td>Am7</td></tr><tr><td>ii / ii°</td><td>Dm7</td><td>Bm7♭5</td></tr><tr><td>iii / III</td><td>Em7</td><td>Cmaj7</td></tr><tr><td>IV / iv</td><td>Fmaj7</td><td>Dm7</td></tr><tr><td>V / v</td><td>G7</td><td>Em7</td></tr><tr><td>vi / VI</td><td>Am7</td><td>Fmaj7</td></tr><tr><td>vii° / VII</td><td>Bm7♭5</td><td>G7</td></tr></tbody></table></div><p>In A minor, the common harmonic-minor variation raises G to G♯. That makes E major or E7 (E–G♯–B–D), a stronger dominant chord that pulls back to Am. This is why minor-key songs often use E7 even though natural A minor contains Em.</p><h3>What “sixth” and “seventh” mean</h3><p><b>C6</b> = C–E–G–A. <b>Am6</b> = A–C–E–F♯? Careful: the diatonic sixth of A minor is F natural, but a common jazz Am6 uses F♯. The exact sixth depends on the harmony and scale context. <b>Am7</b> = A–C–E–G. <b>Cmaj7</b> = C–E–G–B. <b>G7</b> = G–B–D–F.</p><p>For a four-note seventh chord, root position has the root in the bass; first inversion puts the third in the bass; second puts the fifth in the bass; third puts the seventh in the bass. A four-note sixth chord also has three inversions; as with seventh chords, the bass note determines the inversion.</p></section>
@@ -135,24 +207,112 @@ function update(){
  $('keyName').textContent=isMin?pitch(root-3)+' minor':selected+' major';
  $('relative').style.display=isMin?'none':'block';$('relative').textContent='Relative minor: '+pitch(root-3)+' minor';
  $('scaleNotes').innerHTML=sc.map((n,i)=>'<span>'+pitch(n)+'<small>'+['1','2','3','4','5','6','7'][i]+'</small></span>').join('');
- const roman=isMin?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°'];let html='<div class="chord-group-title">Triads · three notes</div>';
- sc.forEach((n,i)=>{let q=triadQualities[mk][i],ns=triadFormulas[mk][i].map(x=>n+x);html+='<div class="chord" data-notes="'+ns.join(',')+'"><strong>'+roman[i]+' · '+chordLabel(n,q)+'</strong><span class="quality">'+q.toUpperCase()+' TRIAD</span><small>'+ns.map(pitch).join(' · ')+'</small></div>'});
- html+='<div class="chord-group-title">Seventh chords · four notes</div>';
- sc.forEach((n,i)=>{let q=seventhQualities[mk][i],ns=seventhFormulas[q].map(x=>n+x);html+='<div class="chord" data-notes="'+ns.join(',')+'"><strong>'+roman[i]+' · '+chordLabel(n,q)+'</strong><span class="quality">'+q.toUpperCase()+'</span><small>'+ns.map(pitch).join(' · ')+'</small></div>'});
- $('chords').innerHTML=html;document.querySelectorAll('#chords .chord').forEach(el=>el.addEventListener('click',()=>play(el.dataset.notes.split(',').map(Number))));
+ const roman=isMin?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°'];let html='<div class="chord-group-title">Triads</div>';
+ sc.forEach((n,i)=>{let q=triadQualities[mk][i],ns=triadFormulas[mk][i].map(x=>n+x),formula=mk==='minor'?['1 · ♭3 · 5','1 · ♭3 · ♭5','1 · 3 · 5','1 · ♭3 · 5','1 · ♭3 · 5','1 · 3 · 5','1 · 3 · 5'][i]:['1 · 3 · 5','1 · ♭3 · 5','1 · ♭3 · 5','1 · 3 · 5','1 · 3 · 5','1 · ♭3 · 5','1 · ♭3 · ♭5'][i],kind={maj:'Major',min:'Minor',dim:'Diminished'}[q];html+='<button type="button" class="chord-card" data-notes="'+ns.join(',')+'"><span class="card-head"><span class="roman">'+roman[i]+'</span><strong>'+chordLabel(n,q)+'</strong><span class="card-kind">'+kind+'</span></span><span class="card-notes">'+ns.map(pitch).join(' · ')+'</span><span class="card-degrees">'+formula.split(' · ').map(x=>'<span class="degree-chip">'+x+'</span>').join('')+'</span><span class="listen-hint">▶ Listen to chord</span></button>'});
+ html+='<div class="chord-group-title">Seventh chords</div>';
+ sc.forEach((n,i)=>{let q=seventhQualities[mk][i],ns=seventhFormulas[q].map(x=>n+x),formula={maj7:'1 · 3 · 5 · 7',m7:'1 · ♭3 · 5 · ♭7','7':'1 · 3 · 5 · ♭7','m7♭5':'1 · ♭3 · ♭5 · ♭7'}[q],kind={maj7:'Major seventh',m7:'Minor seventh','7':'Dominant seventh','m7♭5':'Half-diminished'}[q];html+='<button type="button" class="chord-card" data-notes="'+ns.join(',')+'"><span class="card-head"><span class="roman">'+roman[i]+'</span><strong>'+chordLabel(n,q)+'</strong><span class="card-kind">'+kind+'</span></span><span class="card-notes">'+ns.map(pitch).join(' · ')+'</span><span class="card-degrees">'+formula.split(' · ').map(x=>'<span class="degree-chip">'+x+'</span>').join('')+'</span><span class="listen-hint">▶ Listen to chord</span></button>'});
+ $('chords').innerHTML=html;
+ document.querySelectorAll('#chords [data-notes]').forEach(el=>el.addEventListener('click',()=>play(el.dataset.notes.split(',').map(Number))));
  renderProgressions();
 }
 $('majorMode').onclick=()=>{mode='major';$('majorMode').classList.add('active');$('minorMode').classList.remove('active');update()};$('minorMode').onclick=()=>{mode='minor';$('minorMode').classList.add('active');$('majorMode').classList.remove('active');update()};
 $('playScale').onclick=()=>seq([...scaleFor(selected,mode),scaleFor(selected,mode)[0]+12]);$('playArpeggio').onclick=()=>play((mode==='minor'?[0,3,7,10]:[0,4,7,11]).map(x=>tonicMidi(selected)+(mode==='minor'?-3:0)+x));
-function custom(){
- let t=$('chordType').value,inv=+$('inversion').value,root=tonicMidi(selected)+(mode==='minor'?-3:0),ns=chordNotes(root,t),rotated=ns.slice(inv).concat(ns.slice(0,inv).map(n=>n+12));
- const formulas={maj6:'1 · 3 · 5 · 6',min6:'1 · ♭3 · 5 · 6',dom7:'1 · 3 · 5 · ♭7',maj7:'1 · 3 · 5 · 7',min7:'1 · ♭3 · 5 · ♭7',m7b5:'1 · ♭3 · ♭5 · ♭7'};
- $('chordInfo').innerHTML='<b>'+pitch(root)+' '+$('chordType').selectedOptions[0].text+'</b><br><b>Notes:</b> '+ns.map(pitch).join(' – ')+'<br><b>Intervals:</b> '+formulas[t]+'<br><b>Inversion:</b> '+['Root position','1st inversion','2nd inversion','3rd inversion'][inv];
- const items=ns.map((n,i)=>({note:pitch(n),degree:formulas[t].split(' · ')[i]}));
- $('chordViz').innerHTML='<svg class="chord-viz" viewBox="0 0 520 138" role="img" aria-label="Chord tones and intervals"><text x="12" y="18" fill="#aab5d0" font-size="11">CHORD TONES · ROOT TO TOP NOTE</text>'+items.map((v,i)=>'<rect x="'+(12+i*126)+'" y="34" width="112" height="76" rx="12" fill="#293858" stroke="#8b6bd6"/><text x="'+(68+i*126)+'" y="65" fill="#fff" text-anchor="middle" font-size="23" font-weight="800">'+v.note+'</text><text x="'+(68+i*126)+'" y="89" fill="#d7c9ff" text-anchor="middle" font-size="12">'+v.degree+'</text>').join('')+'</svg>';
- return rotated
+const chordDefinitions=[
+{type:'major',aliases:['','maj','major','M'],tokens:['1','3','5'],sound:'Bright, open and settled.',role:'The home-base sound of a major key. It often acts as the tonic, but also appears as the IV and V chords in major-key harmony.',how:'A major third gives this chord its bright quality. The perfect fifth stabilizes it.'},
+{type:'minor',aliases:['m','min','minor','-'],tokens:['1','♭3','5'],sound:'Warm, thoughtful and slightly darker.',role:'The tonic sound of a minor key, and a common colour chord in major keys.',how:'Lowering the third by one semitone changes the chord from major to minor. The fifth stays perfect.'},
+{type:'diminished',aliases:['dim','°','o'],tokens:['1','♭3','♭5'],sound:'Tense, unstable and suspenseful.',role:'Often works as a leading-tone chord, pulling strongly toward a chord a semitone above its root.',how:'It has a minor third and a flattened fifth, so the chord feels less settled than a major or minor triad.'},
+{type:'augmented',aliases:['aug','+'],tokens:['1','3','♯5'],sound:'Dreamlike, floating and unsettled.',role:'Often creates a rising or transitional pull between stable harmonies.',how:'It uses a major third and a raised fifth. The symmetrical spacing makes its destination feel open.'},
+{type:'suspended second',aliases:['sus2'],tokens:['1','2','5'],sound:'Open, airy and unresolved.',role:'Often colours a tonic chord, then resolves to major or minor by moving the second to the third.',how:'The second replaces the third. Because there is no third, the chord is neither clearly major nor minor.'},
+{type:'suspended fourth',aliases:['sus4','sus'],tokens:['1','4','5'],sound:'Open, expectant and slightly tense.',role:'Commonly resolves to the major chord on the same root, with the fourth moving down to the third.',how:'The fourth replaces the third. That missing third gives the chord its suspended quality.'},
+{type:'power chord',aliases:['5'],tokens:['1','5'],sound:'Strong, direct and neutral.',role:'Common in rock and heavier guitar music. It supports riffs without declaring major or minor.',how:'It contains only the root and fifth, leaving out the third that defines major or minor.'},
+{type:'major sixth',aliases:['6','maj6'],tokens:['1','3','5','6'],sound:'Warm, bright and gently nostalgic.',role:'A common tonic colour in jazz, pop and country. It can sound resolved without the leading pull of a major seventh.',how:'It adds the sixth to a major triad. The sixth gives extra colour while keeping the major-triad foundation.'},
+{type:'minor sixth',aliases:['m6','min6'],tokens:['1','♭3','5','6'],sound:'Mellow, intimate and subtly sophisticated.',role:'Often used as a minor tonic colour in jazz, film and song accompaniment.',how:'It combines a minor triad with a natural sixth. That natural sixth is a distinctive colour above the minor triad.'},
+{type:'dominant seventh',aliases:['7','dom7'],tokens:['1','3','5','♭7'],sound:'Bluesy, assertive and wanting to move.',role:'The classic V7 chord. It usually resolves to a tonic chord whose root is a perfect fourth higher (or a fifth lower).',how:'A major triad plus a flattened seventh creates tension. The third and seventh form a tritone that strongly guides the resolution.'},
+{type:'major seventh',aliases:['maj7','major7','Δ7','M7'],tokens:['1','3','5','7'],sound:'Smooth, glossy and spacious.',role:'Often used as a tonic colour in jazz, neo-soul, R&B and mellow pop.',how:'It combines a major triad with a natural seventh. Compared with a dominant seventh, its seventh is one semitone higher.'},
+{type:'minor seventh',aliases:['m7','min7','-7'],tokens:['1','♭3','5','♭7'],sound:'Soft, warm and relaxed.',role:'Common as the ii, iii and vi chords in major-key jazz and pop, and as a minor-key tonic colour.',how:'It combines a minor triad with a flattened seventh, giving a richer but less forceful sound than a dominant seventh.'},
+{type:'minor-major seventh',aliases:['mmaj7','m(maj7)','minmaj7','-maj7'],tokens:['1','♭3','5','7'],sound:'Moody, cinematic and mysterious.',role:'Often used on a minor tonic when the harmony wants both a minor quality and a strong major-seventh tension.',how:'It combines a minor triad with a natural seventh. The contrast between the minor third and major seventh is its signature colour.'},
+{type:'diminished seventh',aliases:['dim7','°7','o7'],tokens:['1','♭3','♭5','𝄫7'],sound:'Very tense, symmetrical and suspenseful.',role:'Often acts as a passing or leading-tone chord, resolving into a nearby major or minor harmony.',how:'It stacks three minor thirds. The seventh is diminished (often written as a double-flat seventh), giving the chord its symmetrical structure.'},
+{type:'half-diminished seventh',aliases:['m7b5','m7♭5','ø','ø7','halfdim','halfdiminished'],tokens:['1','♭3','♭5','♭7'],sound:'Restless, delicate and unresolved.',role:'A common iiø7 chord in minor-key jazz, usually moving toward a dominant chord and then the minor tonic.',how:'It is a diminished triad with a minor seventh. Unlike a fully diminished seventh, its seventh is not diminished.'},
+{type:'dominant seventh suspended',aliases:['7sus','7sus4'],tokens:['1','4','5','♭7'],sound:'Open but still restless.',role:'Often used as a dominant chord whose resolution is delayed, or as a colour chord in funk and gospel.',how:'The fourth replaces the third while the flattened seventh keeps the dominant pull.'},
+{type:'major ninth',aliases:['maj9','major9','Δ9','M9'],tokens:['1','3','5','7','9'],sound:'Lush, smooth and expansive.',role:'A rich tonic colour in jazz, R&B and soul; it can also soften a major chord progression.',how:'It adds a major seventh and a ninth above a major triad. The ninth is the second scale degree lifted into the next octave.'},
+{type:'minor ninth',aliases:['m9','min9','-9'],tokens:['1','♭3','5','♭7','9'],sound:'Deep, warm and atmospheric.',role:'Common on minor ii and minor tonic chords in jazz, neo-soul and cinematic harmony.',how:'It extends a minor seventh chord with a natural ninth, keeping the minor foundation while adding space.'},
+{type:'dominant ninth',aliases:['9','dom9'],tokens:['1','3','5','♭7','9'],sound:'Full, soulful and blues-inflected.',role:'A common V chord in blues, funk, soul and jazz. It usually resolves toward a tonic chord.',how:'It is a dominant seventh with an added ninth. The flattened seventh supplies the dominant tension; the ninth adds colour.'},
+{type:'major eleventh',aliases:['maj11','major11','Δ11'],tokens:['1','3','5','7','9','11'],sound:'Wide, floating and dense.',role:'A broad major-family colour, often voiced selectively so the third and eleventh do not clash.',how:'It extends a major seventh harmony by adding the ninth and eleventh. Guitar and keyboard voicings commonly omit or rearrange some tones.'},
+{type:'minor eleventh',aliases:['m11','min11','-11'],tokens:['1','♭3','5','♭7','9','11'],sound:'Rich, mellow and spacious.',role:'Common in modal jazz, neo-soul and long minor-key vamps.',how:'It extends a minor seventh chord with the ninth and eleventh, creating a broad minor colour.'},
+{type:'dominant eleventh',aliases:['11','dom11'],tokens:['1','3','5','♭7','9','11'],sound:'Big, suspended and strongly blues-coloured.',role:'A dominant extension often used in funk, blues and jazz; practical voicings may omit the fifth or third.',how:'It extends the dominant seventh with the ninth and eleventh. The third and eleventh can rub, so guitar voicings often leave one out.'},
+{type:'major thirteenth',aliases:['maj13','major13','Δ13'],tokens:['1','3','5','7','9','11','13'],sound:'Silky, rich and orchestral.',role:'A lush major tonic or colour sonority, usually voiced with selected tones rather than every note at once.',how:'It extends a major-seventh stack up to the thirteenth. The full formula is theoretical; players often omit notes to make a playable voicing.'},
+{type:'minor thirteenth',aliases:['m13','min13','-13'],tokens:['1','♭3','5','♭7','9','11','13'],sound:'Deep, luxurious and mellow.',role:'A broad minor colour in jazz and fusion, often used over a sustained minor harmony.',how:'It extends a minor seventh chord with the ninth, eleventh and thirteenth. A real voicing may select only the defining tones.'},
+{type:'dominant thirteenth',aliases:['13','dom13'],tokens:['1','3','5','♭7','9','11','13'],sound:'Rich, bright and full of dominant energy.',role:'A classic extended V chord in jazz, blues and funk, usually resolving toward its tonic.',how:'It stacks the dominant seventh with upper extensions through the thirteenth. On guitar, some upper notes are normally omitted or rearranged.'},
+{type:'added ninth',aliases:['add9','add2'],tokens:['1','3','5','9'],sound:'Bright, modern and open.',role:'Common in acoustic pop, indie and singer-songwriter harmony, often used on tonic or subdominant chords.',how:'It adds the ninth to a major triad without adding a seventh. That is why Cadd9 is not the same as C9.'},
+{type:'minor added ninth',aliases:['madd9','minadd9','madd2'],tokens:['1','♭3','5','9'],sound:'Dreamy, gentle and slightly wistful.',role:'A popular colour in indie, ambient and cinematic minor-key writing.',how:'It adds the ninth to a minor triad without adding a seventh.'},
+{type:'six-nine',aliases:['6/9'],tokens:['1','3','5','6','9'],sound:'Warm, relaxed and polished.',role:'Often used as a sophisticated major tonic colour in jazz, soul and bossa nova.',how:'It combines a major sixth and ninth with the major triad, but contains no seventh.'},
+{type:'dominant flat five',aliases:['7b5','7♭5'],tokens:['1','3','♭5','♭7'],sound:'Unsettled, sharp-edged and tense.',role:'An altered dominant colour that can pull strongly into a resolution chord.',how:'It changes the fifth of a dominant seventh down by a semitone while keeping the major third and flattened seventh.'},
+{type:'dominant sharp five',aliases:['7#5','7♯5','7+5'],tokens:['1','3','♯5','♭7'],sound:'Edgy, bright and unstable.',role:'An altered dominant, often used to intensify a cadence or create chromatic voice-leading.',how:'It raises the fifth of a dominant seventh, making the upper chord tones feel as though they want to move.'},
+{type:'dominant flat nine',aliases:['7b9','7♭9'],tokens:['1','3','5','♭7','♭9'],sound:'Dark, dramatic and strongly resolving.',role:'Common before a minor or major tonic in jazz and Latin harmony.',how:'It is a dominant seventh with a flattened ninth. The close semitone between the root and flat ninth adds bite.'},
+{type:'dominant sharp nine',aliases:['7#9','7♯9'],tokens:['1','3','5','♭7','♯9'],sound:'Gritty, bluesy and bold.',role:'A well-known blues and funk dominant colour, often called the Hendrix-type dominant sound.',how:'It combines a major third with a sharpened ninth (which sounds like a minor third in another octave), creating deliberate tension.'},
+{type:'dominant sharp eleven',aliases:['7#11','7♯11'],tokens:['1','3','5','♭7','9','♯11'],sound:'Bright, glassy and modern.',role:'A common jazz dominant colour, especially on a dominant chord that is not resolving immediately.',how:'It adds a raised eleventh to a dominant seventh, creating a distinctive Lydian-dominant colour.'},
+{type:'dominant flat thirteenth',aliases:['7b13','7♭13'],tokens:['1','3','5','♭7','♭13'],sound:'Dark, rich and dramatic.',role:'An altered dominant colour often used before a minor tonic.',how:'It lowers the thirteenth of a dominant seventh, creating a darker upper extension.'},
+{type:'altered dominant',aliases:['7alt','alt'],tokens:['1','3','♭5','♯5','♭7','♭9','♯9'],sound:'Highly tense, chromatic and urgent.',role:'Usually functions as a V chord that resolves to a tonic. The altered notes intensify the pull.',how:'The altered dominant uses altered fifths and ninths. A player chooses a practical subset of these colour tones when voicing it.'},
+{type:'dominant ninth sharp eleven',aliases:['9#11','9♯11'],tokens:['1','3','5','♭7','9','♯11'],sound:'Bright, floating and sophisticated.',role:'A jazz dominant colour, often used where the V chord has a more expansive sound.',how:'It combines the dominant seventh and ninth with a raised eleventh.'},
+{type:'dominant thirteenth flat nine',aliases:['13b9','13♭9'],tokens:['1','3','5','♭7','♭9','11','13'],sound:'Dark, exotic and highly tense.',role:'A colourful dominant chord that usually resolves into a tonic, often in minor-key jazz or Latin harmony.',how:'It pairs a dominant thirteenth with a flattened ninth, sharpening the chord’s forward motion.'},
+{type:'major seventh sharp five',aliases:['maj7#5','maj7♯5'],tokens:['1','3','♯5','7'],sound:'Luminous, unusual and floating.',role:'A major-family colour chord, often used as a passing sonority or tonic variation.',how:'It raises the fifth of a major seventh chord, changing the chord’s upper structure while retaining the major seventh.'}
+];
+const intervalInfo={
+'1':{semitones:0,degree:1,name:'Root'},'♭2':{semitones:1,degree:2,name:'Minor second'},'2':{semitones:2,degree:2,name:'Major second'},'♭3':{semitones:3,degree:3,name:'Minor third'},'3':{semitones:4,degree:3,name:'Major third'},'4':{semitones:5,degree:4,name:'Perfect fourth'},'♭5':{semitones:6,degree:5,name:'Diminished fifth'},'5':{semitones:7,degree:5,name:'Perfect fifth'},'♯5':{semitones:8,degree:5,name:'Augmented fifth'},'6':{semitones:9,degree:6,name:'Major sixth'},'♭7':{semitones:10,degree:7,name:'Minor seventh'},'7':{semitones:11,degree:7,name:'Major seventh'},'𝄫7':{semitones:9,degree:7,name:'Diminished seventh'},'♭9':{semitones:13,degree:9,name:'Minor ninth'},'9':{semitones:14,degree:9,name:'Major ninth'},'♯9':{semitones:15,degree:9,name:'Augmented ninth'},'11':{semitones:17,degree:11,name:'Perfect eleventh'},'♯11':{semitones:18,degree:11,name:'Augmented eleventh'},'♭13':{semitones:20,degree:13,name:'Minor thirteenth'},'13':{semitones:21,degree:13,name:'Major thirteenth'}
+};
+const naturalPitch={C:0,D:2,E:4,F:5,G:7,A:9,B:11},letterOrder=['C','D','E','F','G','A','B'];
+const notePc={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};
+function htmlSafe(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function spellNote(rootLetter,rootAcc,token,rootPc){
+ const info=intervalInfo[token],target=letterOrder[(letterOrder.indexOf(rootLetter)+(info.degree-1))%7],natural=naturalPitch[target],wanted=(rootPc+info.semitones)%12;
+ let diff=(wanted-natural+12)%12;if(diff>6)diff-=12;
+ const accidental=diff===0?'':diff===1?'#':diff===2?'##':diff===-1?'b':diff===-2?'bb':null;
+ if(accidental!==null)return target+accidental;
+ const flats=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+ const sharps=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+ return (rootAcc==='b'?flats:sharps)[wanted];
 }
-$('chordType').onchange=custom;$('inversion').onchange=custom;$('playCustom').onclick=()=>play(custom());
+function parseChordSymbol(raw){
+ const input=String(raw||'').trim().replace(/\s+/g,'').replace(/♯/g,'#').replace(/♭/g,'b').replace(/−/g,'-');
+ if(!input)return {error:'Enter a chord symbol to look up.'};
+ let chordPart=input,bassText='';
+ const slash=input.match(/^(.+)\/([A-Ga-g][#b]?)$/);
+ if(slash){chordPart=slash[1];bassText=slash[2][0].toUpperCase()+slash[2].slice(1)}
+ const rootMatch=chordPart.match(/^([A-Ga-g])([#b]?)(.*)$/);
+ if(!rootMatch)return {error:'Start with a note name from A to G, such as C, F# or Bb.'};
+ const rootLetter=rootMatch[1].toUpperCase(),rootAcc=rootMatch[2],root=rootLetter+rootAcc;
+ const rootPc=notePc[root];if(rootPc===undefined)return {error:'That root note is not recognised.'};
+ let suffix=rootMatch[3].replace(/[()]/g,'').replace(/,/g,'').replace(/Δ/g,'maj').replace(/ø7?/g,'m7b5').replace(/°7/g,'dim7').replace(/°/g,'dim');
+ const exact=suffix.toLowerCase();
+ let def=null;
+ for(const candidate of chordDefinitions){if(candidate.aliases.some(a=>a.toLowerCase()===exact)){def=candidate;break}}
+ if(!def && /^M(7|9|11|13)$/.test(suffix)){const ext=suffix.slice(1);def=chordDefinitions.find(x=>x.type==='major '+({7:'seventh',9:'ninth',11:'eleventh',13:'thirteenth'}[ext]))}
+ if(!def)return {error:'I don’t recognise “'+input+'” yet. Try Cmaj7, F#m7b5, Bb7#9, Dsus4 or C6/9.'};
+ if(bassText&&!notePc[bassText])return {error:'The slash bass needs a note name, such as C/E or G/B.'};
+ const intervals=def.tokens.map(token=>intervalInfo[token]);
+ const midiRoot=60+rootPc,notes=intervals.map(item=>midiRoot+item.semitones);
+ let bassMidi=null;
+ if(bassText){const bassPc=notePc[bassText];bassMidi=48+bassPc;notes.unshift(bassMidi)}
+ const spelledNotes=def.tokens.map(token=>spellNote(rootLetter,rootAcc,token,rootPc));
+ if(bassText)spelledNotes.unshift(bassText);
+ return {input,root,rootPc,rootLetter,rootAcc,bassText,def,notes,spelledNotes,intervals,formula: def.tokens.join(' · '),display:root+suffix+(bassText?'/'+bassText:'')};
+}
+function renderChordLookup(raw){
+ const result=parseChordSymbol(raw),target=$('chordLookup');
+ if(result.error){target.innerHTML='<div class="chord-error">'+htmlSafe(result.error)+'</div>';return}
+ const d=result.def,root=result.root,notes=result.spelledNotes,formula=result.formula;
+ const facts=d.tokens.map((token,i)=>'<div class="chord-fact"><b>'+token+'</b><small>'+intervalInfo[token].name+'</small></div>').join('');
+ const bassNote=result.bassText?'<p class="chord-result-notes"><b>Bass note:</b> '+htmlSafe(result.bassText)+' — this changes the lowest note and can create an inversion or slash-bass colour.</p>':'';
+ target.innerHTML='<div class="chord-result"><div class="chord-result-main"><div class="chord-result-title"><h3>'+htmlSafe(result.display)+'</h3><span>'+htmlSafe(d.type)+'</span></div><div class="chord-facts">'+facts+'</div><p class="chord-result-notes"><b>Notes:</b> '+htmlSafe(notes.join(' · '))+'</p><p class="chord-result-notes"><b>Formula:</b> '+htmlSafe(formula)+'</p>'+bassNote+'<div class="chord-actions"><button type="button" class="primary" id="playLookupChord">▶ Hear chord</button><button type="button" id="playLookupArpeggio">♫ Hear notes</button></div></div><aside class="chord-explain"><h4>How it sounds</h4><p>'+htmlSafe(d.sound)+'</p><h4>How it works</h4><p>'+htmlSafe(d.how)+'</p><h4>Where you’ll hear it</h4><p>'+htmlSafe(d.role)+'</p></aside></div>';
+ $('playLookupChord').onclick=()=>play(result.notes);
+ $('playLookupArpeggio').onclick=async()=>{for(const n of result.notes){await play([n]);await new Promise(resolve=>setTimeout(resolve,170))}};
+}
+function installChordSearch(){
+ $('chordSearch').addEventListener('input',e=>renderChordLookup(e.target.value));
+ $('chordSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderChordLookup(e.currentTarget.value)}});
+ document.querySelectorAll('[data-chord-example]').forEach(btn=>btn.addEventListener('click',()=>{$('chordSearch').value=btn.dataset.chordExample;renderChordLookup(btn.dataset.chordExample)}));
+ renderChordLookup($('chordSearch').value);
+}
 // Fingering numbers: 1=index, 2=middle, 3=ring, 4=pinky.
 const shapes=[
 {name:'C major',tab:'x32010',notes:'C – E – G – C – E',frets:[-1,3,2,0,1,0],fingers:[0,3,2,0,1,0]},
@@ -183,5 +343,5 @@ function chordDiagram(shape){
 }
 $('guitarShapes').innerHTML=shapes.map(s=>'<div class="shape"><div class="shape-layout">'+chordDiagram(s)+'<div><b>'+s.name+'</b><br><code>'+s.tab+'</code><p>'+s.notes+'</p><p class="muted">Finger positions are numbered inside the dots.</p></div></div></div>').join('')+
 '<div class="finger-key"><span>1 · Index</span><span>2 · Middle</span><span>3 · Ring</span><span>4 · Pinky</span></div><p class="muted">Read left to right: low E, A, D, G, B, high e. × = mute; ○ = open string. Numbers inside the dots show which finger to use.</p>';
-update();custom();
+installChordSearch();update();
 </script></body></html>
