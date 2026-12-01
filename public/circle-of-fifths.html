@@ -67,6 +67,51 @@ button:active,.pill:active{transform:scale(.98)}
 .shape{background:#1b2942}
 @media(max-width:700px){.chord-result{grid-template-columns:1fr}.chord-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.chord-row{grid-template-columns:1fr}.harmony-search{padding:14px}.chord-result-main,.chord-explain{padding:14px}}
+
+/* Click-first chord builder */
+.harmony-builder-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:16px;align-items:start;position:relative}
+.harmony-detail-area,.harmony-controls{min-width:0;border:1px solid #344766;border-radius:20px;background:linear-gradient(145deg,#1a2944,#111c30);padding:clamp(14px,2vw,20px)}
+.builder-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.builder-detail-heading strong{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#e9c77a}
+.builder-current{font-size:.76rem;color:#9eacc8}
+.harmony-controls{position:sticky;top:12px}
+.picker-heading{display:flex;align-items:center;gap:9px;margin:3px 0 12px}
+.picker-step{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#604b91;color:#fff;font-size:.77rem;font-weight:800}
+.picker-heading h3{font-size:1rem;margin:0}
+.root-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:20px}
+.root-choice,.quality-choice{appearance:none;font:inherit;color:#eaf0ff;cursor:pointer;background:#202f4b;border:1px solid #3a4d70;border-radius:11px;min-width:0;transition:background .15s,border-color .15s,transform .15s}
+.root-choice{padding:10px 4px;font-size:.88rem;font-weight:750}
+.root-choice small{display:block;font-size:.61rem;color:#a9b8d4;font-weight:500;margin-top:1px}
+.root-choice:hover,.quality-choice:hover{border-color:#b39cff;background:#304164}
+.root-choice.selected,.quality-choice.selected{background:linear-gradient(145deg,#765db0,#4d3e78);border-color:#d7c7ff;box-shadow:0 0 0 2px #a78bfa24}
+.quality-group{margin:14px 0 0}
+.quality-group-title{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:#aebbd5;font-weight:800;margin-bottom:7px}
+.quality-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.quality-choice{padding:9px 10px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:.82rem}
+.quality-choice .quality-symbol{font-weight:800;color:#f3efff;white-space:nowrap}
+.quality-choice .quality-desc{font-size:.69rem;color:#b7c3da;text-align:right;line-height:1.15}
+.quality-choice.selected .quality-desc{color:#eee8ff}
+.chord-result{display:block}
+.chord-result-main{padding:clamp(16px,2.5vw,24px);background:linear-gradient(145deg,#253858,#192741);border-color:#42577d}
+.chord-result-title{align-items:center;gap:11px;margin-bottom:15px}
+.chord-result-title h3{font-size:clamp(2.5rem,6vw,4rem);line-height:1;letter-spacing:-.07em}
+.chord-result-title span{background:#3a3157;color:#e0d5ff;border:1px solid #65558b;border-radius:999px;padding:5px 9px;font-size:.74rem;margin:0}
+.chord-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.chord-fact{padding:11px 9px;background:#17243b;border-radius:12px;border-color:#3c5075;text-align:left}
+.chord-fact b{font-size:1.25rem}
+.chord-fact small{font-size:.68rem}
+.chord-result-notes{font-size:.94rem;margin:12px 0;color:#d8e1f4}
+.chord-actions button{border-radius:12px;padding:11px 14px}
+.chord-explain{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:transparent;border:0;padding:0}
+.chord-explain>div{background:#15233a;border:1px solid #344766;border-radius:14px;padding:13px}
+.chord-explain h4{margin:0 0 7px;font-size:.68rem}
+.chord-explain p{font-size:.82rem;line-height:1.5;margin:0}
+.chord-explain>div:nth-child(2){background:#1c2942}
+.chord-explain>div:nth-child(3){background:#242644}
+.chord-builder-help{font-size:.77rem;color:#9eacc8;margin:14px 2px 0;line-height:1.5}
+.chord-play-status{font-size:.74rem;color:#a9b8d4;margin-left:auto}
+@media(max-width:850px){.harmony-builder-grid{grid-template-columns:1fr}.harmony-controls{position:static}.chord-explain{grid-template-columns:1fr}}
+@media(max-width:450px){.root-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.quality-list{grid-template-columns:repeat(2,minmax(0,1fr))}.quality-choice{padding:9px 8px}.chord-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body><main>
@@ -76,19 +121,20 @@ button:active,.pill:active{transform:scale(.98)}
 <div class="panel"><div class="eyebrow">Selected key</div><div class="detail-title" id="keyName">C major</div><p id="relative">Relative minor: A minor</p><div class="controls"><button id="playScale" class="primary">▶ Play scale</button><button id="playArpeggio">▶ Play I chord</button></div><h3>Scale notes</h3><div class="steps" id="scaleNotes"></div><h3 style="margin-top:24px">Chords in this scale</h3><div class="chord-row" id="chords"></div><p class="muted">Explore all seven diatonic triads and all seven diatonic seventh chords. Tap any chord to hear it.</p></div>
 </section>
 <section class="panel harmony-panel" id="harmonyLibrary">
-<div class="harmony-header"><div><div class="eyebrow">Chord dictionary · intervals · ear training</div><h2>Harmony Library</h2><p>Look up a chord by its symbol. Hear the shape of its sound, see the notes and interval numbers, and understand what gives it its character.</p></div></div>
-<div class="harmony-search-wrap"><input id="chordSearch" class="harmony-search" type="search" autocomplete="off" spellcheck="false" value="Cmaj7" placeholder="Search any chord — e.g. F#m7b5, Bb7#9, Dsus4" aria-label="Search for a chord symbol"><div class="search-hint">Try a root + chord symbol. Examples: C · Am · F#m7b5 · Bb7#9 · Dsus4 · C6/9</div></div>
-<div class="example-chips" aria-label="Chord examples"><button type="button" data-chord-example="C">C</button><button type="button" data-chord-example="Am">Am</button><button type="button" data-chord-example="G7">G7</button><button type="button" data-chord-example="Cmaj7">Cmaj7</button><button type="button" data-chord-example="F#m7b5">F#m7♭5</button><button type="button" data-chord-example="Bb7#9">Bb7♯9</button><button type="button" data-chord-example="Dsus4">Dsus4</button><button type="button" data-chord-example="C6/9">C6/9</button></div>
-<div id="chordLookup" aria-live="polite"></div>
-<div class="harmony-families">
-<div class="harmony-family"><b>Triads</b><span>Major · minor · diminished · augmented · power</span></div>
-<div class="harmony-family"><b>Suspended & added</b><span>sus2 · sus4 · add9 · add11 · 6/9</span></div>
-<div class="harmony-family"><b>Seventh colours</b><span>7 · maj7 · m7 · m(maj7) · ø7 · dim7</span></div>
-<div class="harmony-family"><b>Extended harmony</b><span>9ths · 11ths · 13ths · major and minor extensions</span></div>
-<div class="harmony-family"><b>Altered dominants</b><span>♭5 · ♯5 · ♭9 · ♯9 · ♯11 · ♭13 · alt</span></div>
-<div class="harmony-family"><b>Slash chords</b><span>Inversions and alternate bass notes, e.g. C/E or G/B</span></div>
+<div class="harmony-header"><div><div class="eyebrow">Chord dictionary · intervals · ear training</div><h2>Harmony Library</h2><p>Build a chord with two clicks. Choose a root note and a chord quality; it plays immediately while its notes, interval numbers and musical character appear here.</p></div></div>
+<div class="harmony-builder-grid">
+ <div class="harmony-detail-area">
+  <div class="builder-detail-heading"><strong>Chord details</strong><span class="builder-current" id="builderCurrent">C · Major</span></div>
+  <div id="chordLookup" aria-live="polite"></div>
+ </div>
+ <aside class="harmony-controls">
+  <div class="picker-heading"><span class="picker-step">1</span><h3>Choose a root note</h3></div>
+  <div class="root-picker" id="chordRoots" aria-label="Chord root notes"></div>
+  <div class="picker-heading"><span class="picker-step">2</span><h3>Choose a chord quality</h3></div>
+  <div id="chordTypes" aria-label="Chord qualities"></div>
+  <p class="chord-builder-help">Every root or quality you select plays the new chord. Use “Hear chord” to replay it or “Hear notes” to listen to the notes one at a time.</p>
+ </aside>
 </div>
-<div class="harmony-foot">Chord formulas show scale degrees from the root. Extended chords can be voiced with omitted tones on guitar; the library shows the full theoretical recipe.</div>
 </section>
 <section class="panel"><div class="eyebrow">Progression playground</div><h2>Try these chord progressions</h2><p class="muted">These examples transpose to the selected key. Press play to hear each progression on the acoustic-guitar samples.</p><div id="progressions" class="progression-grid"></div></section>
 <section class="layout"><div class="panel"><div class="eyebrow">Guitar starter shapes</div><h2>Try these on guitar</h2><div class="fretboard" id="guitarShapes"></div><p class="muted">Strings are shown low E to high e. x = don't play; 0 = open string. These are common open-position voicings.</p></div><div class="panel"><div class="eyebrow">How the circle helps</div><h2>Key relationships</h2><p><b>Adjacent keys</b> share many notes and often sound natural together. C and G differ by one note (F becomes F♯). C and F differ by one note (B becomes B♭).</p><p><b>Relative major/minor</b> share a key signature and all seven pitch classes: C major ↔ A minor, G major ↔ E minor, F major ↔ D minor.</p><p><b>Common progressions</b>: C–F–G–C (I–IV–V–I), C–Am–F–G (I–vi–IV–V), and Am–Dm–E7–Am (i–iv–V7–i, using harmonic minor's G♯).</p><div class="note">The circle contains all 12 pitch classes. Keep moving by fifths and you eventually return to the same pitch class after 12 steps. It has no further “edge.”</div></div></section>
@@ -305,15 +351,87 @@ function renderChordLookup(raw){
  const d=result.def,root=result.root,notes=result.spelledNotes,formula=result.formula;
  const facts=d.tokens.map((token,i)=>'<div class="chord-fact"><b>'+token+'</b><small>'+intervalInfo[token].name+'</small></div>').join('');
  const bassNote=result.bassText?'<p class="chord-result-notes"><b>Bass note:</b> '+htmlSafe(result.bassText)+' — this changes the lowest note and can create an inversion or slash-bass colour.</p>':'';
- target.innerHTML='<div class="chord-result"><div class="chord-result-main"><div class="chord-result-title"><h3>'+htmlSafe(result.display)+'</h3><span>'+htmlSafe(d.type)+'</span></div><div class="chord-facts">'+facts+'</div><p class="chord-result-notes"><b>Notes:</b> '+htmlSafe(notes.join(' · '))+'</p><p class="chord-result-notes"><b>Formula:</b> '+htmlSafe(formula)+'</p>'+bassNote+'<div class="chord-actions"><button type="button" class="primary" id="playLookupChord">▶ Hear chord</button><button type="button" id="playLookupArpeggio">♫ Hear notes</button></div></div><aside class="chord-explain"><h4>How it sounds</h4><p>'+htmlSafe(d.sound)+'</p><h4>How it works</h4><p>'+htmlSafe(d.how)+'</p><h4>Where you’ll hear it</h4><p>'+htmlSafe(d.role)+'</p></aside></div>';
+ target.innerHTML='<div class="chord-result"><div class="chord-result-main"><div class="chord-result-title"><h3>'+htmlSafe(result.display)+'</h3><span>'+htmlSafe(d.type)+'</span></div><div class="chord-facts">'+facts+'</div><p class="chord-result-notes"><b>Notes:</b> '+htmlSafe(notes.join(' · '))+'</p><p class="chord-result-notes"><b>Formula:</b> '+htmlSafe(formula)+'</p>'+bassNote+'<div class="chord-actions"><button type="button" class="primary" id="playLookupChord">▶ Hear chord</button><button type="button" id="playLookupArpeggio">♫ Hear notes</button></div></div><aside class="chord-explain"><div><h4>How it sounds</h4><p>'+htmlSafe(d.sound)+'</p></div><div><h4>How it works</h4><p>'+htmlSafe(d.how)+'</p></div><div><h4>Where you’ll hear it</h4><p>'+htmlSafe(d.role)+'</p></div></aside></div>';
+ $('playLookupChord').onclick=()=>play(result.notes);
+ $('playLookupArpeggio').onclick=async()=>{for(const n of result.notes){await play([n]);await new Promise(resolve=>setTimeout(resolve,170))}};
+ return result;
  $('playLookupChord').onclick=()=>play(result.notes);
  $('playLookupArpeggio').onclick=async()=>{for(const n of result.notes){await play([n]);await new Promise(resolve=>setTimeout(resolve,170))}};
 }
-function installChordSearch(){
- $('chordSearch').addEventListener('input',e=>renderChordLookup(e.target.value));
- $('chordSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderChordLookup(e.currentTarget.value)}});
- document.querySelectorAll('[data-chord-example]').forEach(btn=>btn.addEventListener('click',()=>{$('chordSearch').value=btn.dataset.chordExample;renderChordLookup(btn.dataset.chordExample)}));
- renderChordLookup($('chordSearch').value);
+const chordRoots=[
+ {note:'C',label:'C'},{note:'C#',label:'C♯',sub:'D♭'},{note:'D',label:'D'},
+ {note:'Eb',label:'E♭',sub:'D♯'},{note:'E',label:'E'},{note:'F',label:'F'},
+ {note:'F#',label:'F♯',sub:'G♭'},{note:'G',label:'G'},
+ {note:'Ab',label:'A♭',sub:'G♯'},{note:'A',label:'A'},
+ {note:'Bb',label:'B♭',sub:'A♯'},{note:'B',label:'B'}
+];
+const chordQualityGroups=[
+ {title:'Basic chords',items:[
+  {label:'Major',suffix:'',symbol:'maj',desc:'1 · 3 · 5'},
+  {label:'Minor',suffix:'m',symbol:'m',desc:'1 · ♭3 · 5'},
+  {label:'Diminished',suffix:'dim',symbol:'dim',desc:'1 · ♭3 · ♭5'},
+  {label:'Augmented',suffix:'aug',symbol:'aug',desc:'1 · 3 · ♯5'},
+  {label:'Power chord',suffix:'5',symbol:'5',desc:'1 · 5'}
+ ]},
+ {title:'Suspended & added tones',items:[
+  {label:'Sus2',suffix:'sus2',symbol:'sus2',desc:'1 · 2 · 5'},
+  {label:'Sus4',suffix:'sus4',symbol:'sus4',desc:'1 · 4 · 5'},
+  {label:'Add9',suffix:'add9',symbol:'add9',desc:'1 · 3 · 5 · 9'},
+  {label:'Minor add9',suffix:'madd9',symbol:'madd9',desc:'1 · ♭3 · 5 · 9'},
+  {label:'6/9',suffix:'6/9',symbol:'6/9',desc:'1 · 3 · 5 · 6 · 9'}
+ ]},
+ {title:'Sixths & sevenths',items:[
+  {label:'Major 6',suffix:'6',symbol:'6',desc:'1 · 3 · 5 · 6'},
+  {label:'Minor 6',suffix:'m6',symbol:'m6',desc:'1 · ♭3 · 5 · 6'},
+  {label:'Dominant 7',suffix:'7',symbol:'7',desc:'1 · 3 · 5 · ♭7'},
+  {label:'Major 7',suffix:'maj7',symbol:'maj7',desc:'1 · 3 · 5 · 7'},
+  {label:'Minor 7',suffix:'m7',symbol:'m7',desc:'1 · ♭3 · 5 · ♭7'},
+  {label:'Minor–major 7',suffix:'mMaj7',symbol:'mMaj7',desc:'1 · ♭3 · 5 · 7'},
+  {label:'Diminished 7',suffix:'dim7',symbol:'dim7',desc:'1 · ♭3 · ♭5 · 𝄫7'},
+  {label:'Half-diminished',suffix:'m7b5',symbol:'m7♭5',desc:'1 · ♭3 · ♭5 · ♭7'},
+  {label:'7 sus4',suffix:'7sus4',symbol:'7sus4',desc:'1 · 4 · 5 · ♭7'}
+ ]},
+ {title:'Extended chords',items:[
+  {label:'Dominant 9',suffix:'9',symbol:'9',desc:'1 · 3 · 5 · ♭7 · 9'},
+  {label:'Major 9',suffix:'maj9',symbol:'maj9',desc:'1 · 3 · 5 · 7 · 9'},
+  {label:'Minor 9',suffix:'m9',symbol:'m9',desc:'1 · ♭3 · 5 · ♭7 · 9'},
+  {label:'Dominant 11',suffix:'11',symbol:'11',desc:'1 · 3 · 5 · ♭7 · 9 · 11'},
+  {label:'Major 11',suffix:'maj11',symbol:'maj11',desc:'1 · 3 · 5 · 7 · 9 · 11'},
+  {label:'Minor 11',suffix:'m11',symbol:'m11',desc:'1 · ♭3 · 5 · ♭7 · 9 · 11'},
+  {label:'Dominant 13',suffix:'13',symbol:'13',desc:'1 · 3 · 5 · ♭7 · 9 · 11 · 13'},
+  {label:'Major 13',suffix:'maj13',symbol:'maj13',desc:'1 · 3 · 5 · 7 · 9 · 11 · 13'},
+  {label:'Minor 13',suffix:'m13',symbol:'m13',desc:'1 · ♭3 · 5 · ♭7 · 9 · 11 · 13'}
+ ]},
+ {title:'Altered & jazz colours',items:[
+  {label:'7 flat 5',suffix:'7b5',symbol:'7♭5',desc:'1 · 3 · ♭5 · ♭7'},
+  {label:'7 sharp 5',suffix:'7#5',symbol:'7♯5',desc:'1 · 3 · ♯5 · ♭7'},
+  {label:'7 flat 9',suffix:'7b9',symbol:'7♭9',desc:'1 · 3 · 5 · ♭7 · ♭9'},
+  {label:'7 sharp 9',suffix:'7#9',symbol:'7♯9',desc:'1 · 3 · 5 · ♭7 · ♯9'},
+  {label:'7 sharp 11',suffix:'7#11',symbol:'7♯11',desc:'1 · 3 · 5 · ♭7 · 9 · ♯11'},
+  {label:'7 flat 13',suffix:'7b13',symbol:'7♭13',desc:'1 · 3 · 5 · ♭7 · ♭13'},
+  {label:'7 altered',suffix:'7alt',symbol:'7alt',desc:'Altered 5ths & 9ths'},
+  {label:'9 sharp 11',suffix:'9#11',symbol:'9♯11',desc:'1 · 3 · 5 · ♭7 · 9 · ♯11'},
+  {label:'13 flat 9',suffix:'13b9',symbol:'13♭9',desc:'Dominant 13 · ♭9'},
+  {label:'Maj7 sharp 11',suffix:'maj7#11',symbol:'maj7♯11',desc:'Major 7 · ♯11'},
+  {label:'Maj7 sharp 5',suffix:'maj7#5',symbol:'maj7♯5',desc:'1 · 3 · ♯5 · 7'}
+ ]}
+];
+let builderRoot='C',builderSuffix='';
+function builderSymbol(){return builderRoot+builderSuffix}
+function renderBuilderSelectors(){
+ $('chordRoots').innerHTML=chordRoots.map(r=>'<button type="button" class="root-choice'+(builderRoot===r.note?' selected':'')+'" data-root="'+r.note+'" aria-pressed="'+(builderRoot===r.note)+'">'+r.label+(r.sub?'<small>'+r.sub+'</small>':'')+'</button>').join('');
+ document.querySelectorAll('[data-root]').forEach(btn=>btn.addEventListener('click',()=>{builderRoot=btn.dataset.root;renderBuilderSelectors();refreshChordBuilder(true)}));
+ $('chordTypes').innerHTML=chordQualityGroups.map(group=>'<div class="quality-group"><div class="quality-group-title">'+group.title+'</div><div class="quality-list">'+group.items.map(item=>'<button type="button" class="quality-choice'+(builderSuffix===item.suffix?' selected':'')+'" data-quality="'+item.suffix+'" aria-pressed="'+(builderSuffix===item.suffix)+'"><span class="quality-symbol">'+item.symbol+'</span><span class="quality-desc">'+item.label+'</span></button>').join('')+'</div></div>').join('');
+ document.querySelectorAll('[data-quality]').forEach(btn=>btn.addEventListener('click',()=>{builderSuffix=btn.dataset.quality;renderBuilderSelectors();refreshChordBuilder(true)}));
+}
+function refreshChordBuilder(shouldPlay){
+ const symbol=builderSymbol(),parsed=renderChordLookup(symbol);
+ $('builderCurrent').textContent=symbol+' · '+(parsed.error?'Unknown':parsed.def.type);
+ if(shouldPlay&&!parsed.error)play(parsed.notes);
+}
+function installChordBuilder(){
+ renderBuilderSelectors();
+ refreshChordBuilder(false);
 }
 // Fingering numbers: 1=index, 2=middle, 3=ring, 4=pinky.
 const shapes=[
@@ -345,5 +463,5 @@ function chordDiagram(shape){
 }
 $('guitarShapes').innerHTML=shapes.map(s=>'<div class="shape"><div class="shape-layout">'+chordDiagram(s)+'<div><b>'+s.name+'</b><br><code>'+s.tab+'</code><p>'+s.notes+'</p><p class="muted">Finger positions are numbered inside the dots.</p></div></div></div>').join('')+
 '<div class="finger-key"><span>1 · Index</span><span>2 · Middle</span><span>3 · Ring</span><span>4 · Pinky</span></div><p class="muted">Read left to right: low E, A, D, G, B, high e. × = mute; ○ = open string. Numbers inside the dots show which finger to use.</p>';
-installChordSearch();update();
+installChordBuilder();update();
 </script></body></html>
