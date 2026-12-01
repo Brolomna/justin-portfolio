@@ -347,7 +347,7 @@ function parseChordSymbol(raw){
 }
 function renderChordLookup(raw){
  const result=parseChordSymbol(raw),target=$('chordLookup');
- if(result.error){target.innerHTML='<div class="chord-error">'+htmlSafe(result.error)+'</div>';return}
+ if(result.error){target.innerHTML='<div class="chord-error">'+htmlSafe(result.error)+'</div>';return result}
  const d=result.def,root=result.root,notes=result.spelledNotes,formula=result.formula;
  const facts=d.tokens.map((token,i)=>'<div class="chord-fact"><b>'+token+'</b><small>'+intervalInfo[token].name+'</small></div>').join('');
  const bassNote=result.bassText?'<p class="chord-result-notes"><b>Bass note:</b> '+htmlSafe(result.bassText)+' — this changes the lowest note and can create an inversion or slash-bass colour.</p>':'';
