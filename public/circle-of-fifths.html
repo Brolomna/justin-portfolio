@@ -234,7 +234,7 @@ const chordDefinitions=[
 {type:'diminished seventh',aliases:['dim7','°7','o7'],tokens:['1','♭3','♭5','𝄫7'],sound:'Very tense, symmetrical and suspenseful.',role:'Often acts as a passing or leading-tone chord, resolving into a nearby major or minor harmony.',how:'It stacks three minor thirds. The seventh is diminished (often written as a double-flat seventh), giving the chord its symmetrical structure.'},
 {type:'half-diminished seventh',aliases:['m7b5','m7♭5','ø','ø7','halfdim','halfdiminished'],tokens:['1','♭3','♭5','♭7'],sound:'Restless, delicate and unresolved.',role:'A common iiø7 chord in minor-key jazz, usually moving toward a dominant chord and then the minor tonic.',how:'It is a diminished triad with a minor seventh. Unlike a fully diminished seventh, its seventh is not diminished.'},
 {type:'dominant seventh suspended',aliases:['7sus','7sus4'],tokens:['1','4','5','♭7'],sound:'Open but still restless.',role:'Often used as a dominant chord whose resolution is delayed, or as a colour chord in funk and gospel.',how:'The fourth replaces the third while the flattened seventh keeps the dominant pull.'},
-{type:'major ninth',aliases:['maj9','major9','Δ9','M9'],tokens:['1','3','5','7','9'],sound:'Lush, smooth and expansive.',role:'A rich tonic colour in jazz, R&B and soul; it can also soften a major chord progression.',how:'It adds a major seventh and a ninth above a major triad. The ninth is the second scale degree lifted into the next octave.'},
+{type:'major ninth',aliases:['maj9','major9','Δ9'],tokens:['1','3','5','7','9'],sound:'Lush, smooth and expansive.',role:'A rich tonic colour in jazz, R&B and soul; it can also soften a major chord progression.',how:'It adds a major seventh and a ninth above a major triad. The ninth is the second scale degree lifted into the next octave.'},
 {type:'minor ninth',aliases:['m9','min9','-9'],tokens:['1','♭3','5','♭7','9'],sound:'Deep, warm and atmospheric.',role:'Common on minor ii and minor tonic chords in jazz, neo-soul and cinematic harmony.',how:'It extends a minor seventh chord with a natural ninth, keeping the minor foundation while adding space.'},
 {type:'dominant ninth',aliases:['9','dom9'],tokens:['1','3','5','♭7','9'],sound:'Full, soulful and blues-inflected.',role:'A common V chord in blues, funk, soul and jazz. It usually resolves toward a tonic chord.',how:'It is a dominant seventh with an added ninth. The flattened seventh supplies the dominant tension; the ninth adds colour.'},
 {type:'major eleventh',aliases:['maj11','major11','Δ11'],tokens:['1','3','5','7','9','11'],sound:'Wide, floating and dense.',role:'A broad major-family colour, often voiced selectively so the third and eleventh do not clash.',how:'It extends a major seventh harmony by adding the ninth and eleventh. Guitar and keyboard voicings commonly omit or rearrange some tones.'},
@@ -297,7 +297,7 @@ function parseChordSymbol(raw){
  if(bassText){const bassPc=notePc[bassText];bassMidi=48+bassPc;notes.unshift(bassMidi)}
  const spelledNotes=def.tokens.map(token=>spellNote(rootLetter,rootAcc,token,rootPc));
  if(bassText)spelledNotes.unshift(bassText);
- return {input,root,rootPc,rootLetter,rootAcc,bassText,def,notes,spelledNotes,intervals,formula: def.tokens.join(' · '),display:root+suffix+(bassText?'/'+bassText:'')};
+ return {input,root,rootPc,rootLetter,rootAcc,bassText,def,notes,spelledNotes,intervals,formula: def.tokens.join(' · '),display:input};
 }
 function renderChordLookup(raw){
  const result=parseChordSymbol(raw),target=$('chordLookup');
