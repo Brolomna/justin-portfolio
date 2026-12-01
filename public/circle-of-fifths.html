@@ -35,31 +35,35 @@ function pitch(n){return names[((n%12)+12)%12]}
 function tonicMidi(k){return keyMidi[k]||60}
 function scaleFor(k,m){let root=tonicMidi(k)+(m==='minor'?-3:0),ints=m==='minor'?minorIntervals:majorIntervals;return ints.map(x=>root+x)}
 function chordNotes(root,type){let map={maj6:[0,4,7,9],min6:[0,3,7,9],dom7:[0,4,7,10],maj7:[0,4,7,11],min7:[0,3,7,10],m7b5:[0,3,6,10]};return map[type].map(x=>root+x)}
-function play(freqs,duration=2.25){
+// Real recorded steel-string acoustic-guitar samples (CC0), loaded on demand.
+const guitarSampleBase='https://raw.githubusercontent.com/designerzen/Open-GeneralMIDI-SoundFont/main/OpenGM24/acoustic_guitar_steel-mp3/';
+const guitarSampleNames=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const guitarBuffers=new Map();
+function midiSampleName(midi){const n=((midi%12)+12)%12,oct=Math.floor(midi/12)-1;return guitarSampleNames[n]+oct}
+async function getGuitarBuffer(midi){
+ const name=midiSampleName(midi);
+ if(!guitarBuffers.has(name)){
+  const promise=fetch(guitarSampleBase+name+'.mp3').then(r=>{if(!r.ok)throw new Error('Could not load guitar sample '+name);return r.arrayBuffer()}).then(b=>window.audioCtx.decodeAudioData(b));
+  guitarBuffers.set(name,promise);
+ }
+ return guitarBuffers.get(name);
+}
+async function play(freqs){
  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
- const ctx=window.audioCtx||(window.audioCtx=new Ctx());ctx.resume();
- const now=ctx.currentTime,spread=freqs.length>1?0.042:0;
- freqs.forEach((f,i)=>{
-  const start=now+i*spread,base=440*Math.pow(2,(f-69)/12);
-  const body=ctx.createGain(),filter=ctx.createBiquadFilter();
-  filter.type='lowpass';filter.frequency.setValueAtTime(2600,start);filter.frequency.exponentialRampToValueAtTime(850,start+0.35);filter.Q.value=0.55;
-  body.gain.setValueAtTime(0.0001,start);body.gain.exponentialRampToValueAtTime(0.105,start+0.012);
-  body.gain.exponentialRampToValueAtTime(0.038,start+0.22);
-  body.gain.setValueAtTime(0.038,start+Math.max(0.25,duration*0.48));
-  body.gain.exponentialRampToValueAtTime(0.0001,start+duration);
-  filter.connect(body);body.connect(ctx.destination);
-  [[1,1],[2,0.28],[3,0.10]].forEach(([partial,level])=>{
-   const osc=ctx.createOscillator(),g=ctx.createGain();
-   osc.type='sine';osc.frequency.setValueAtTime(base*partial,start);
-   g.gain.value=level;osc.connect(g);g.connect(filter);
-   osc.start(start);osc.stop(start+duration+0.03);
-  });
-  // A tiny pick transient gives the attack a more acoustic, strummed character.
-  const noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*0.035),ctx.sampleRate),data=noiseBuffer.getChannelData(0);
-  for(let j=0;j<data.length;j++)data[j]=(Math.random()*2-1)*(1-j/data.length);
-  const noise=ctx.createBufferSource(),ng=ctx.createGain(),hp=ctx.createBiquadFilter();
-  noise.buffer=noiseBuffer;hp.type='highpass';hp.frequency.value=1800;ng.gain.setValueAtTime(0.018,start);ng.gain.exponentialRampToValueAtTime(0.0001,start+0.035);
-  noise.connect(hp);hp.connect(ng);ng.connect(filter);noise.start(start);noise.stop(start+0.04);
+ const ctx=window.audioCtx||(window.audioCtx=new Ctx());await ctx.resume();
+ const notes=freqs.map(n=>Math.round(n));
+ // Load actual recorded steel-string notes in parallel, then perform one gentle down-strum.
+ let buffers;
+ try{buffers=await Promise.all(notes.map(getGuitarBuffer))}
+ catch(err){console.error(err);return}
+ const start=ctx.currentTime+0.025,spacing=notes.length>1?0.048:0;
+ buffers.forEach((buffer,i)=>{
+  const source=ctx.createBufferSource(),gain=ctx.createGain();
+  source.buffer=buffer;
+  gain.gain.setValueAtTime(0.0001,start+i*spacing);
+  gain.gain.linearRampToValueAtTime(0.82,start+i*spacing+0.012);
+  source.connect(gain);gain.connect(ctx.destination);
+  source.start(start+i*spacing);
  });
 }
 function seq(ns,d=.35){ns.forEach((n,i)=>setTimeout(()=>play([n],d),i*(d*1000+.06)))}
