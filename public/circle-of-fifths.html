@@ -112,6 +112,38 @@ button:active,.pill:active{transform:scale(.98)}
 .chord-play-status{font-size:.74rem;color:#a9b8d4;margin-left:auto}
 @media(max-width:850px){.harmony-builder-grid{grid-template-columns:1fr}.harmony-controls{position:static}.chord-explain{grid-template-columns:1fr}}
 @media(max-width:450px){.root-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.quality-list{grid-template-columns:repeat(2,minmax(0,1fr))}.quality-choice{padding:9px 8px}.chord-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Beginner-friendly harmony guide */
+.harmony-guide{border:1px solid #465a7d;background:linear-gradient(145deg,#1a2945,#101b30)}
+.guide-intro{max-width:850px;color:#c3cfe4}
+.guide-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:17px}
+.guide-card{min-width:0;border:1px solid #3a4f72;border-radius:17px;background:#15243b;padding:16px}
+.guide-card h3{font-size:1.05rem;margin:0 0 10px;letter-spacing:-.02em}
+.guide-kicker{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#e9c77a;margin-bottom:7px}
+.pull-row{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:7px;margin:10px 0}
+.pull-note{padding:10px 8px;text-align:center;border-radius:12px;background:#263957;border:1px solid #455c83}
+.pull-note strong{display:block;font-size:1.2rem}.pull-note small{display:block;font-size:.69rem;color:#c0cde2}
+.pull-arrow{text-align:center;color:#d5bdff;font-size:1.25rem;font-weight:900}
+.pull-explain{font-size:.84rem;color:#c0cce0;margin:7px 0 0;line-height:1.5}
+.guide-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.guide-actions button{font-size:.77rem;padding:8px 10px;border-radius:10px}
+.guide-flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0}
+.guide-flow span{padding:9px 11px;border-radius:10px;background:#263957;border:1px solid #425878;font-weight:750}.guide-flow b{color:#cbb8fa}
+.function-row{display:grid;grid-template-columns:66px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #344766}
+.function-row:last-child{border-bottom:0}.function-tag{font-size:.72rem;font-weight:800;color:#e4d9ff}
+.function-row p{font-size:.82rem;margin:0;line-height:1.45}
+.circle-neighbour-map{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;align-items:stretch;margin:13px 0}
+.neighbour{padding:11px 6px;text-align:center;border:1px solid #425878;border-radius:12px;background:#202f4b}
+.neighbour.home{background:linear-gradient(145deg,#604c91,#3d3566);border-color:#a995db}
+.neighbour strong{display:block;font-size:1.15rem}.neighbour small{font-size:.68rem;color:#c7d2e6}
+.neighbour .role{color:#eee2ff;font-weight:800}
+.guide-steps{counter-reset:guide;display:grid;gap:9px;margin:13px 0}
+.guide-step{counter-increment:guide;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.guide-step:before{content:counter(guide);display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#604b91;color:#fff;font-size:.76rem;font-weight:800}
+.guide-step p{margin:0;font-size:.85rem;line-height:1.5;color:#c1cde2}
+.guide-note{margin-top:12px;padding:12px 14px;border-left:3px solid #b49cff;border-radius:0 12px 12px 0;background:#202745;color:#d9e1f3;font-size:.84rem}
+@media(max-width:800px){.guide-two-col{grid-template-columns:1fr}}
+@media(max-width:430px){.guide-card{padding:13px}.guide-flow span{padding:8px}.pull-note strong{font-size:1.08rem}}
 </style>
 </head>
 <body><main>
@@ -119,6 +151,66 @@ button:active,.pill:active{transform:scale(.98)}
 <section class="layout">
 <div class="panel"><div class="controls"><span class="eyebrow">Interactive wheel</span><button id="majorMode" class="pill active">Major keys</button><button id="minorMode" class="pill">Relative minors</button></div><div class="circle-wrap"><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="Clickable circle of fifths"></svg></div><p class="muted">Clockwise = up a perfect fifth (7 semitones). Counterclockwise = up a perfect fourth (5 semitones). The outer ring is major; the separate inner ring is relative minor. Each matching pair shares one slice. Click either ring to select it.</p></div>
 <div class="panel"><div class="eyebrow">Selected key</div><div class="detail-title" id="keyName">C major</div><p id="relative">Relative minor: A minor</p><div class="controls"><button id="playScale" class="primary">▶ Play scale</button><button id="playArpeggio">▶ Play I chord</button></div><h3>Scale notes</h3><div class="steps" id="scaleNotes"></div><h3 style="margin-top:24px">Chords in this scale</h3><div class="chord-row" id="chords"></div><p class="muted">Explore all seven diatonic triads and all seven diatonic seventh chords. Tap any chord to hear it.</p></div>
+</section>
+<section class="panel harmony-guide" id="understandHarmony">
+ <div class="eyebrow">Start here · musical gravity</div>
+ <h2>Why does one chord want to go to another?</h2>
+ <p class="guide-intro">There are two different ideas on this page. <b>The Circle of Fifths maps relationships between keys and chord roots.</b> <b>Tendency tones explain why certain notes feel like they want to move.</b> They work together, but they are not the same thing.</p>
+ <div class="guide-two-col">
+  <article class="guide-card">
+   <div class="guide-kicker">1 · Hear the strongest note pulls</div><h3>In C major, G7 wants to resolve to C</h3>
+   <p class="pull-explain">G7 contains G – B – D – F. Two notes create the clearest pull:</p>
+   <div class="pull-row"><div class="pull-note"><strong>B</strong><small>scale degree 7</small></div><div class="pull-arrow">→</div><div class="pull-note"><strong>C</strong><small>scale degree 1 · home</small></div></div>
+   <p class="pull-explain"><b>B moves up one semitone to C.</b> This is the leading tone resolving to the tonic.</p>
+   <div class="pull-row"><div class="pull-note"><strong>F</strong><small>scale degree 4 · G7's 7th</small></div><div class="pull-arrow">→</div><div class="pull-note"><strong>E</strong><small>scale degree 3</small></div></div>
+   <p class="pull-explain"><b>F moves down one semitone to E.</b> It is the seventh of G7, and it normally falls by step.</p>
+   <div class="guide-note">Remember these two first: <b>7 → 1</b> goes up; <b>4 → 3</b> goes down. In C: <b>B → C</b> and <b>F → E</b>.</div>
+   <div class="guide-actions"><button class="primary" data-guide-demo="major-chords">▶ Hear G7 → C</button><button data-guide-demo="leading">Hear B → C</button><button data-guide-demo="seventh">Hear F → E</button></div>
+  </article>
+  <article class="guide-card">
+   <div class="guide-kicker">2 · Chords have jobs</div><h3>Think: home → away → tension → home</h3>
+   <div class="function-row"><span class="function-tag">TONIC</span><p><b>I (C)</b> feels settled. It is the home chord. You can start or finish here.</p></div>
+   <div class="function-row"><span class="function-tag">PREPARE</span><p><b>ii (Dm) or IV (F)</b> moves away from home and often prepares the dominant.</p></div>
+   <div class="function-row"><span class="function-tag">DOMINANT</span><p><b>V (G) or V7 (G7)</b> creates forward pull and usually wants to return to I.</p></div>
+   <div class="guide-flow"><span>I</span><b>→</b><span>ii / IV</span><b>→</b><span>V7</span><b>→</b><span>I</span></div>
+   <p class="pull-explain">This is the basic harmonic journey behind countless songs. You can leave out steps, repeat chords or delay the resolution, but this is a reliable starting point.</p>
+   <div class="guide-actions"><button class="primary" data-guide-demo="major-progression">▶ Hear I–IV–V–I</button></div>
+  </article>
+ </div>
+ <div class="guide-two-col">
+  <article class="guide-card">
+   <div class="guide-kicker">3 · The same idea in a minor key</div><h3>A minor: E7 wants to resolve to Am</h3>
+   <p class="pull-explain">In A natural minor, G is the seventh note. To make a strong leading tone, music often raises G to G♯. That creates E7: E – G♯ – B – D.</p>
+   <div class="pull-row"><div class="pull-note"><strong>G♯</strong><small>raised 7th</small></div><div class="pull-arrow">→</div><div class="pull-note"><strong>A</strong><small>tonic · home</small></div></div>
+   <div class="pull-row"><div class="pull-note"><strong>D</strong><small>7th of E7</small></div><div class="pull-arrow">→</div><div class="pull-note"><strong>C</strong><small>minor 3rd</small></div></div>
+   <p class="pull-explain">The leading tone rises G♯ → A; the chordal seventh falls D → C. This is why E7 → Am sounds more decisive than Em → Am.</p>
+   <div class="guide-actions"><button class="primary" data-guide-demo="minor-chords">▶ Hear E7 → Am</button><button data-guide-demo="minor-progression">Hear i–iv–V7–i</button></div>
+  </article>
+  <article class="guide-card">
+   <div class="guide-kicker">4 · Use the circle without getting lost</div><h3>Use it as a map, not a rule</h3>
+   <div class="guide-steps">
+    <div class="guide-step"><p><b>Choose your home key.</b> This is your I chord in major, or i chord in minor.</p></div>
+    <div class="guide-step"><p><b>Look one slice left and right.</b> In a major key, the left neighbour is IV and the right neighbour is V.</p></div>
+    <div class="guide-step"><p><b>Look at the inner ring.</b> It gives you the relative minor, which shares the same key signature but has a different home note.</p></div>
+    <div class="guide-step"><p><b>Build a simple loop.</b> Try I–IV–V–I, then I–V–vi–IV. In minor, try i–iv–V7–i.</p></div>
+   </div>
+   <div class="guide-note">Clockwise = up a fifth. Counter-clockwise = up a fourth. But V → I moves back one step counter-clockwise: the V chord's root falls a fifth to the tonic.</div>
+  </article>
+ </div>
+ <article class="guide-card" style="margin-top:13px">
+  <div class="guide-kicker">5 · What the Circle of Fifths is actually for</div><h3>Four practical jobs</h3>
+  <div class="guide-two-col" style="margin-top:0">
+   <div><b>Find a key signature</b><p class="pull-explain">Clockwise from C, each step adds one sharp. Counter-clockwise, each step adds one flat.</p></div>
+   <div><b>Find related keys</b><p class="pull-explain">The inner ring shows the relative minor. Nearby keys usually share many notes, so changing between them is often smooth.</p></div>
+   <div><b>Find the main chords</b><p class="pull-explain">For a major key, the nearest major neighbours give you IV and V; the aligned inner key gives you vi.</p></div>
+   <div><b>Transpose or change key</b><p class="pull-explain">Move the whole chord pattern to a new key while keeping its Roman numerals and musical roles.</p></div>
+  </div>
+ </article>
+ <p class="guide-note"><b>One important thing:</b> the circle does not say that every note must move to one particular note, or that every song must follow the circle clockwise. It shows key and root relationships. Note movement depends on the scale, chord function, melody and musical style.</p>
+ <div class="guide-two-col">
+  <article class="guide-card"><div class="guide-kicker">Your selected key</div><h3 id="guideKeyTitle">C major</h3><p class="pull-explain" id="guideKeyDescription">Its closest major neighbours are F and G, and its relative minor is A minor.</p><div class="circle-neighbour-map" id="guideNeighbourMap"></div><div class="guide-actions"><button class="primary" data-guide-demo="selected-chords">▶ Hear I – IV – V</button></div></article>
+  <article class="guide-card"><div class="guide-kicker">A simple practice routine</div><h3>Do this whenever you open the circle</h3><div class="guide-steps"><div class="guide-step"><p>Pick a key on the wheel.</p></div><div class="guide-step"><p>Play its I chord, then IV, then V.</p></div><div class="guide-step"><p>Play V7 and listen for scale degree 7 moving up to 1.</p></div><div class="guide-step"><p>Resolve to I. You have just heard tension turn into rest.</p></div></div></article>
+ </div>
 </section>
 <section class="panel harmony-panel" id="harmonyLibrary">
 <div class="harmony-header"><div><div class="eyebrow">Chord dictionary · intervals · ear training</div><h2>Harmony Library</h2><p>Build a chord with two clicks. Choose a root note and a chord quality; it plays immediately while its notes, interval numbers and musical character appear here.</p></div></div>
@@ -259,10 +351,36 @@ function update(){
  sc.forEach((n,i)=>{let q=seventhQualities[mk][i],ns=seventhFormulas[q].map(x=>n+x),formula={maj7:'1 · 3 · 5 · 7',m7:'1 · ♭3 · 5 · ♭7','7':'1 · 3 · 5 · ♭7','m7♭5':'1 · ♭3 · ♭5 · ♭7'}[q],kind={maj7:'Major seventh',m7:'Minor seventh','7':'Dominant seventh','m7♭5':'Half-diminished'}[q];html+='<button type="button" class="chord-card" data-notes="'+ns.join(',')+'"><span class="card-head"><span class="roman">'+roman[i]+'</span><strong>'+chordLabel(n,q)+'</strong><span class="card-kind">'+kind+'</span></span><span class="card-notes">'+ns.map(pitch).join(' · ')+'</span><span class="card-degrees">'+formula.split(' · ').map(x=>'<span class="degree-chip">'+x+'</span>').join('')+'</span><span class="listen-hint">▶ Listen to chord</span></button>'});
  $('chords').innerHTML=html;
  document.querySelectorAll('#chords [data-notes]').forEach(el=>el.addEventListener('click',()=>play(el.dataset.notes.split(',').map(Number))));
- renderProgressions();
+ renderProgressions();renderHarmonyGuide();
 }
 $('majorMode').onclick=()=>{mode='major';$('majorMode').classList.add('active');$('minorMode').classList.remove('active');update()};$('minorMode').onclick=()=>{mode='minor';$('minorMode').classList.add('active');$('majorMode').classList.remove('active');update()};
 $('playScale').onclick=()=>seq([...scaleFor(selected,mode),scaleFor(selected,mode)[0]+12]);$('playArpeggio').onclick=()=>play((mode==='minor'?[0,3,7,10]:[0,4,7,11]).map(x=>tonicMidi(selected)+(mode==='minor'?-3:0)+x));
+function waitMs(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function playChordSteps(chords,delay=1250){for(const chord of chords){await play(chord);await waitMs(delay)}}
+async function playNotePull(from,to){await play([from]);await waitMs(430);await play([to])}
+function renderHarmonyGuide(){
+ const majorRoot=tonicMidi(selected),minorRoot=majorRoot-3,isMinor=mode==='minor';
+ const ivKey=keys[(keys.indexOf(selected)+11)%12],vKey=keys[(keys.indexOf(selected)+1)%12];
+ const relativeMinor=pitch(majorRoot+9)+' minor';
+ $('guideKeyTitle').textContent=isMinor?pitch(minorRoot)+' minor':selected+' major';
+ $('guideKeyDescription').textContent=isMinor?'Your relative major is '+selected+' major. The neighbouring major key areas are '+ivKey+' and '+vKey+'.':'Its closest major neighbours are '+ivKey+' and '+vKey+', and its relative minor is '+relativeMinor+'.';
+ $('guideNeighbourMap').innerHTML='<div class="neighbour"><strong>'+ivKey+'</strong><small>one step left</small><div class="role">IV</div></div><div class="neighbour home"><strong>'+selected+'</strong><small>home major key</small><div class="role">I</div></div><div class="neighbour"><strong>'+vKey+'</strong><small>one step right</small><div class="role">V</div></div><div class="neighbour"><strong>'+relativeMinor.replace(' minor','m')+'</strong><small>same signature</small><div class="role">vi</div></div>';
+ const majorV=[majorRoot+7,majorRoot+11,majorRoot+14,majorRoot+17],majorI=[majorRoot+12,majorRoot+16,majorRoot+19];
+ const minorV=[minorRoot+7,minorRoot+11,minorRoot+14,minorRoot+17],minorI=[minorRoot+12,minorRoot+15,minorRoot+19];
+ const majorIV=[majorRoot+5,majorRoot+9,majorRoot+12],majorVtriad=[majorRoot+7,majorRoot+11,majorRoot+14],majorITriad=[majorRoot,majorRoot+4,majorRoot+7];
+ const minorIv=[minorRoot+5,minorRoot+8,minorRoot+12],minorItriad=[minorRoot,minorRoot+3,minorRoot+7];
+ document.querySelectorAll('[data-guide-demo]').forEach(btn=>btn.onclick=async()=>{
+  const demo=btn.dataset.guideDemo;btn.disabled=true;
+  try{
+   if(demo==='major-chords')await playChordSteps([majorV,majorI]);
+   if(demo==='leading')await playNotePull(majorRoot+11,majorRoot+12);
+   if(demo==='seventh')await playNotePull(majorRoot+17,majorRoot+16);
+   if(demo==='major-progression'||demo==='selected-chords')await playChordSteps([majorITriad,majorIV,majorVtriad,majorITriad],1050);
+   if(demo==='minor-chords')await playChordSteps([minorV,minorI]);
+   if(demo==='minor-progression')await playChordSteps([minorItriad,minorIv,minorV,minorItriad],1050);
+  }finally{btn.disabled=false}
+ });
+}
 const chordDefinitions=[
 {type:'major',aliases:['','maj','major'],tokens:['1','3','5'],sound:'Bright, open and settled.',role:'The home-base sound of a major key. It often acts as the tonic, but also appears as the IV and V chords in major-key harmony.',how:'A major third gives this chord its bright quality. The perfect fifth stabilizes it.'},
 {type:'minor',aliases:['m','min','minor','-'],tokens:['1','♭3','5'],sound:'Warm, thoughtful and slightly darker.',role:'The tonic sound of a minor key, and a common colour chord in major keys.',how:'Lowering the third by one semitone changes the chord from major to minor. The fifth stays perfect.'},
