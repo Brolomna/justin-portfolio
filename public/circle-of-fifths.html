@@ -230,6 +230,13 @@ button:active,.pill:active{transform:scale(.98)}
 .pitch-reset{font-size:.7rem!important;padding:6px 9px!important;border-radius:8px!important;background:#1c2c46!important}
 @media(max-width:850px){.pitch-builder-grid{grid-template-columns:1fr}.pitch-palette{grid-template-columns:repeat(6,minmax(0,1fr))}.pitch-mastery{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.pitch-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pitch-palette{grid-template-columns:repeat(4,minmax(0,1fr))}.pitch-answers{grid-template-columns:repeat(3,minmax(0,1fr))}.pitch-answer.other{grid-column:span 3}.pitch-mastery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.pitch-octave-practice{display:grid;gap:6px;margin:13px 0;max-height:310px;overflow:auto;padding-right:3px}
+.pitch-octave-row{display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.pitch-octave-row>strong{font-size:.84rem;text-align:center;color:#fff}
+.pitch-octave-row button{padding:8px 3px;border-radius:9px;background:#293b5a;font-size:.75rem}
+.pitch-octave-row button small{display:block;color:#b9c8df;font-size:.62rem}
+.pitch-stage-message{margin-top:10px;border:1px solid #3e5376;border-radius:12px;background:#111e33;padding:10px 12px;color:#bac8df;font-size:.78rem;line-height:1.5}
 </style>
 </head>
 <body><main>
@@ -239,7 +246,7 @@ button:active,.pill:active{transform:scale(.98)}
 <div class="panel"><div class="eyebrow">Selected key</div><div class="detail-title" id="keyName">C major</div><p id="relative">Relative minor: A minor</p><div class="controls"><button id="playScale" class="primary">▶ Play scale</button><button id="playArpeggio">▶ Play I chord</button></div><h3>Scale notes</h3><div class="steps" id="scaleNotes"></div><h3 style="margin-top:24px">Chords in this scale</h3><div class="chord-row" id="chords"></div><p class="muted">Explore all seven diatonic triads and all seven diatonic seventh chords. Tap any chord to hear it.</p></div>
 </section>
 <section class="panel pitch-academy" id="pitchAcademy">
- <div class="pitch-header"><div class="pitch-header-copy"><div class="eyebrow">Pitch memory · auditory learning · daily practice</div><h2>Pitch Memory Academy</h2><p>Train yourself to recognise notes by their sound, not by counting from another note. We'll start small, learn the sound across octaves, and gradually remove the colour and memory hints.</p></div><button type="button" class="pitch-reset" id="pitchReset">Reset training</button></div>
+ <div class="pitch-header"><div class="pitch-header-copy"><div class="eyebrow">Pitch memory · auditory learning · daily practice</div><h2>Pitch Memory Academy</h2><p>Train yourself to recognise notes by their sound, not by counting from another note. First learn C, D, E, F, G, A and B in one octave. Then we'll teach your ear to recognise those same notes in other octaves.</p></div><button type="button" class="pitch-reset" id="pitchReset">Reset training</button></div>
  <div class="pitch-stats" id="pitchStats"></div>
  <div class="pitch-palette-wrap">
   <div class="pitch-palette-head"><strong>Your pitch-colour map</strong><button type="button" class="pill active" id="pitchColorToggle">Colour cues: ON</button></div>
@@ -251,18 +258,18 @@ button:active,.pill:active{transform:scale(.98)}
    <div class="pitch-section-kicker">Your next note to learn</div>
    <div id="pitchLearningNote"></div>
    <div class="pitch-hint-box">Listen to this pitch in low, middle and high registers. Try humming it, then imagine its colour when you hear it again. The note name and colour are training wheels—we'll fade them out later.</div>
-   <div class="pitch-progress-head"><strong>Learning sequence</strong><span class="pitch-round" id="pitchLevelLabel">Note 1 of 12</span></div>
+   <div class="pitch-progress-head"><strong id="pitchLevelHeading">Stage 1 · C major notes</strong><span class="pitch-round" id="pitchLevelLabel">Note 1 of 7</span></div>
    <div class="pitch-progress-bar"><span id="pitchLevelBar" style="width:8.33%"></span></div>
-   <p class="pitch-tip">The same note name returns every octave. A3, A4 and A5 are all A. Learn the note's identity, not just one high or low sound. Score at least 10 of the latest 12 questions to unlock the next pitch.</p>
+   <p class="pitch-tip">For now, focus on C4 through B4 only. After the seven C-major notes are secure, we will practise hearing the same note in lower and higher octaves.</p>
   </article>
   <article class="pitch-game-card">
    <div class="pitch-game-top"><div><div class="pitch-section-kicker">Recognition practice</div><div class="pitch-prompt-title">What note did you hear?</div></div><span class="pitch-round" id="pitchRound">Ready when you are</span></div>
    <div class="pitch-mode-tabs"><button type="button" class="active" id="pitchPracticeMode">Practice · feedback</button><button type="button" id="pitchBlindMode">Blind check · no hints</button></div>
-   <div class="pitch-play-area"><div class="pitch-sound-icon">♫</div><div class="pitch-prompt-copy" id="pitchPromptCopy">A note will play in a random octave. Name its pitch class. Sometimes it is not in your learned set yet.</div><button type="button" class="primary pitch-replay" id="pitchReplay" disabled>▶ Play note</button></div>
+   <div class="pitch-play-area"><div class="pitch-sound-icon">♫</div><div class="pitch-prompt-copy" id="pitchPromptCopy">First, name C-major notes in the middle octave. Later, the same notes will appear in different octaves.</div><button type="button" class="primary pitch-replay" id="pitchReplay" disabled>▶ Play note</button></div>
    <div class="pitch-answers" id="pitchAnswers"></div>
    <div class="pitch-feedback" id="pitchFeedback">Start a 12-question round. In practice mode you'll get feedback after every answer.</div>
    <div class="pitch-game-actions"><button type="button" class="primary" id="pitchStart">▶ Start 12-note round</button><button type="button" id="pitchNext" disabled>Next note →</button></div>
-   <div class="pitch-unlock" id="pitchUnlock"><strong>Ready to add another pitch!</strong><p>Your recent accuracy is strong enough to introduce the next note. Add it when you're ready.</p><button type="button" class="primary" id="pitchAddNote">Add next note</button></div>
+   <div class="pitch-unlock" id="pitchUnlock"><strong id="pitchUnlockTitle">Ready for the next step</strong><p id="pitchUnlockCopy">Build a reliable memory before moving forward.</p><button type="button" class="primary" id="pitchAddNote">Continue</button></div>
    <div class="pitch-complete" id="pitchComplete" style="display:none"></div>
   </article>
  </div>
@@ -270,8 +277,8 @@ button:active,.pill:active{transform:scale(.98)}
  <div class="pitch-mastery" id="pitchMastery"></div>
  <details class="pitch-method">
   <summary>Why this training method?</summary>
-  <p>Research on adult pitch learning supports gradual note introduction, repeated retrieval with feedback, practice across octaves, and a final test without visual or reference-pitch help.</p>
-  <ul><li><b>One new pitch at a time:</b> you learn a small sound category before more notes are added.</li><li><b>Three octaves:</b> this trains pitch identity (chroma) rather than only one register.</li><li><b>Immediate feedback:</b> mistakes tell you exactly which sound to revisit.</li><li><b>Blind checks:</b> the final round hides colour hints and withholds feedback until the end.</li><li><b>Weak-note review:</b> the trainer gives more practice to notes you tend to miss.</li></ul>
+  <p>Research on adult pitch learning supports gradual note introduction, repeated retrieval with feedback, and testing across different octaves and timbres. This trainer separates those skills into stages so the first lessons are easier to follow.</p>
+  <ul><li><b>One new pitch at a time:</b> you learn a small sound category before more notes are added.</li><li><b>Octave transfer comes second:</b> after C–D–E–F–G–A–B are learned in one octave, the same notes are practised across three registers.</li><li><b>Immediate feedback:</b> mistakes tell you exactly which sound to revisit.</li><li><b>Blind checks:</b> the final round hides colour hints and withholds feedback until the end.</li><li><b>Weak-note review:</b> the trainer gives more practice to notes you tend to miss.</li></ul>
   <p><b>Optional memory bridge:</b> if you know a familiar song's original recording extremely well, its remembered starting pitch can act as a temporary anchor. Hum it, compare it with the learned note, and gradually stop relying on the song. Research has found that people can retain the pitch level of familiar tunes even without perfect pitch.</p><p>Use short, consistent sessions. The adult studies involved substantial practice over several weeks; this is a skill-building course, not a guaranteed shortcut to perfect pitch. Your scores are saved in this browser on this device.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12325523/" target="_blank" rel="noopener">2025 adult pitch-learning study</a> · <a href="https://doi.org/10.1371/journal.pone.0223047" target="_blank" rel="noopener">2019 adult pitch-learning study</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/2796742/" target="_blank" rel="noopener">Research on pitch memory for familiar songs</a></p>
  </details>
 </section>
@@ -499,12 +506,16 @@ const pitchClasses=[
  {name:'A♯ / B♭',short:'B♭',colour:'#b06fbd',colourName:'Purple'},
  {name:'B',short:'B',colour:'#d96898',colourName:'Rose'}
 ];
-const pitchLearningOrder=[0,7,2,9,4,11,6,1,8,3,10,5]; // Start on familiar C, then travel clockwise around the Circle of Fifths.
-const PITCH_MEMORY_KEY='circleOfFifths.pitchMemory.v1';
-function freshPitchData(){return {unlocked:1,total:0,correct:0,streak:0,bestStreak:0,recent:[],stageTrials:[],byNote:{},colourCues:true,unlockReady:false}}
+const pitchLearningOrder=[0,2,4,5,7,9,11,1,3,6,8,10]; // C major first, then the five chromatic notes.
+const PITCH_DIATONIC_COUNT=7;
+const PITCH_MEMORY_KEY='circleOfFifths.pitchMemory.v2';
+function freshPitchData(){return {phase:1,unlocked:1,total:0,correct:0,streak:0,bestStreak:0,recent:[],stageTrials:[],byNote:{},colourCues:true,unlockReady:false}}
 function loadPitchData(){
- try{const saved=JSON.parse(localStorage.getItem(PITCH_MEMORY_KEY)||'null');if(saved&&typeof saved==='object'){const clean={...freshPitchData(),...saved};clean.unlocked=Math.max(1,Math.min(12,Number(clean.unlocked)||1));clean.recent=Array.isArray(clean.recent)?clean.recent.slice(-40):[];clean.stageTrials=Array.isArray(clean.stageTrials)?clean.stageTrials.slice(-12):[];clean.byNote=clean.byNote&&typeof clean.byNote==='object'?clean.byNote:{};return clean}}
- catch(err){console.warn('Pitch progress could not be loaded',err)}
+ try{const saved=JSON.parse(localStorage.getItem(PITCH_MEMORY_KEY)||'null');if(saved&&typeof saved==='object'){
+  const clean={...freshPitchData(),...saved};clean.phase=Math.max(1,Math.min(4,Number(clean.phase)||1));clean.unlocked=Math.max(1,Math.min(12,Number(clean.unlocked)||1));
+  if(clean.phase===1)clean.unlocked=Math.min(7,clean.unlocked);if(clean.phase===2)clean.unlocked=7;if(clean.phase===3)clean.unlocked=Math.max(8,clean.unlocked);if(clean.phase===4)clean.unlocked=12;
+  clean.recent=Array.isArray(clean.recent)?clean.recent.slice(-40):[];clean.stageTrials=Array.isArray(clean.stageTrials)?clean.stageTrials.slice(-12):[];clean.byNote=clean.byNote&&typeof clean.byNote==='object'?clean.byNote:{};return clean;
+ }}catch(err){console.warn('Pitch progress could not be loaded',err)}
  return freshPitchData();
 }
 let pitchData=loadPitchData();
@@ -513,9 +524,16 @@ function savePitchData(){try{localStorage.setItem(PITCH_MEMORY_KEY,JSON.stringif
 function pitchLabel(pc){return pitchClasses[pc].short}
 function pitchMidi(pc,octave){return 12*(octave+1)+pc}
 function pitchHz(midi){return 440*Math.pow(2,(midi-69)/12)}
-function pitchNoteForNext(){return pitchData.unlocked>=12?null:pitchLearningOrder[pitchData.unlocked-1]}
+function pitchNoteForNext(){if(pitchData.phase===1||pitchData.phase===3)return pitchLearningOrder[pitchData.unlocked-1]??null;return null}
 function activePitchClasses(){return pitchLearningOrder.slice(0,pitchData.unlocked)}
 function pitchStatsFor(pc){return pitchData.byNote[pc]||(pitchData.byNote[pc]={correct:0,attempts:0,streak:0})}
+function pitchPhaseOctaves(){return pitchData.phase===2||pitchData.phase===4?[3,4,5]:[4]}
+function pitchPhaseTitle(){return ['','Stage 1 · C major notes','Stage 2 · octave transfer','Stage 3 · chromatic notes','Stage 4 · full-range recognition'][pitchData.phase]}
+function pitchStageReady(){
+ const recent=pitchData.stageTrials;if(recent.length<12||recent.filter(Boolean).length<10)return false;
+ const minimum=pitchData.phase===2?4:5,accuracyFloor=pitchData.phase===2?.75:.8;
+ return activePitchClasses().every(pc=>{const s=pitchStatsFor(pc);return s.attempts>=minimum&&s.correct/s.attempts>=accuracyFloor});
+}
 function renderPitchPalette(){
  const active=new Set(activePitchClasses()),blind=pitchMode==='blind',showColours=pitchData.colourCues&&!blind;
  $('pitchPalette').innerHTML=pitchClasses.map((p,pc)=>{
@@ -527,18 +545,26 @@ function renderPitchPalette(){
  $('pitchColorToggle').classList.toggle('active',pitchData.colourCues);
 }
 function renderPitchLearningCard(){
- const pc=pitchNoteForNext(),el=$('pitchLearningNote');
- if(pitchMode==='blind'){el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:#58647a"></span><div><div class="pitch-learning-name">No previews</div><div class="pitch-learning-sub">Blind check: no note names, colour hints or reference samples here.</div></div></div>';$('pitchLevelLabel').textContent='Blind check active';$('pitchLevelBar').style.width=((pitchData.unlocked/12)*100)+'%';return}
- if(pc===null){
-  el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:linear-gradient(135deg,#e9c77a,#8f72d1)"></span><div><div class="pitch-learning-name">All 12 notes</div><div class="pitch-learning-sub">You have unlocked the full chromatic set. Keep training until recognition becomes fast and stable.</div></div></div>';
-  $('pitchLevelLabel').textContent='12 of 12 unlocked';$('pitchLevelBar').style.width='100%';return
+ const el=$('pitchLearningNote');$('pitchLevelHeading').textContent=pitchPhaseTitle();
+ if(pitchMode==='blind'){
+  el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:#58647a"></span><div><div class="pitch-learning-name">No previews</div><div class="pitch-learning-sub">Blind check: no note names, colour hints or reference samples here.</div></div></div>';
+  $('pitchLevelLabel').textContent='Blind check active';$('pitchLevelBar').style.width=(pitchData.phase===1?pitchData.unlocked/7:pitchData.unlocked/12)*100+'%';return;
  }
- const p=pitchClasses[pc],freq=Math.round(pitchHz(pitchMidi(pc,4)));
- el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:'+p.colour+'"></span><div><div class="pitch-learning-name">'+p.name+'</div><div class="pitch-learning-sub">'+p.colourName+' · '+freq+' Hz at octave 4</div></div></div><div class="pitch-octaves"><button type="button" data-learn-octave="3">Hear octave 3<small>'+pitchLabel(pc)+'3</small></button><button type="button" data-learn-octave="4">Hear octave 4<small>'+pitchLabel(pc)+'4</small></button><button type="button" data-learn-octave="5">Hear octave 5<small>'+pitchLabel(pc)+'5</small></button></div><button type="button" class="primary" id="pitchHearAllOctaves">▶ Hear all three octaves</button>';
- document.querySelectorAll('[data-learn-octave]').forEach(btn=>btn.addEventListener('click',()=>play([pitchMidi(pc,Number(btn.dataset.learnOctave))])));
- $('pitchHearAllOctaves').onclick=async()=>{for(const oct of [3,4,5]){await play([pitchMidi(pc,oct)]);await waitMs(700)}};
- $('pitchLevelLabel').textContent='Note '+(pitchData.unlocked+1)+' of 12';$('pitchLevelBar').style.width=((pitchData.unlocked/12)*100)+'%';
+ if(pitchData.phase===2||pitchData.phase===4){
+  const notes=activePitchClasses(),title=pitchData.phase===2?'The C-major notes in three octaves':'All 12 notes in three octaves',subtitle=pitchData.phase===2?'Compare the same seven note names in low, middle and high registers.':'Review any note in the low, middle and high registers.';
+  el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:linear-gradient(135deg,#e9c77a,#8f72d1)"></span><div><div class="pitch-learning-name">'+title+'</div><div class="pitch-learning-sub">'+subtitle+'</div></div></div><div class="pitch-octave-practice">'+notes.map(pc=>'<div class="pitch-octave-row"><strong>'+pitchLabel(pc)+'</strong>'+[3,4,5].map(oct=>'<button type="button" data-learn-pc="'+pc+'" data-learn-octave="'+oct+'">'+pitchLabel(pc)+oct+'<small>'+octaveRegister(oct)+'</small></button>').join('')+'</div>').join('')+'</div><div class="pitch-stage-message">'+(pitchData.phase===2?'The note name stays the same even when the sound is higher or lower. Identify C, not whether it is C3, C4 or C5.':'All 12 pitch classes are mixed across three octaves. Listen for note identity rather than register.')+'</div>';
+  document.querySelectorAll('[data-learn-pc]').forEach(btn=>btn.addEventListener('click',()=>play([pitchMidi(Number(btn.dataset.learnPc),Number(btn.dataset.learnOctave))])));
+  $('pitchLevelLabel').textContent=pitchData.phase===2?'7 of 7 scale notes · octave practice':'12 of 12 · full register';$('pitchLevelBar').style.width='100%';return;
+ }
+ const pc=pitchNoteForNext();
+ if(pc===null){el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:linear-gradient(135deg,#e9c77a,#8f72d1)"></span><div><div class="pitch-learning-name">All 12 pitch classes</div><div class="pitch-learning-sub">The chromatic set is complete. Move into full-range recognition.</div></div></div>';$('pitchLevelLabel').textContent='12 of 12 notes';$('pitchLevelBar').style.width='100%';return}
+ const p=pitchClasses[pc],freq=Math.round(pitchHz(pitchMidi(pc,4))),stageOne=pitchData.phase===1;
+ el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:'+p.colour+'"></span><div><div class="pitch-learning-name">'+p.name+'</div><div class="pitch-learning-sub">'+p.colourName+' · '+freq+' Hz · '+pitchLabel(pc)+'4</div></div></div><button type="button" class="primary" id="pitchHearLessonNote">▶ Hear '+pitchLabel(pc)+'4</button><div class="pitch-stage-message">'+(stageOne?'Learn this note in the middle octave first. Hum it, then connect its sound to its name and colour.':'Add this chromatic note to the familiar C-major set. Stay in octave 4 until all 12 are learned.')+'</div>';
+ $('pitchHearLessonNote').onclick=()=>play([pitchMidi(pc,4)]);
+ $('pitchLevelLabel').textContent=stageOne?'C-major note '+pitchData.unlocked+' of 7':'Chromatic note '+(pitchData.unlocked-7)+' of 5';
+ $('pitchLevelBar').style.width=(stageOne?pitchData.unlocked/7:pitchData.unlocked/12)*100+'%';
 }
+function octaveRegister(oct){return oct===3?'Low':oct===4?'Middle':'High'}
 function renderPitchMastery(){
  const active=activePitchClasses(),items=active.map(pc=>{
   const s=pitchStatsFor(pc),acc=s.attempts?Math.round(s.correct/s.attempts*100):0;
@@ -551,12 +577,22 @@ function renderPitchMastery(){
 }
 function renderPitchStats(){
  const acc=pitchData.total?Math.round(pitchData.correct/pitchData.total*100):0;
- const familiar=activePitchClasses().filter(pc=>{const s=pitchStatsFor(pc);return s.attempts>=6&&s.correct/s.attempts>=.8}).length;
- $('pitchStats').innerHTML='<div class="pitch-stat"><strong>'+pitchData.unlocked+'/12</strong><span>Notes unlocked</span></div><div class="pitch-stat"><strong>'+acc+'%</strong><span>All-time accuracy</span></div><div class="pitch-stat"><strong>'+pitchData.streak+'</strong><span>Current correct streak</span></div><div class="pitch-stat"><strong>'+familiar+'</strong><span>Notes becoming familiar</span></div>';
+ const familiar=activePitchClasses().filter(pc=>{const s=pitchStatsFor(pc);return s.attempts>=5&&s.correct/s.attempts>=.8}).length;
+ const display=pitchData.phase<=2?Math.min(pitchData.unlocked,7)+'/7':pitchData.unlocked+'/12',label=pitchData.phase<=2?'C-major notes':pitchData.phase===3?'Chromatic notes':'Pitch classes';
+ $('pitchStats').innerHTML='<div class="pitch-stat"><strong>'+display+'</strong><span>'+label+'</span></div><div class="pitch-stat"><strong>'+acc+'%</strong><span>All-time accuracy</span></div><div class="pitch-stat"><strong>'+pitchData.streak+'</strong><span>Current correct streak</span></div><div class="pitch-stat"><strong>'+familiar+'</strong><span>Notes becoming familiar</span></div>';
 }
 function renderPitchProgress(){
  renderPitchStats();renderPitchMastery();renderPitchLearningCard();renderPitchPalette();
- $('pitchUnlock').classList.toggle('show',!!pitchData.unlockReady&&pitchData.unlocked<12);
+ const show=!!pitchData.unlockReady&&pitchData.phase<4;$('pitchUnlock').classList.toggle('show',show);
+ if(show){
+  let title,copy,button;
+  if(pitchData.phase===1&&pitchData.unlocked<7){const next=pitchClasses[pitchLearningOrder[pitchData.unlocked]];title='Ready to add '+next.name;copy='Your recent score is strong, and the notes you have learned are becoming reliable. Add the next note in the C-major scale.';button='Add '+next.short}
+  else if(pitchData.phase===1){title='The C-major octave is ready';copy='You have learned C, D, E, F, G, A and B in one octave. Now practise recognising those same notes when they move to lower or higher octaves.';button='Start octave training'}
+  else if(pitchData.phase===2){title='Ready for the chromatic notes';copy='You have practised all seven C-major notes across three octaves. Next we will add the five notes between the white keys.';button='Add first sharp / flat'}
+  else if(pitchData.phase===3&&pitchData.unlocked<12){const next=pitchClasses[pitchLearningOrder[pitchData.unlocked]];title='Ready to add '+next.name;copy='Your current set is becoming reliable. Add this next chromatic pitch in the same middle octave.';button='Add '+next.short}
+  else{title='All 12 notes are learned in one octave';copy='Now combine the full chromatic set with low, middle and high registers. This is the final generalisation stage.';button='Start full-range training'}
+  $('pitchUnlockTitle').textContent=title;$('pitchUnlockCopy').textContent=copy;$('pitchAddNote').textContent=button;
+ }
 }
 function chooseWeightedPitch(pcs){
  const weights=pcs.map(pc=>{const s=pitchStatsFor(pc),acc=s.attempts?s.correct/s.attempts:.5;return 1+(1-acc)*3+(s.attempts<5?.75:0)});
@@ -566,24 +602,13 @@ function chooseWeightedPitch(pcs){
 }
 function newPitchTrial(){
  const active=activePitchClasses(),isFull=active.length===12,known=Math.random()<(isFull?1:.68);
- let pc;
- if(known)pc=chooseWeightedPitch(active);
- else{const outside=pitchLearningOrder.slice(pitchData.unlocked);pc=outside[Math.floor(Math.random()*outside.length)]}
- let candidates=[];
- for(const oct of [3,4,5])candidates.push(pitchMidi(pc,oct));
- let suitable=candidates.filter(n=>pitchLastMidi===null||Math.abs(n-pitchLastMidi)>12);
- if(!suitable.length)suitable=candidates;
- const midi=suitable[Math.floor(Math.random()*suitable.length)];
- pitchLastMidi=midi;
- pitchTrial={pc,midi,known:active.includes(pc)};
- pitchAnswered=false;
- $('pitchPromptCopy').textContent='A note is ready. Listen first, then choose its name.';
- $('pitchRound').textContent='Question '+(pitchSession.done+1)+' of 12';
- $('pitchReplay').disabled=pitchMode==='blind';
- $('pitchReplay').onclick=()=>play([pitchTrial.midi]);
- renderPitchAnswers();$('pitchFeedback').className='pitch-feedback';$('pitchFeedback').textContent='Listen carefully. The note may appear in any of three octaves.';
- $('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';
- play([midi]);
+ let pc;if(known)pc=chooseWeightedPitch(active);else{const outside=pitchLearningOrder.slice(pitchData.unlocked);pc=outside[Math.floor(Math.random()*outside.length)]}
+ const octaves=pitchPhaseOctaves(),oct=octaves[Math.floor(Math.random()*octaves.length)],midi=pitchMidi(pc,oct);
+ pitchLastMidi=midi;pitchTrial={pc,midi,octave:oct,known:active.includes(pc)};pitchAnswered=false;
+ $('pitchPromptCopy').textContent=octaves.length===1?'All sounds are in octave 4. Listen for the note name.':'The note may be low, middle or high. Identify its pitch class, not its octave.';
+ $('pitchRound').textContent='Question '+(pitchSession.done+1)+' of 12';$('pitchReplay').disabled=pitchMode==='blind';$('pitchReplay').onclick=()=>play([pitchTrial.midi]);
+ renderPitchAnswers();$('pitchFeedback').className='pitch-feedback';$('pitchFeedback').textContent=octaves.length===1?'One octave only: focus on C, D, E, F, G, A and B.':'Listen for the same note identity even when its register changes.';
+ $('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';play([midi]);
 }
 function renderPitchAnswers(){
  const active=activePitchClasses(),showColours=pitchData.colourCues&&pitchMode==='practice';
@@ -622,7 +647,7 @@ function answerPitch(choice){
  if(pitchTrial.known){const s=pitchStatsFor(pitchTrial.pc);s.attempts++;if(correct){s.correct++;s.streak=(s.streak||0)+1}else{s.streak=0}}
  pitchData.recent.push({pc:pitchTrial.pc,known:pitchTrial.known,correct,blind:pitchSession.blind,at:Date.now()});pitchData.recent=pitchData.recent.slice(-40);
  pitchData.stageTrials.push(correct);pitchData.stageTrials=pitchData.stageTrials.slice(-12);
- if(pitchData.unlocked<12&&pitchData.stageTrials.length>=12&&pitchData.stageTrials.filter(Boolean).length>=10)pitchData.unlockReady=true;
+ pitchData.unlockReady=pitchStageReady();
  savePitchData();renderPitchStats();renderPitchMastery();
  document.querySelectorAll('[data-pitch-answer]').forEach(btn=>btn.disabled=true);
  if(!pitchSession.blind){
@@ -645,7 +670,7 @@ function finishPitchSession(){
  $('pitchReplay').disabled=true;
  $('pitchComplete').style.display='block';
  $('pitchComplete').innerHTML='<strong>'+ (pct>=80?'Nice work — keep that sound memory growing.':'Good training data. The missed notes will get extra practice.')+'</strong><p class="pitch-tip">'+pitchSession.correct+'/12 correct. '+(blind?'No colour hints or answer feedback were used during this check.':'You received feedback after each answer.')+'</p>';
- if(pitchData.unlocked<12&&pitchData.stageTrials.length>=12&&pitchData.stageTrials.filter(Boolean).length>=10)pitchData.unlockReady=true;
+ pitchData.unlockReady=pitchStageReady();
  savePitchData();renderPitchProgress();
 }
 function nextPitchQuestion(){
@@ -658,13 +683,16 @@ function togglePitchColours(){
  if(pitchTrial&&!pitchAnswered)renderPitchAnswers();
 }
 function addNextPitch(){
- if(!pitchData.unlockReady||pitchData.unlocked>=12)return;
- pitchData.unlocked++;pitchData.stageTrials=[];pitchData.unlockReady=false;pitchLastMidi=null;pitchMode='practice';
+ if(!pitchData.unlockReady||pitchData.phase>=4)return;
+ if(pitchData.phase===1){if(pitchData.unlocked<7)pitchData.unlocked++;else pitchData.phase=2}
+ else if(pitchData.phase===2){pitchData.phase=3;pitchData.unlocked=8}
+ else if(pitchData.phase===3){if(pitchData.unlocked<12)pitchData.unlocked++;else pitchData.phase=4}
+ pitchData.stageTrials=[];pitchData.unlockReady=false;pitchLastMidi=null;pitchMode='practice';
  savePitchData();pitchSession=null;pitchTrial=null;
  $('pitchPracticeMode').classList.add('active');$('pitchBlindMode').classList.remove('active');
- $('pitchAnswers').innerHTML='';$('pitchRound').textContent='New note unlocked';$('pitchPromptCopy').textContent='Study the new note in three octaves, then start another round.';$('pitchReplay').disabled=true;$('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';$('pitchStart').textContent='▶ Start 12-note round';$('pitchComplete').style.display='none';
- renderPitchProgress();
- $('pitchFeedback').className='pitch-feedback good';$('pitchFeedback').textContent='New note added: '+pitchClasses[pitchLearningOrder[pitchData.unlocked-1]].name+'. Listen to it in all three registers before practising.';
+ $('pitchAnswers').innerHTML='';$('pitchRound').textContent='Stage changed';$('pitchPromptCopy').textContent='Study the current note set, then start another round.';$('pitchReplay').disabled=true;$('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';$('pitchStart').textContent='▶ Start 12-note round';$('pitchComplete').style.display='none';
+ renderPitchProgress();$('pitchFeedback').className='pitch-feedback good';
+ $('pitchFeedback').textContent=pitchData.phase===2?'C major unlocked. Now compare the same seven notes across octaves.':pitchData.phase===4?'All 12 note names are unlocked. Now practise the full chromatic set across octaves.':'New note added: '+pitchClasses[pitchLearningOrder[pitchData.unlocked-1]].name+'. Stay in octave 4 while learning this note.';
 }
 function installPitchTrainer(){
  $('pitchColorToggle').onclick=togglePitchColours;
