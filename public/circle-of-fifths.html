@@ -515,7 +515,7 @@ function savePitchData(){try{localStorage.setItem(PITCH_MEMORY_KEY,JSON.stringif
 function pitchLabel(pc){return pitchClasses[pc].short}
 function pitchMidi(pc,octave){return 12*(octave+1)+pc}
 function pitchHz(midi){return 440*Math.pow(2,(midi-69)/12)}
-function pitchNoteForNext(){return pitchLearningOrder[pitchData.unlocked]===undefined?null:pitchLearningOrder[pitchData.unlocked]}
+function pitchNoteForNext(){return pitchData.unlocked>=12?null:pitchLearningOrder[pitchData.unlocked-1]}
 function activePitchClasses(){return pitchLearningOrder.slice(0,pitchData.unlocked)}
 function pitchStatsFor(pc){return pitchData.byNote[pc]||(pitchData.byNote[pc]={correct:0,attempts:0,streak:0})}
 function renderPitchPalette(){
@@ -580,7 +580,7 @@ function newPitchTrial(){
  pitchAnswered=false;
  $('pitchPromptCopy').textContent='A note is ready. Listen first, then choose its name.';
  $('pitchRound').textContent='Question '+(pitchSession.done+1)+' of 12';
- $('pitchReplay').disabled=false;
+ $('pitchReplay').disabled=pitchMode==='blind';
  $('pitchReplay').onclick=()=>play([pitchTrial.midi]);
  renderPitchAnswers();$('pitchFeedback').className='pitch-feedback';$('pitchFeedback').textContent='Listen carefully. The note may appear in any of three octaves.';
  $('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';
@@ -597,7 +597,7 @@ function renderPitchAnswers(){
  document.querySelectorAll('[data-pitch-answer]').forEach(btn=>btn.addEventListener('click',()=>answerPitch(btn.dataset.pitchAnswer)));
 }
 function startPitchSession(mode){
- pitchMode=mode; pitchSession={done:0,correct:0,blind:mode==='blind'};pitchLastMidi=null;
+ pitchMode=mode; pitchSession={done:0,correct:0,blind:mode==='blind'};pitchLastMidi=null;$('pitchNext').style.display='inline-block';
  $('pitchPracticeMode').classList.toggle('active',mode==='practice');$('pitchBlindMode').classList.toggle('active',mode==='blind');
  $('pitchComplete').style.display='none';$('pitchStart').textContent='Restart 12-note round';$('pitchNext').disabled=true;
  newPitchTrial();
