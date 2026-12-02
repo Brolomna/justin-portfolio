@@ -343,6 +343,7 @@ function chordLabel(root,q){return pitch(root)+(q==='maj'?'':q==='min'?'m':q==='
 function update(){
  renderWheel();let root=tonicMidi(selected),isMin=mode==='minor',sc=scaleFor(selected,mode),mk=isMin?'minor':'major';
  $('keyName').textContent=isMin?pitch(root-3)+' minor':selected+' major';
+ $('playArpeggio').textContent=isMin?'▶ Play i chord':'▶ Play I chord';
  $('relative').style.display=isMin?'none':'block';$('relative').textContent='Relative minor: '+pitch(root-3)+' minor';
  $('scaleNotes').innerHTML=sc.map((n,i)=>'<span>'+pitch(n)+'<small>'+['1','2','3','4','5','6','7'][i]+'</small></span>').join('');
  const roman=isMin?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°'];let html='<div class="chord-group-title">Triads</div>';
@@ -354,7 +355,7 @@ function update(){
  renderProgressions();renderHarmonyGuide();
 }
 $('majorMode').onclick=()=>{mode='major';$('majorMode').classList.add('active');$('minorMode').classList.remove('active');update()};$('minorMode').onclick=()=>{mode='minor';$('minorMode').classList.add('active');$('majorMode').classList.remove('active');update()};
-$('playScale').onclick=()=>seq([...scaleFor(selected,mode),scaleFor(selected,mode)[0]+12]);$('playArpeggio').onclick=()=>play((mode==='minor'?[0,3,7,10]:[0,4,7,11]).map(x=>tonicMidi(selected)+(mode==='minor'?-3:0)+x));
+$('playScale').onclick=()=>seq([...scaleFor(selected,mode),scaleFor(selected,mode)[0]+12]);$('playArpeggio').onclick=()=>play((mode==='minor'?[0,3,7]:[0,4,7]).map(x=>tonicMidi(selected)+(mode==='minor'?-3:0)+x));
 function waitMs(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 async function playChordSteps(chords,delay=1250){for(const chord of chords){await play(chord);await waitMs(delay)}}
 async function playNotePull(from,to){await play([from]);await waitMs(430);await play([to])}
