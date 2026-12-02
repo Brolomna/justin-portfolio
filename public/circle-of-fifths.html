@@ -255,12 +255,12 @@ button:active,.pill:active{transform:scale(.98)}
    <div class="pitch-hint-box">Listen to this pitch in low, middle and high registers. Try humming it, then imagine its colour when you hear it again. The note name and colour are training wheels—we'll fade them out later.</div>
    <div class="pitch-progress-head"><strong>Learning sequence</strong><span class="pitch-round" id="pitchLevelLabel">Note 1 of 12</span></div>
    <div class="pitch-progress-bar"><span id="pitchLevelBar" style="width:8.33%"></span></div>
-   <p class="pitch-tip">The same note name returns every octave. A3, A4 and A5 are all A. Learn the note's identity, not just one high or low sound.</p>
+   <p class="pitch-tip">The same note name returns every octave. A3, A4 and A5 are all A. Learn the note's identity, not just one high or low sound. Score at least 10 of the latest 12 questions to unlock the next pitch.</p>
   </article>
   <article class="pitch-game-card">
    <div class="pitch-game-top"><div><div class="pitch-section-kicker">Recognition practice</div><div class="pitch-prompt-title">What note did you hear?</div></div><span class="pitch-round" id="pitchRound">Ready when you are</span></div>
    <div class="pitch-mode-tabs"><button type="button" class="active" id="pitchPracticeMode">Practice · feedback</button><button type="button" id="pitchBlindMode">Blind check · no hints</button></div>
-   <div class="pitch-play-area"><div class="pitch-sound-icon">♫</div><div class="pitch-prompt-copy" id="pitchPromptCopy">A note will play in a random octave. Name its pitch class.</div><button type="button" class="primary pitch-replay" id="pitchReplay" disabled>▶ Play note</button></div>
+   <div class="pitch-play-area"><div class="pitch-sound-icon">♫</div><div class="pitch-prompt-copy" id="pitchPromptCopy">A note will play in a random octave. Name its pitch class. Sometimes it is not in your learned set yet.</div><button type="button" class="primary pitch-replay" id="pitchReplay" disabled>▶ Play note</button></div>
    <div class="pitch-answers" id="pitchAnswers"></div>
    <div class="pitch-feedback" id="pitchFeedback">Start a 12-question round. In practice mode you'll get feedback after every answer.</div>
    <div class="pitch-game-actions"><button type="button" class="primary" id="pitchStart">▶ Start 12-note round</button><button type="button" id="pitchNext" disabled>Next note →</button></div>
@@ -538,7 +538,7 @@ function renderPitchLearningCard(){
  const p=pitchClasses[pc],freq=Math.round(pitchHz(pitchMidi(pc,4)));
  el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:'+p.colour+'"></span><div><div class="pitch-learning-name">'+p.name+'</div><div class="pitch-learning-sub">'+p.colourName+' · '+freq+' Hz at octave 4</div></div></div><div class="pitch-octaves"><button type="button" data-learn-octave="3">Hear octave 3<small>'+pitchLabel(pc)+'3</small></button><button type="button" data-learn-octave="4">Hear octave 4<small>'+pitchLabel(pc)+'4</small></button><button type="button" data-learn-octave="5">Hear octave 5<small>'+pitchLabel(pc)+'5</small></button></div><button type="button" class="primary" id="pitchHearAllOctaves">▶ Hear all three octaves</button>';
  document.querySelectorAll('[data-learn-octave]').forEach(btn=>btn.addEventListener('click',()=>play([pitchMidi(pc,Number(btn.dataset.learnOctave))])));
- $('pitchHearAllOctaves').onclick=async()=>{for(const oct of [3,4,5]){await play([pitchMidi(pc,oct)]);await waitMs(350)}};
+ $('pitchHearAllOctaves').onclick=async()=>{for(const oct of [3,4,5]){await play([pitchMidi(pc,oct)]);await waitMs(700)}};
  $('pitchLevelLabel').textContent='Note '+(pitchData.unlocked+1)+' of 12';$('pitchLevelBar').style.width=((pitchData.unlocked/12)*100)+'%';
 }
 function renderPitchMastery(){
