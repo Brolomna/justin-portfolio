@@ -597,6 +597,18 @@ function renderPitchAnswers(){
  $('pitchAnswers').innerHTML=buttons.join('');
  document.querySelectorAll('[data-pitch-answer]').forEach(btn=>btn.addEventListener('click',()=>answerPitch(btn.dataset.pitchAnswer)));
 }
+function selectPitchMode(mode){
+ pitchMode=mode;pitchSession=null;pitchTrial=null;pitchLastMidi=null;
+ $('pitchPracticeMode').classList.toggle('active',mode==='practice');$('pitchBlindMode').classList.toggle('active',mode==='blind');
+ renderPitchPalette();renderPitchLearningCard();
+ $('pitchComplete').style.display='none';$('pitchAnswers').innerHTML='';
+ $('pitchRound').textContent='Ready when you are';
+ $('pitchPromptCopy').textContent=mode==='blind'?'No previews or colour hints. Start when you are ready.':'A note will play in a random octave. Name its pitch class.';
+ $('pitchFeedback').className='pitch-feedback';
+ $('pitchFeedback').textContent=mode==='blind'?'The blind check hides colour cues and withholds feedback until the end.':'Start a round to practise with feedback after each answer.';
+ $('pitchReplay').disabled=true;$('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';
+ $('pitchStart').textContent='▶ Start 12-note round';
+}
 function startPitchSession(mode){
  pitchMode=mode; pitchSession={done:0,correct:0,blind:mode==='blind'};pitchLastMidi=null;$('pitchNext').style.display='inline-block';
  $('pitchPracticeMode').classList.toggle('active',mode==='practice');$('pitchBlindMode').classList.toggle('active',mode==='blind');renderPitchPalette();renderPitchLearningCard();
@@ -649,16 +661,17 @@ function togglePitchColours(){
 }
 function addNextPitch(){
  if(!pitchData.unlockReady||pitchData.unlocked>=12)return;
- pitchData.unlocked++;pitchData.stageTrials=[];pitchData.unlockReady=false;pitchLastMidi=null;
+ pitchData.unlocked++;pitchData.stageTrials=[];pitchData.unlockReady=false;pitchLastMidi=null;pitchMode='practice';
  savePitchData();pitchSession=null;pitchTrial=null;
- $('pitchAnswers').innerHTML='';$('pitchRound').textContent='New note unlocked';$('pitchPromptCopy').textContent='Study the new note in three octaves, then start another round.';$('pitchReplay').disabled=true;$('pitchNext').disabled=true;$('pitchComplete').style.display='none';
+ $('pitchPracticeMode').classList.add('active');$('pitchBlindMode').classList.remove('active');
+ $('pitchAnswers').innerHTML='';$('pitchRound').textContent='New note unlocked';$('pitchPromptCopy').textContent='Study the new note in three octaves, then start another round.';$('pitchReplay').disabled=true;$('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';$('pitchStart').textContent='▶ Start 12-note round';$('pitchComplete').style.display='none';
  renderPitchProgress();
  $('pitchFeedback').className='pitch-feedback good';$('pitchFeedback').textContent='New note added: '+pitchClasses[pitchLearningOrder[pitchData.unlocked-1]].name+'. Listen to it in all three registers before practising.';
 }
 function installPitchTrainer(){
  $('pitchColorToggle').onclick=togglePitchColours;
- $('pitchPracticeMode').onclick=()=>startPitchSession('practice');
- $('pitchBlindMode').onclick=()=>startPitchSession('blind');
+ $('pitchPracticeMode').onclick=()=>selectPitchMode('practice');
+ $('pitchBlindMode').onclick=()=>selectPitchMode('blind');
  $('pitchStart').onclick=()=>startPitchSession(pitchMode);
  $('pitchNext').onclick=nextPitchQuestion;
  $('pitchAddNote').onclick=addNextPitch;
