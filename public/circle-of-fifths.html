@@ -146,14 +146,12 @@ button:active,.pill:active{transform:scale(.98)}
 @media(max-width:430px){.guide-card{padding:13px}.guide-flow span{padding:8px}.pull-note strong{font-size:1.08rem}}
 
 /* Interactive scale-degree note pads */
-.steps .scale-note{position:relative;appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:66px;border:1px solid #354665;border-radius:12px;padding:9px 3px;background:linear-gradient(155deg,#283955,#202d46);color:var(--ink);font:inherit;cursor:pointer;transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease}
-.steps .scale-note:hover{border-color:#b49cff;background:linear-gradient(155deg,#384a6c,#293854);transform:translateY(-2px)}
+.steps .scale-note{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;height:62px;min-height:0;border:1px solid #354665;border-radius:12px;padding:5px 3px;background:linear-gradient(155deg,#283955,#202d46);color:var(--ink);font:inherit;cursor:pointer;transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease}
+.steps .scale-note:hover{border-color:#b49cff;background:linear-gradient(155deg,#384a6c,#293854)}
 .steps .scale-note:active{transform:scale(.96)}
 .steps .scale-note:focus-visible{outline:2px solid #c8b5ff;outline-offset:2px}
-.steps .scale-note .scale-note-name{font-size:1rem;font-weight:850;line-height:1.35}
-.steps .scale-note small{display:block;color:#c0cce2;font-size:.72rem;line-height:1.35}
-.steps .scale-note .scale-note-play{font-size:.53rem;color:#aebbd5;opacity:0;transition:opacity .14s;line-height:1;margin-top:3px}
-.steps .scale-note:hover .scale-note-play,.steps .scale-note.playing .scale-note-play{opacity:1}
+.steps .scale-note .scale-note-name{font-size:1rem;font-weight:850;line-height:1.2}
+.steps .scale-note small{display:block;color:#c0cce2;font-size:.72rem;line-height:1.2;margin-top:3px}
 .steps .scale-note.playing{background:linear-gradient(150deg,#7056aa,#46396e);border-color:#d6c5ff;box-shadow:0 0 0 2px #a78bfa2b}
 .steps .scale-note.playing small{color:#f1eaff}
 
@@ -470,7 +468,7 @@ function update(){
  $('keyName').textContent=isMin?pitch(root-3)+' minor':selected+' major';
  $('playArpeggio').textContent=isMin?'▶ Play i chord':'▶ Play I chord';
  $('relative').style.display=isMin?'none':'block';$('relative').textContent='Relative minor: '+pitch(root-3)+' minor';
- $('scaleNotes').innerHTML=sc.map((n,i)=>'<button type="button" class="scale-note" data-note="'+n+'" aria-label="Play '+pitch(n)+', scale degree '+(i+1)+'"><span class="scale-note-name">'+pitch(n)+'</span><small>'+['1','2','3','4','5','6','7'][i]+'</small><span class="scale-note-play">▶</span></button>').join('');
+ $('scaleNotes').innerHTML=sc.map((n,i)=>'<button type="button" class="scale-note" data-note="'+n+'" aria-label="Play '+pitch(n)+', scale degree '+(i+1)+'"><span class="scale-note-name">'+pitch(n)+'</span><small>'+['1','2','3','4','5','6','7'][i]+'</small></button>').join('');
  document.querySelectorAll('#scaleNotes .scale-note').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('#scaleNotes .scale-note').forEach(note=>note.classList.remove('playing'));
   btn.classList.add('playing');
