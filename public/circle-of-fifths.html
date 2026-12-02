@@ -237,13 +237,57 @@ button:active,.pill:active{transform:scale(.98)}
 .pitch-octave-row button{padding:8px 3px;border-radius:9px;background:#293b5a;font-size:.75rem}
 .pitch-octave-row button small{display:block;color:#b9c8df;font-size:.62rem}
 .pitch-stage-message{margin-top:10px;border:1px solid #3e5376;border-radius:12px;background:#111e33;padding:10px 12px;color:#bac8df;font-size:.78rem;line-height:1.5}
+
+/* Compact playable C-octave keyboard */
+.mini-piano-panel{margin:18px 0 6px;padding:14px;border:1px solid #354866;border-radius:16px;background:linear-gradient(145deg,#182741,#101b30)}
+.mini-piano-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mini-piano-heading h3{font-size:1rem;margin:0}
+.mini-piano-heading p{font-size:.73rem;color:#aebcd5;margin:4px 0 0}
+.mini-piano-status{font-size:.7rem;color:#d8cbff;min-height:18px}
+.mini-piano{position:relative;padding-top:7px;margin:0 0 6px}
+.piano-white-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.piano-key{appearance:none;font-family:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .08s,background .08s,border-color .08s,box-shadow .08s}
+.piano-white-key{height:112px;min-width:0;border:1px solid #bac5d6;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#fff 0%,#f1f3f8 78%,#d9dfeb 100%);color:#18243a;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 2px 9px;gap:4px;box-shadow:0 5px 0 #8d9bb2,0 7px 10px #0003}
+.piano-white-key strong{font-size:.86rem;line-height:1.1}
+.piano-white-key small{font-size:.68rem;color:#58657b;font-weight:800}
+.piano-black-key{position:absolute;z-index:2;top:7px;width:7.1%;height:65px;border:1px solid #0b1020;border-radius:0 0 7px 7px;background:linear-gradient(180deg,#26334d 0%,#0b1221 75%,#050914 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:5px 1px 7px;gap:3px;box-shadow:0 5px 7px #0008,inset 0 1px #ffffff24}
+.piano-black-key strong{font-size:.69rem;line-height:1.05}
+.piano-black-key small{font-size:.62rem;color:#d9d0f4;font-weight:850}
+.piano-key.is-playing,.piano-key:active{transform:translateY(3px)}
+.piano-white-key.is-playing{background:linear-gradient(180deg,#e6ddff,#c3b1f5);border-color:#9478d2;box-shadow:0 2px 0 #70549f,0 3px 8px #0004}
+.piano-black-key.is-playing{background:linear-gradient(180deg,#8d72cb,#44356e);border-color:#d8c8ff;box-shadow:0 2px 5px #0008,inset 0 1px #ffffff55}
+.piano-key:focus-visible{outline:3px solid #c7b5ff;outline-offset:2px}
+.piano-legend{display:flex;gap:12px;flex-wrap:wrap;color:#9eacc7;font-size:.68rem;margin-top:8px}
+.piano-legend b{color:#e2d7ff}
+@media(max-width:440px){.mini-piano-panel{padding:10px}.piano-white-key{height:94px}.piano-black-key{height:56px;width:7.4%}.piano-white-key strong{font-size:.76rem}.piano-black-key strong{font-size:.61rem}}
 </style>
 </head>
 <body><main>
 <header class="hero"><div class="eyebrow">Guitar · harmony · ear training</div><h1>The Circle of Fifths</h1><p>A hands-on music theory lab. Choose a key, explore its relative minor, build chords, change inversions, and hear the notes.</p></header>
 <section class="layout">
 <div class="panel"><div class="controls"><span class="eyebrow">Interactive wheel</span><button id="majorMode" class="pill active">Major keys</button><button id="minorMode" class="pill">Relative minors</button></div><div class="circle-wrap"><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="Clickable circle of fifths"></svg></div><p class="muted">Clockwise = up a perfect fifth (7 semitones). Counterclockwise = up a perfect fourth (5 semitones). The outer ring is major; the separate inner ring is relative minor. Each matching pair shares one slice. Click either ring to select it.</p></div>
-<div class="panel"><div class="eyebrow">Selected key</div><div class="detail-title" id="keyName">C major</div><p id="relative">Relative minor: A minor</p><div class="controls"><button id="playScale" class="primary">▶ Play scale</button><button id="playArpeggio">▶ Play I chord</button></div><h3>Scale notes</h3><div class="steps" id="scaleNotes"></div><h3 style="margin-top:24px">Chords in this scale</h3><div class="chord-row" id="chords"></div><p class="muted">Explore all seven diatonic triads and all seven diatonic seventh chords. Tap any chord to hear it.</p></div>
+<div class="panel"><div class="eyebrow">Selected key</div><div class="detail-title" id="keyName">C major</div><p id="relative">Relative minor: A minor</p><div class="controls"><button id="playScale" class="primary">▶ Play scale</button><button id="playArpeggio">▶ Play I chord</button></div><h3>Scale notes</h3><div class="steps" id="scaleNotes"></div>
+<div class="mini-piano-panel" id="miniPianoPanel">
+ <div class="mini-piano-heading"><div><h3>Play the C octave</h3><p>White keys use A S D F G H J K · black keys use W E T Y U</p></div><span class="mini-piano-status" id="pianoStatus" aria-live="polite">Ready to play</span></div>
+ <div class="mini-piano" role="group" aria-label="Playable one-octave C major piano keyboard">
+  <div class="piano-white-row" id="pianoWhiteKeys">
+   <button type="button" class="piano-key piano-white-key" data-piano-key="a" data-midi="60" aria-label="C4, keyboard A"><strong>C4</strong><small>A</small></button>
+   <button type="button" class="piano-key piano-white-key" data-piano-key="s" data-midi="62" aria-label="D4, keyboard S"><strong>D4</strong><small>S</small></button>
+   <button type="button" class="piano-key piano-white-key" data-piano-key="d" data-midi="64" aria-label="E4, keyboard D"><strong>E4</strong><small>D</small></button>
+   <button type="button" class="piano-key piano-white-key" data-piano-key="f" data-midi="65" aria-label="F4, keyboard F"><strong>F4</strong><small>F</small></button>
+   <button type="button" class="piano-key piano-white-key" data-piano-key="g" data-midi="67" aria-label="G4, keyboard G"><strong>G4</strong><small>G</small></button>
+   <button type="button" class="piano-key piano-white-key" data-piano-key="h" data-midi="69" aria-label="A4, keyboard H"><strong>A4</strong><small>H</small></button>
+   <button type="button" class="piano-key piano-white-key" data-piano-key="j" data-midi="71" aria-label="B4, keyboard J"><strong>B4</strong><small>J</small></button>
+   <button type="button" class="piano-key piano-white-key" data-piano-key="k" data-midi="72" aria-label="C5, keyboard K"><strong>C5</strong><small>K</small></button>
+  </div>
+  <button type="button" class="piano-key piano-black-key" style="left:calc(12.5% - 3.55%)" data-piano-key="w" data-midi="61" aria-label="C sharp 4, keyboard W"><strong>C♯4</strong><small>W</small></button>
+  <button type="button" class="piano-key piano-black-key" style="left:calc(25% - 3.55%)" data-piano-key="e" data-midi="63" aria-label="D sharp 4, keyboard E"><strong>D♯4</strong><small>E</small></button>
+  <button type="button" class="piano-key piano-black-key" style="left:calc(50% - 3.55%)" data-piano-key="t" data-midi="66" aria-label="F sharp 4, keyboard T"><strong>F♯4</strong><small>T</small></button>
+  <button type="button" class="piano-key piano-black-key" style="left:calc(62.5% - 3.55%)" data-piano-key="y" data-midi="68" aria-label="G sharp 4, keyboard Y"><strong>G♯4</strong><small>Y</small></button>
+  <button type="button" class="piano-key piano-black-key" style="left:calc(75% - 3.55%)" data-piano-key="u" data-midi="70" aria-label="A sharp 4, keyboard U"><strong>A♯4</strong><small>U</small></button>
+ </div>
+ <div class="piano-legend"><span><b>Click / tap</b> a key to play it</span><span><b>Computer:</b> press the letter printed on the key</span><span><b>Range:</b> C4–C5</span></div>
+</div><h3 style="margin-top:24px">Chords in this scale</h3><div class="chord-row" id="chords"></div><p class="muted">Explore all seven diatonic triads and all seven diatonic seventh chords. Tap any chord to hear it.</p></div>
 </section>
 <section class="panel pitch-academy" id="pitchAcademy">
  <div class="pitch-header"><div class="pitch-header-copy"><div class="eyebrow">Pitch memory · auditory learning · daily practice</div><h2>Pitch Memory Academy</h2><p>Train yourself to recognise notes by their sound, not by counting from another note. First learn C, D, E, F, G, A and B in one octave. Then we'll teach your ear to recognise those same notes in other octaves.</p></div><button type="button" class="pitch-reset" id="pitchReset">Reset training</button></div>
@@ -705,7 +749,38 @@ function installPitchTrainer(){
  $('pitchReset').onclick=()=>{if(!confirm('Reset all Pitch Memory Academy progress on this browser?'))return;pitchData=freshPitchData();pitchMode='practice';pitchSession=null;pitchTrial=null;pitchLastMidi=null;savePitchData();$('pitchPracticeMode').classList.add('active');$('pitchBlindMode').classList.remove('active');renderPitchProgress();$('pitchAnswers').innerHTML='';$('pitchComplete').style.display='none';$('pitchFeedback').className='pitch-feedback';$('pitchFeedback').textContent='Progress reset. Your first note is ready to learn.';$('pitchPromptCopy').textContent='A note will play when you start a round.';$('pitchReplay').disabled=true;$('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';$('pitchStart').textContent='▶ Start 12-note round';$('pitchRound').textContent='Ready when you are'};
  renderPitchProgress();
 }
-function waitMs(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+const pianoKeyNotes={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72};
+const pianoHeldKeys=new Set();
+function pianoButton(key){return document.querySelector('[data-piano-key="'+key+'"]')}
+function playPianoKey(key){
+ const midi=pianoKeyNotes[key];if(midi===undefined||pianoHeldKeys.has(key))return;
+ pianoHeldKeys.add(key);
+ const button=pianoButton(key);if(button)button.classList.add('is-playing');
+ const midiName=pitchClasses[midi%12].short;
+ $('pianoStatus').textContent=midiName+Math.floor(midi/12-1)+' · '+key.toUpperCase();
+ play([midi]);
+}
+function releasePianoKey(key){
+ pianoHeldKeys.delete(key);const button=pianoButton(key);if(button)button.classList.remove('is-playing');
+}
+function installMiniPiano(){
+ document.querySelectorAll('[data-piano-key]').forEach(button=>{
+  button.addEventListener('click',()=>{const key=button.dataset.pianoKey;play([Number(button.dataset.midi)]);button.classList.add('is-playing');$('pianoStatus').textContent=button.querySelector('strong').textContent+' · '+key.toUpperCase();setTimeout(()=>button.classList.remove('is-playing'),180)});
+  button.addEventListener('pointerdown',()=>button.classList.add('is-playing'));
+  button.addEventListener('pointerup',()=>button.classList.remove('is-playing'));
+  button.addEventListener('pointerleave',()=>button.classList.remove('is-playing'));
+ });
+ const pianoKeys=new Set(Object.keys(pianoKeyNotes));
+ window.addEventListener('keydown',event=>{
+  const target=event.target;
+  if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;
+  const key=event.key.toLowerCase();
+  if(!pianoKeys.has(key)||event.repeat)return;
+  event.preventDefault();playPianoKey(key);
+ });
+ window.addEventListener('keyup',event=>{const key=event.key.toLowerCase();if(pianoKeys.has(key))releasePianoKey(key)});
+ window.addEventListener('blur',()=>{[...pianoHeldKeys].forEach(releasePianoKey)});
+}function waitMs(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 async function playChordSteps(chords,delay=1250){for(const chord of chords){await play(chord);await waitMs(delay)}}
 async function playNotePull(from,to){await play([from]);await waitMs(430);await play([to])}
 function renderHarmonyGuide(){
@@ -932,5 +1007,5 @@ function chordDiagram(shape){
 }
 $('guitarShapes').innerHTML=shapes.map(s=>'<div class="shape"><div class="shape-layout">'+chordDiagram(s)+'<div><b>'+s.name+'</b><br><code>'+s.tab+'</code><p>'+s.notes+'</p><p class="muted">Finger positions are numbered inside the dots.</p></div></div></div>').join('')+
 '<div class="finger-key"><span>1 · Index</span><span>2 · Middle</span><span>3 · Ring</span><span>4 · Pinky</span></div><p class="muted">Read left to right: low E, A, D, G, B, high e. × = mute; ○ = open string. Numbers inside the dots show which finger to use.</p>';
-installChordBuilder();update();installPitchTrainer();
+installChordBuilder();update();installPitchTrainer();installMiniPiano();
 </script></body></html>
