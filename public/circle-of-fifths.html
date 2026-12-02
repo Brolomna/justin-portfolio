@@ -499,7 +499,7 @@ const pitchClasses=[
  {name:'A♯ / B♭',short:'B♭',colour:'#b06fbd',colourName:'Purple'},
  {name:'B',short:'B',colour:'#d96898',colourName:'Rose'}
 ];
-const pitchLearningOrder=[9,8,10,7,11,6,0,5,1,4,2,3]; // A, then alternate lower/upper neighbours.
+const pitchLearningOrder=[0,7,2,9,4,11,6,1,8,3,10,5]; // Start on familiar C, then travel clockwise around the Circle of Fifths.
 const PITCH_MEMORY_KEY='circleOfFifths.pitchMemory.v1';
 function freshPitchData(){return {unlocked:1,total:0,correct:0,streak:0,bestStreak:0,recent:[],stageTrials:[],byNote:{},colourCues:true,unlockReady:false}}
 function loadPitchData(){
