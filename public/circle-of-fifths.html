@@ -519,17 +519,18 @@ function pitchNoteForNext(){return pitchData.unlocked>=12?null:pitchLearningOrde
 function activePitchClasses(){return pitchLearningOrder.slice(0,pitchData.unlocked)}
 function pitchStatsFor(pc){return pitchData.byNote[pc]||(pitchData.byNote[pc]={correct:0,attempts:0,streak:0})}
 function renderPitchPalette(){
- const active=new Set(activePitchClasses());
+ const active=new Set(activePitchClasses()),blind=pitchMode==='blind',showColours=pitchData.colourCues&&!blind;
  $('pitchPalette').innerHTML=pitchClasses.map((p,pc)=>{
-  const unlocked=active.has(pc),colour=pitchData.colourCues?p.colour:'#53617a';
-  return '<button type="button" class="pitch-swatch'+(unlocked?'':' locked')+'" data-preview-pitch="'+pc+'" '+(unlocked?'':'disabled aria-label="Locked note"')+' title="'+(unlocked?'Play '+p.name:'Unlock this note through practice')+'"><span class="swatch-dot" style="background:'+colour+'"></span><b>'+(unlocked?p.short:'?')+'</b><small>'+(unlocked?p.colourName:'Locked')+'</small></button>'
+  const unlocked=active.has(pc),colour=showColours?p.colour:'#53617a';
+  return '<button type="button" class="pitch-swatch'+(unlocked?'':' locked')+'" data-preview-pitch="'+pc+'" '+(unlocked&&!blind?'':'disabled aria-label="'+(unlocked?'Preview disabled during blind check':'Locked note')+'"')+' title="'+(unlocked&&!blind?'Play '+p.name:blind?'Preview disabled during blind check':'Unlock this note through practice')+'"><span class="swatch-dot" style="background:'+colour+'"></span><b>'+(unlocked?p.short:'?')+'</b><small>'+(unlocked?(showColours?p.colourName:'Learned'):'Locked')+'</small></button>'
  }).join('');
- document.querySelectorAll('[data-preview-pitch]').forEach(btn=>btn.addEventListener('click',()=>play([pitchMidi(Number(btn.dataset.previewPitch),4)])));
+ document.querySelectorAll('[data-preview-pitch]').forEach(btn=>btn.addEventListener('click',()=>{if(pitchMode!=='blind')play([pitchMidi(Number(btn.dataset.previewPitch),4)] )}));
  $('pitchColorToggle').textContent='Colour cues: '+(pitchData.colourCues?'ON':'OFF');
  $('pitchColorToggle').classList.toggle('active',pitchData.colourCues);
 }
 function renderPitchLearningCard(){
  const pc=pitchNoteForNext(),el=$('pitchLearningNote');
+ if(pitchMode==='blind'){el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:#58647a"></span><div><div class="pitch-learning-name">No previews</div><div class="pitch-learning-sub">Blind check: no note names, colour hints or reference samples here.</div></div></div>';$('pitchLevelLabel').textContent='Blind check active';$('pitchLevelBar').style.width=((pitchData.unlocked/12)*100)+'%';return}
  if(pc===null){
   el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:linear-gradient(135deg,#e9c77a,#8f72d1)"></span><div><div class="pitch-learning-name">All 12 notes</div><div class="pitch-learning-sub">You have unlocked the full chromatic set. Keep training until recognition becomes fast and stable.</div></div></div>';
   $('pitchLevelLabel').textContent='12 of 12 unlocked';$('pitchLevelBar').style.width='100%';return
@@ -598,7 +599,7 @@ function renderPitchAnswers(){
 }
 function startPitchSession(mode){
  pitchMode=mode; pitchSession={done:0,correct:0,blind:mode==='blind'};pitchLastMidi=null;$('pitchNext').style.display='inline-block';
- $('pitchPracticeMode').classList.toggle('active',mode==='practice');$('pitchBlindMode').classList.toggle('active',mode==='blind');
+ $('pitchPracticeMode').classList.toggle('active',mode==='practice');$('pitchBlindMode').classList.toggle('active',mode==='blind');renderPitchPalette();renderPitchLearningCard();
  $('pitchComplete').style.display='none';$('pitchStart').textContent='Restart 12-note round';$('pitchNext').disabled=true;
  newPitchTrial();
 }
