@@ -156,6 +156,82 @@ button:active,.pill:active{transform:scale(.98)}
 .steps .scale-note:hover .scale-note-play,.steps .scale-note.playing .scale-note-play{opacity:1}
 .steps .scale-note.playing{background:linear-gradient(150deg,#7056aa,#46396e);border-color:#d6c5ff;box-shadow:0 0 0 2px #a78bfa2b}
 .steps .scale-note.playing small{color:#f1eaff}
+
+/* Pitch Memory Academy */
+.pitch-academy{border:1px solid #455a7b;background:linear-gradient(145deg,#172640,#0d1729);overflow:hidden}
+.pitch-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;position:relative}
+.pitch-header-copy{max-width:720px}
+.pitch-header-copy p{color:#bbc8df;max-width:690px}
+.pitch-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.pitch-stat{padding:11px 12px;border:1px solid #354967;border-radius:13px;background:#13213a;min-width:0}
+.pitch-stat strong{display:block;font-size:1.35rem;line-height:1.2;color:#fff}
+.pitch-stat span{display:block;font-size:.68rem;color:#aab9d3;margin-top:4px}
+.pitch-palette-wrap{border:1px solid #344966;border-radius:17px;padding:13px;background:#111d32;margin:16px 0}
+.pitch-palette-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pitch-palette-head strong{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:#e9c77a}
+.pitch-palette{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.pitch-swatch{appearance:none;min-width:0;border:1px solid #50617e;border-radius:10px;padding:7px 2px 6px;background:#1e2d48;color:white;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .14s,border-color .14s,background .14s}
+.pitch-swatch:hover{transform:translateY(-2px);border-color:#e5d5ff}
+.pitch-swatch .swatch-dot{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 1px 3px #fff6,0 2px 6px #0005}
+.pitch-swatch b{font-size:.78rem;line-height:1.15}
+.pitch-swatch small{font-size:.56rem;color:#b5c2d9;line-height:1.1}
+.pitch-swatch.locked{opacity:.4;filter:saturate(.3)}
+.pitch-swatch.locked .swatch-dot{background:#58647a!important}
+.pitch-builder-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:stretch}
+.pitch-learning-card,.pitch-game-card{border:1px solid #354a69;border-radius:18px;padding:clamp(14px,2vw,19px);background:linear-gradient(145deg,#1e2e4b,#142139);min-width:0}
+.pitch-section-kicker{font-size:.68rem;color:#e9c77a;letter-spacing:.14em;text-transform:uppercase;font-weight:850}
+.pitch-learning-note{display:flex;align-items:center;gap:14px;margin:13px 0 10px}
+.pitch-learning-color{width:56px;height:56px;border-radius:18px;flex:0 0 auto;box-shadow:inset 0 2px 6px #fff5,0 8px 25px #0004}
+.pitch-learning-name{font-size:clamp(2.1rem,5vw,3rem);font-weight:850;letter-spacing:-.065em;line-height:1}
+.pitch-learning-sub{font-size:.82rem;color:#b9c7df;margin-top:6px}
+.pitch-octaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:13px 0}
+.pitch-octaves button{border-radius:11px;padding:10px 4px;font-size:.83rem;background:#293b5a}
+.pitch-octaves small{display:block;font-size:.65rem;color:#c1cde2;margin-top:3px}
+.pitch-tip{font-size:.8rem;color:#b8c7df;line-height:1.5;margin:10px 0}
+.pitch-hint-box{border-left:3px solid #a78bfa;background:#202c49;padding:10px 12px;border-radius:0 10px 10px 0;font-size:.78rem;color:#d5def0;margin-top:13px}
+.pitch-mode-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.pitch-mode-tabs button{border-radius:10px;padding:8px 11px;font-size:.78rem;background:#223450}
+.pitch-mode-tabs button.active{background:#685393;border-color:#b7a0ef}
+.pitch-game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pitch-round{font-size:.76rem;color:#afbdd5}
+.pitch-play-area{border:1px solid #3e5376;border-radius:15px;background:#101c31;padding:15px;text-align:center;margin:12px 0}
+.pitch-sound-icon{font-size:1.45rem;line-height:1}
+.pitch-prompt-title{font-size:1.2rem;font-weight:800;margin:7px 0 4px}
+.pitch-prompt-copy{font-size:.76rem;color:#aebdd5}
+.pitch-replay{margin-top:11px;border-radius:11px!important;padding:10px 16px!important}
+.pitch-answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.pitch-answer{appearance:none;position:relative;border:1px solid #425776;border-radius:11px;min-width:0;padding:10px 4px;background:#243550;color:#fff;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer;transition:transform .14s,border-color .14s,background .14s}
+.pitch-answer:hover{border-color:#c7b7f1;transform:translateY(-1px)}
+.pitch-answer:disabled{opacity:.65;cursor:default;transform:none}
+.pitch-answer .answer-color{display:block;width:13px;height:13px;border-radius:50%;margin:0 auto 5px;box-shadow:inset 0 1px 2px #fff7}
+.pitch-answer.other{grid-column:span 2;font-size:.76rem;color:#d9e2f3;background:#172640}
+.pitch-feedback{min-height:42px;border-radius:11px;padding:10px 12px;margin:12px 0;background:#172640;color:#c4d1e5;font-size:.81rem;line-height:1.45}
+.pitch-feedback.good{border:1px solid #397a69;background:#14332f;color:#b8f2db}
+.pitch-feedback.bad{border:1px solid #875568;background:#392431;color:#ffd2df}
+.pitch-game-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pitch-game-actions button{border-radius:11px}
+.pitch-progress-head{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin:18px 0 8px}
+.pitch-progress-head strong{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#e9c77a}
+.pitch-progress-bar{height:8px;background:#273753;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.pitch-progress-bar span{display:block;height:100%;background:linear-gradient(90deg,#5d9dba,#b19aff);border-radius:99px;transition:width .2s}
+.pitch-mastery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.pitch-mastery-item{display:flex;align-items:center;gap:7px;min-width:0;padding:8px;border:1px solid #334866;border-radius:10px;background:#15243c}
+.pitch-mastery-item i{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.pitch-mastery-item b{font-size:.76rem}
+.pitch-mastery-item small{font-size:.62rem;color:#aab8d2;margin-left:auto}
+.pitch-method{margin-top:16px;border:1px solid #344966;border-radius:15px;background:#111d32;padding:13px}
+.pitch-method summary{cursor:pointer;font-size:.83rem;font-weight:800;color:#e3d8ff}
+.pitch-method p,.pitch-method li{font-size:.79rem;color:#b9c7df;line-height:1.55}
+.pitch-method ul{padding-left:19px}
+.pitch-unlock{display:none;margin:12px 0;padding:13px;border:1px solid #b59ae9;border-radius:13px;background:#30294d}
+.pitch-unlock.show{display:block}
+.pitch-unlock strong{display:block;color:#f0e9ff}
+.pitch-unlock p{font-size:.78rem;color:#d0c6e8;margin:5px 0 10px}
+.pitch-complete{padding:14px;border:1px solid #4b7e70;background:#18332f;border-radius:13px;margin:12px 0}
+.pitch-complete strong{font-size:1rem;color:#c7f8e4}
+.pitch-reset{font-size:.7rem!important;padding:6px 9px!important;border-radius:8px!important;background:#1c2c46!important}
+@media(max-width:850px){.pitch-builder-grid{grid-template-columns:1fr}.pitch-palette{grid-template-columns:repeat(6,minmax(0,1fr))}.pitch-mastery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.pitch-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pitch-palette{grid-template-columns:repeat(4,minmax(0,1fr))}.pitch-answers{grid-template-columns:repeat(3,minmax(0,1fr))}.pitch-answer.other{grid-column:span 3}.pitch-mastery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body><main>
@@ -163,6 +239,43 @@ button:active,.pill:active{transform:scale(.98)}
 <section class="layout">
 <div class="panel"><div class="controls"><span class="eyebrow">Interactive wheel</span><button id="majorMode" class="pill active">Major keys</button><button id="minorMode" class="pill">Relative minors</button></div><div class="circle-wrap"><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="Clickable circle of fifths"></svg></div><p class="muted">Clockwise = up a perfect fifth (7 semitones). Counterclockwise = up a perfect fourth (5 semitones). The outer ring is major; the separate inner ring is relative minor. Each matching pair shares one slice. Click either ring to select it.</p></div>
 <div class="panel"><div class="eyebrow">Selected key</div><div class="detail-title" id="keyName">C major</div><p id="relative">Relative minor: A minor</p><div class="controls"><button id="playScale" class="primary">▶ Play scale</button><button id="playArpeggio">▶ Play I chord</button></div><h3>Scale notes</h3><div class="steps" id="scaleNotes"></div><h3 style="margin-top:24px">Chords in this scale</h3><div class="chord-row" id="chords"></div><p class="muted">Explore all seven diatonic triads and all seven diatonic seventh chords. Tap any chord to hear it.</p></div>
+</section>
+<section class="panel pitch-academy" id="pitchAcademy">
+ <div class="pitch-header"><div class="pitch-header-copy"><div class="eyebrow">Pitch memory · auditory learning · daily practice</div><h2>Pitch Memory Academy</h2><p>Train yourself to recognise notes by their sound, not by counting from another note. We'll start small, learn the sound across octaves, and gradually remove the colour and memory hints.</p></div><button type="button" class="pitch-reset" id="pitchReset">Reset training</button></div>
+ <div class="pitch-stats" id="pitchStats"></div>
+ <div class="pitch-palette-wrap">
+  <div class="pitch-palette-head"><strong>Your pitch-colour map</strong><button type="button" class="pill active" id="pitchColorToggle">Colour cues: ON</button></div>
+  <div class="pitch-palette" id="pitchPalette"></div>
+  <p class="muted" style="font-size:.76rem;margin:10px 2px 0">Each note has a consistent colour memory tag. These are personal learning cues, not universal sound-colour pairings. Click an unlocked note to hear it.</p>
+ </div>
+ <div class="pitch-builder-grid">
+  <article class="pitch-learning-card">
+   <div class="pitch-section-kicker">Your next note to learn</div>
+   <div id="pitchLearningNote"></div>
+   <div class="pitch-hint-box">Listen to this pitch in low, middle and high registers. Try humming it, then imagine its colour when you hear it again. The note name and colour are training wheels—we'll fade them out later.</div>
+   <div class="pitch-progress-head"><strong>Learning sequence</strong><span class="pitch-round" id="pitchLevelLabel">Note 1 of 12</span></div>
+   <div class="pitch-progress-bar"><span id="pitchLevelBar" style="width:8.33%"></span></div>
+   <p class="pitch-tip">The same note name returns every octave. A3, A4 and A5 are all A. Learn the note's identity, not just one high or low sound.</p>
+  </article>
+  <article class="pitch-game-card">
+   <div class="pitch-game-top"><div><div class="pitch-section-kicker">Recognition practice</div><div class="pitch-prompt-title">What note did you hear?</div></div><span class="pitch-round" id="pitchRound">Ready when you are</span></div>
+   <div class="pitch-mode-tabs"><button type="button" class="active" id="pitchPracticeMode">Practice · feedback</button><button type="button" id="pitchBlindMode">Blind check · no hints</button></div>
+   <div class="pitch-play-area"><div class="pitch-sound-icon">♫</div><div class="pitch-prompt-copy" id="pitchPromptCopy">A note will play in a random octave. Name its pitch class.</div><button type="button" class="primary pitch-replay" id="pitchReplay" disabled>▶ Play note</button></div>
+   <div class="pitch-answers" id="pitchAnswers"></div>
+   <div class="pitch-feedback" id="pitchFeedback">Start a 12-question round. In practice mode you'll get feedback after every answer.</div>
+   <div class="pitch-game-actions"><button type="button" class="primary" id="pitchStart">▶ Start 12-note round</button><button type="button" id="pitchNext" disabled>Next note →</button></div>
+   <div class="pitch-unlock" id="pitchUnlock"><strong>Ready to add another pitch!</strong><p>Your recent accuracy is strong enough to introduce the next note. Add it when you're ready.</p><button type="button" class="primary" id="pitchAddNote">Add next note</button></div>
+   <div class="pitch-complete" id="pitchComplete" style="display:none"></div>
+  </article>
+ </div>
+ <div class="pitch-progress-head"><strong>Your note recognition</strong><span class="pitch-round" id="pitchMasteryLabel"></span></div>
+ <div class="pitch-mastery" id="pitchMastery"></div>
+ <details class="pitch-method">
+  <summary>Why this training method?</summary>
+  <p>Research on adult pitch learning supports gradual note introduction, repeated retrieval with feedback, practice across octaves, and a final test without visual or reference-pitch help.</p>
+  <ul><li><b>One new pitch at a time:</b> you learn a small sound category before more notes are added.</li><li><b>Three octaves:</b> this trains pitch identity (chroma) rather than only one register.</li><li><b>Immediate feedback:</b> mistakes tell you exactly which sound to revisit.</li><li><b>Blind checks:</b> the final round hides colour hints and withholds feedback until the end.</li><li><b>Weak-note review:</b> the trainer gives more practice to notes you tend to miss.</li></ul>
+  <p>Use short, consistent sessions. The adult studies involved substantial practice over several weeks; this is a skill-building course, not a guaranteed shortcut to perfect pitch.</p>
+ </details>
 </section>
 <section class="panel harmony-guide" id="understandHarmony">
  <div class="eyebrow">Start here · musical gravity</div>
@@ -373,6 +486,184 @@ function update(){
 }
 $('majorMode').onclick=()=>{mode='major';$('majorMode').classList.add('active');$('minorMode').classList.remove('active');update()};$('minorMode').onclick=()=>{mode='minor';$('minorMode').classList.add('active');$('majorMode').classList.remove('active');update()};
 $('playScale').onclick=()=>seq([...scaleFor(selected,mode),scaleFor(selected,mode)[0]+12]);$('playArpeggio').onclick=()=>play((mode==='minor'?[0,3,7]:[0,4,7]).map(x=>tonicMidi(selected)+(mode==='minor'?-3:0)+x));
+// Pitch Memory Academy — progressive pitch-class learning with persistent local progress.
+const pitchClasses=[
+ {name:'C',short:'C',colour:'#e75b5b',colourName:'Red'},
+ {name:'C♯ / D♭',short:'C♯',colour:'#f0784d',colourName:'Coral'},
+ {name:'D',short:'D',colour:'#efa940',colourName:'Amber'},
+ {name:'D♯ / E♭',short:'E♭',colour:'#d5c84a',colourName:'Gold'},
+ {name:'E',short:'E',colour:'#9fbd4c',colourName:'Lime'},
+ {name:'F',short:'F',colour:'#55b76b',colourName:'Green'},
+ {name:'F♯ / G♭',short:'F♯',colour:'#32b7a1',colourName:'Teal'},
+ {name:'G',short:'G',colour:'#39a9cf',colourName:'Sky blue'},
+ {name:'G♯ / A♭',short:'A♭',colour:'#527ed2',colourName:'Blue'},
+ {name:'A',short:'A',colour:'#806bd0',colourName:'Violet'},
+ {name:'A♯ / B♭',short:'B♭',colour:'#b06fbd',colourName:'Purple'},
+ {name:'B',short:'B',colour:'#d96898',colourName:'Rose'}
+];
+const pitchLearningOrder=[9,8,10,7,11,6,0,5,1,4,2,3]; // A, then alternate lower/upper neighbours.
+const PITCH_MEMORY_KEY='circleOfFifths.pitchMemory.v1';
+function freshPitchData(){return {unlocked:1,total:0,correct:0,streak:0,bestStreak:0,recent:[],stageTrials:[],byNote:{},colourCues:true,unlockReady:false}}
+function loadPitchData(){
+ try{const saved=JSON.parse(localStorage.getItem(PITCH_MEMORY_KEY)||'null');if(saved&&typeof saved==='object'){const clean={...freshPitchData(),...saved};clean.unlocked=Math.max(1,Math.min(12,Number(clean.unlocked)||1));clean.recent=Array.isArray(clean.recent)?clean.recent.slice(-40):[];clean.stageTrials=Array.isArray(clean.stageTrials)?clean.stageTrials.slice(-12):[];clean.byNote=clean.byNote&&typeof clean.byNote==='object'?clean.byNote:{};return clean}}
+ catch(err){console.warn('Pitch progress could not be loaded',err)}
+ return freshPitchData();
+}
+let pitchData=loadPitchData();
+let pitchMode='practice',pitchSession=null,pitchTrial=null,pitchLastMidi=null,pitchAnswered=false;
+function savePitchData(){try{localStorage.setItem(PITCH_MEMORY_KEY,JSON.stringify(pitchData))}catch(err){console.warn('Pitch progress could not be saved',err)}}
+function pitchLabel(pc){return pitchClasses[pc].short}
+function pitchMidi(pc,octave){return 12*(octave+1)+pc}
+function pitchHz(midi){return 440*Math.pow(2,(midi-69)/12)}
+function pitchNoteForNext(){return pitchLearningOrder[pitchData.unlocked]===undefined?null:pitchLearningOrder[pitchData.unlocked]}
+function activePitchClasses(){return pitchLearningOrder.slice(0,pitchData.unlocked)}
+function pitchStatsFor(pc){return pitchData.byNote[pc]||(pitchData.byNote[pc]={correct:0,attempts:0,streak:0})}
+function renderPitchPalette(){
+ const active=new Set(activePitchClasses());
+ $('pitchPalette').innerHTML=pitchClasses.map((p,pc)=>{
+  const unlocked=active.has(pc),colour=pitchData.colourCues?p.colour:'#53617a';
+  return '<button type="button" class="pitch-swatch'+(unlocked?'':' locked')+'" data-preview-pitch="'+pc+'" '+(unlocked?'':'disabled aria-label="Locked note"')+' title="'+(unlocked?'Play '+p.name:'Unlock this note through practice')+'"><span class="swatch-dot" style="background:'+colour+'"></span><b>'+(unlocked?p.short:'?')+'</b><small>'+(unlocked?p.colourName:'Locked')+'</small></button>'
+ }).join('');
+ document.querySelectorAll('[data-preview-pitch]').forEach(btn=>btn.addEventListener('click',()=>play([pitchMidi(Number(btn.dataset.previewPitch),4)])));
+ $('pitchColorToggle').textContent='Colour cues: '+(pitchData.colourCues?'ON':'OFF');
+ $('pitchColorToggle').classList.toggle('active',pitchData.colourCues);
+}
+function renderPitchLearningCard(){
+ const pc=pitchNoteForNext(),el=$('pitchLearningNote');
+ if(pc===null){
+  el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:linear-gradient(135deg,#e9c77a,#8f72d1)"></span><div><div class="pitch-learning-name">All 12 notes</div><div class="pitch-learning-sub">You have unlocked the full chromatic set. Keep training until recognition becomes fast and stable.</div></div></div>';
+  $('pitchLevelLabel').textContent='12 of 12 unlocked';$('pitchLevelBar').style.width='100%';return
+ }
+ const p=pitchClasses[pc],freq=Math.round(pitchHz(pitchMidi(pc,4)));
+ el.innerHTML='<div class="pitch-learning-note"><span class="pitch-learning-color" style="background:'+p.colour+'"></span><div><div class="pitch-learning-name">'+p.name+'</div><div class="pitch-learning-sub">'+p.colourName+' · '+freq+' Hz at octave 4</div></div></div><div class="pitch-octaves"><button type="button" data-learn-octave="3">Hear octave 3<small>'+pitchLabel(pc)+'3</small></button><button type="button" data-learn-octave="4">Hear octave 4<small>'+pitchLabel(pc)+'4</small></button><button type="button" data-learn-octave="5">Hear octave 5<small>'+pitchLabel(pc)+'5</small></button></div><button type="button" class="primary" id="pitchHearAllOctaves">▶ Hear all three octaves</button>';
+ document.querySelectorAll('[data-learn-octave]').forEach(btn=>btn.addEventListener('click',()=>play([pitchMidi(pc,Number(btn.dataset.learnOctave))])));
+ $('pitchHearAllOctaves').onclick=async()=>{for(const oct of [3,4,5]){await play([pitchMidi(pc,oct)]);await waitMs(350)}};
+ $('pitchLevelLabel').textContent='Note '+(pitchData.unlocked+1)+' of 12';$('pitchLevelBar').style.width=((pitchData.unlocked/12)*100)+'%';
+}
+function renderPitchMastery(){
+ const active=activePitchClasses(),items=active.map(pc=>{
+  const s=pitchStatsFor(pc),acc=s.attempts?Math.round(s.correct/s.attempts*100):0;
+  const mastered=s.attempts>=6&&acc>=80;
+  return '<div class="pitch-mastery-item"><i style="background:'+pitchClasses[pc].colour+'"></i><b>'+pitchClasses[pc].short+'</b><small>'+(s.attempts?acc+'%':'New')+'</small></div>'
+ });
+ $('pitchMastery').innerHTML=items.join('');
+ const mastered=active.filter(pc=>{const s=pitchStatsFor(pc);return s.attempts>=6&&s.correct/s.attempts>=.8}).length;
+ $('pitchMasteryLabel').textContent=mastered+' of '+pitchData.unlocked+' familiar';
+}
+function renderPitchStats(){
+ const acc=pitchData.total?Math.round(pitchData.correct/pitchData.total*100):0;
+ const familiar=activePitchClasses().filter(pc=>{const s=pitchStatsFor(pc);return s.attempts>=6&&s.correct/s.attempts>=.8}).length;
+ $('pitchStats').innerHTML='<div class="pitch-stat"><strong>'+pitchData.unlocked+'/12</strong><span>Notes unlocked</span></div><div class="pitch-stat"><strong>'+acc+'%</strong><span>All-time accuracy</span></div><div class="pitch-stat"><strong>'+pitchData.streak+'</strong><span>Current correct streak</span></div><div class="pitch-stat"><strong>'+familiar+'</strong><span>Notes becoming familiar</span></div>';
+}
+function renderPitchProgress(){
+ renderPitchStats();renderPitchMastery();renderPitchLearningCard();renderPitchPalette();
+ $('pitchUnlock').classList.toggle('show',!!pitchData.unlockReady&&pitchData.unlocked<12);
+}
+function chooseWeightedPitch(pcs){
+ const weights=pcs.map(pc=>{const s=pitchStatsFor(pc),acc=s.attempts?s.correct/s.attempts:.5;return 1+(1-acc)*3+(s.attempts<5?.75:0)});
+ let r=Math.random()*weights.reduce((a,b)=>a+b,0);
+ for(let i=0;i<pcs.length;i++){r-=weights[i];if(r<=0)return pcs[i]}
+ return pcs[pcs.length-1];
+}
+function newPitchTrial(){
+ const active=activePitchClasses(),isFull=active.length===12,known=Math.random()<(isFull?1:.68);
+ let pc;
+ if(known)pc=chooseWeightedPitch(active);
+ else{const outside=pitchLearningOrder.slice(pitchData.unlocked);pc=outside[Math.floor(Math.random()*outside.length)]}
+ let candidates=[];
+ for(const oct of [3,4,5])candidates.push(pitchMidi(pc,oct));
+ let suitable=candidates.filter(n=>pitchLastMidi===null||Math.abs(n-pitchLastMidi)>12);
+ if(!suitable.length)suitable=candidates;
+ const midi=suitable[Math.floor(Math.random()*suitable.length)];
+ pitchLastMidi=midi;
+ pitchTrial={pc,midi,known:active.includes(pc)};
+ pitchAnswered=false;
+ $('pitchPromptCopy').textContent='A note is ready. Listen first, then choose its name.';
+ $('pitchRound').textContent='Question '+(pitchSession.done+1)+' of 12';
+ $('pitchReplay').disabled=false;
+ $('pitchReplay').onclick=()=>play([pitchTrial.midi]);
+ renderPitchAnswers();$('pitchFeedback').className='pitch-feedback';$('pitchFeedback').textContent='Listen carefully. The note may appear in any of three octaves.';
+ $('pitchNext').disabled=true;$('pitchNext').style.display='inline-block';
+ play([midi]);
+}
+function renderPitchAnswers(){
+ const active=activePitchClasses(),showColours=pitchData.colourCues&&pitchMode==='practice';
+ let buttons=active.map(pc=>{
+  const p=pitchClasses[pc];
+  return '<button type="button" class="pitch-answer" data-pitch-answer="'+pc+'">'+(showColours?'<span class="answer-color" style="background:'+p.colour+'"></span>':'')+p.short+'</button>'
+ });
+ if(active.length<12)buttons.push('<button type="button" class="pitch-answer other" data-pitch-answer="other">Not in the learned set</button>');
+ $('pitchAnswers').innerHTML=buttons.join('');
+ document.querySelectorAll('[data-pitch-answer]').forEach(btn=>btn.addEventListener('click',()=>answerPitch(btn.dataset.pitchAnswer)));
+}
+function startPitchSession(mode){
+ pitchMode=mode; pitchSession={done:0,correct:0,blind:mode==='blind'};pitchLastMidi=null;
+ $('pitchPracticeMode').classList.toggle('active',mode==='practice');$('pitchBlindMode').classList.toggle('active',mode==='blind');
+ $('pitchComplete').style.display='none';$('pitchStart').textContent='Restart 12-note round';$('pitchNext').disabled=true;
+ newPitchTrial();
+}
+function answerPitch(choice){
+ if(!pitchSession||!pitchTrial||pitchAnswered)return;
+ pitchAnswered=true;
+ const expected=pitchTrial.known?String(pitchTrial.pc):'other',correct=choice===expected;
+ pitchSession.done++;if(correct)pitchSession.correct++;
+ pitchData.total++;if(correct){pitchData.correct++;pitchData.streak++;pitchData.bestStreak=Math.max(pitchData.bestStreak,pitchData.streak)}else pitchData.streak=0;
+ if(pitchTrial.known){const s=pitchStatsFor(pitchTrial.pc);s.attempts++;if(correct){s.correct++;s.streak=(s.streak||0)+1}else{s.streak=0}}
+ pitchData.recent.push({pc:pitchTrial.pc,known:pitchTrial.known,correct,blind:pitchSession.blind,at:Date.now()});pitchData.recent=pitchData.recent.slice(-40);
+ pitchData.stageTrials.push(correct);pitchData.stageTrials=pitchData.stageTrials.slice(-12);
+ if(pitchData.unlocked<12&&pitchData.stageTrials.length>=12&&pitchData.stageTrials.filter(Boolean).length>=10)pitchData.unlockReady=true;
+ savePitchData();renderPitchStats();renderPitchMastery();
+ document.querySelectorAll('[data-pitch-answer]').forEach(btn=>btn.disabled=true);
+ if(!pitchSession.blind){
+  const p=pitchClasses[pitchTrial.pc],msg=correct?'Correct — '+p.name+'!':'Not quite. The note was '+p.name+'.';
+  $('pitchFeedback').className='pitch-feedback '+(correct?'good':'bad');
+  $('pitchFeedback').innerHTML=msg+' '+(pitchTrial.known?'Its colour tag is '+p.colourName+'. Listen to it again, then notice how the same pitch class returns in another octave.':'That sound is not in the set you have learned yet.');
+ }else{
+  $('pitchFeedback').className='pitch-feedback';$('pitchFeedback').textContent='Answer recorded. No hint is shown during a blind check.';
+ }
+ $('pitchRound').textContent='Answered '+pitchSession.done+' / 12';
+ $('pitchNext').disabled=false;
+ if(pitchSession.done>=12){finishPitchSession();return}
+}
+function finishPitchSession(){
+ const pct=Math.round(pitchSession.correct/12*100),blind=pitchSession.blind;
+ $('pitchFeedback').className='pitch-feedback '+(pct>=80?'good':'');
+ $('pitchFeedback').textContent=(blind?'Blind check complete. ':'Round complete. ')+pitchSession.correct+' of 12 correct ('+pct+'%).';
+ $('pitchRound').textContent='Round complete';
+ $('pitchNext').disabled=true;$('pitchNext').style.display='none';
+ $('pitchReplay').disabled=true;
+ $('pitchComplete').style.display='block';
+ $('pitchComplete').innerHTML='<strong>'+ (pct>=80?'Nice work — keep that sound memory growing.':'Good training data. The missed notes will get extra practice.')+'</strong><p class="pitch-tip">'+pitchSession.correct+'/12 correct. '+(blind?'No colour hints or answer feedback were used during this check.':'You received feedback after each answer.')+'</p>';
+ if(pitchData.unlocked<12&&pitchData.stageTrials.length>=12&&pitchData.stageTrials.filter(Boolean).length>=10)pitchData.unlockReady=true;
+ savePitchData();renderPitchProgress();
+}
+function nextPitchQuestion(){
+ if(!pitchSession||!pitchTrial||!pitchAnswered)return;
+ if(pitchSession.done>=12){finishPitchSession();return}
+ newPitchTrial();
+}
+function togglePitchColours(){
+ pitchData.colourCues=!pitchData.colourCues;savePitchData();renderPitchPalette();
+ if(pitchTrial&&!pitchAnswered)renderPitchAnswers();
+}
+function addNextPitch(){
+ if(!pitchData.unlockReady||pitchData.unlocked>=12)return;
+ pitchData.unlocked++;pitchData.stageTrials=[];pitchData.unlockReady=false;pitchLastMidi=null;
+ savePitchData();pitchSession=null;pitchTrial=null;
+ $('pitchAnswers').innerHTML='';$('pitchRound').textContent='New note unlocked';$('pitchPromptCopy').textContent='Study the new note in three octaves, then start another round.';$('pitchReplay').disabled=true;$('pitchNext').disabled=true;$('pitchComplete').style.display='none';
+ renderPitchProgress();
+ $('pitchFeedback').className='pitch-feedback good';$('pitchFeedback').textContent='New note added: '+pitchClasses[pitchLearningOrder[pitchData.unlocked-1]].name+'. Listen to it in all three registers before practising.';
+}
+function installPitchTrainer(){
+ $('pitchColorToggle').onclick=togglePitchColours;
+ $('pitchPracticeMode').onclick=()=>startPitchSession('practice');
+ $('pitchBlindMode').onclick=()=>startPitchSession('blind');
+ $('pitchStart').onclick=()=>startPitchSession(pitchMode);
+ $('pitchNext').onclick=nextPitchQuestion;
+ $('pitchAddNote').onclick=addNextPitch;
+ $('pitchReset').onclick=()=>{if(!confirm('Reset all Pitch Memory Academy progress on this browser?'))return;pitchData=freshPitchData();pitchSession=null;pitchTrial=null;pitchLastMidi=null;savePitchData();renderPitchProgress();$('pitchAnswers').innerHTML='';$('pitchComplete').style.display='none';$('pitchFeedback').className='pitch-feedback';$('pitchFeedback').textContent='Progress reset. Your first note is ready to learn.';$('pitchPromptCopy').textContent='A note will play when you start a round.';$('pitchReplay').disabled=true;$('pitchNext').disabled=true;$('pitchStart').textContent='▶ Start 12-note round';$('pitchRound').textContent='Ready when you are'};
+ renderPitchProgress();
+}
 function waitMs(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 async function playChordSteps(chords,delay=1250){for(const chord of chords){await play(chord);await waitMs(delay)}}
 async function playNotePull(from,to){await play([from]);await waitMs(430);await play([to])}
@@ -600,5 +891,5 @@ function chordDiagram(shape){
 }
 $('guitarShapes').innerHTML=shapes.map(s=>'<div class="shape"><div class="shape-layout">'+chordDiagram(s)+'<div><b>'+s.name+'</b><br><code>'+s.tab+'</code><p>'+s.notes+'</p><p class="muted">Finger positions are numbered inside the dots.</p></div></div></div>').join('')+
 '<div class="finger-key"><span>1 · Index</span><span>2 · Middle</span><span>3 · Ring</span><span>4 · Pinky</span></div><p class="muted">Read left to right: low E, A, D, G, B, high e. × = mute; ○ = open string. Numbers inside the dots show which finger to use.</p>';
-installChordBuilder();update();
+installChordBuilder();update();installPitchTrainer();
 </script></body></html>
