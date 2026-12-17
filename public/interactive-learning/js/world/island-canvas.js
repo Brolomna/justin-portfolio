@@ -19,6 +19,8 @@ function hash(str) {
 export class IslandCanvasWorld extends CanvasWorld {
   constructor(container, opts) {
     super(container, opts);
+    this.fileLift = 4;
+    this.fileRise = 5.4;
     this.trailColor = [255, 210, 122];
     this.hereColor = [255, 227, 173];
     this.sprites = {};

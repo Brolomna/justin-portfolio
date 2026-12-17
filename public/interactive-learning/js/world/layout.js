@@ -61,7 +61,8 @@ export function inFocus(path, cwd) {
 }
 
 /** Map<path, { pos, heading, depth }> for every node. */
-export function computeLayout(machine) {
+/** fileLift raises every file this much (the island style floats them above the trees). */
+export function computeLayout(machine, { fileLift = 0 } = {}) {
   const { fs, home } = machine;
   const chain = new Set(pathChain(home));
   const homeDepth = pathChain(home).length - 1;
@@ -97,12 +98,12 @@ export function computeLayout(machine) {
     files.forEach((f, i) => {
       if (m <= 4) {
         const x = m === 1 ? (dirs.length ? -3.2 : 0) : (i - (m - 1) / 2) * gap;
-        out.set(f.path, { pos: local(pos, heading, x, 1.9, -6.2 + Math.abs(x) * 0.18), heading: heading + x * 0.03, depth: depth + 1 });
+        out.set(f.path, { pos: local(pos, heading, x, 1.9 + fileLift, -6.2 + Math.abs(x) * 0.18), heading: heading + x * 0.03, depth: depth + 1 });
         return;
       }
       const a = -0.95 + (1.9 * i) / (m - 1);
       const r = 8.5;
-      out.set(f.path, { pos: local(pos, heading, Math.sin(a) * r, i % 2 ? 4.6 : 1.7, -Math.cos(a) * r - 0.5), heading: heading + a * 0.6, depth: depth + 1 });
+      out.set(f.path, { pos: local(pos, heading, Math.sin(a) * r, (i % 2 ? 4.6 : 1.7) + fileLift, -Math.cos(a) * r - 0.5), heading: heading + a * 0.6, depth: depth + 1 });
     });
   };
   place(fs.root, { x: 0, y: 0, z: 26 * homeDepth }, 0, 0);
@@ -110,20 +111,20 @@ export function computeLayout(machine) {
 }
 
 /** Camera position + look target for standing in `path`. */
-export function cameraView(machine, layout, path, viewScale = 1) {
+export function cameraView(machine, layout, path, viewScale = 1, fileLift = 0) {
   const info = layout.get(path);
   const v = viewScale;
   const node = machine.fs.get(path);
   const filesOnly = node && [...node.children.values()].every((c) => c.type === 'file');
   if (filesOnly) {
     return {
-      pos: local(info.pos, info.heading, 0, 6.2 + (v - 1) * 2.5, 7.6 + (v - 1) * 7),
-      target: local(info.pos, info.heading, 0, 1.2, -7),
+      pos: local(info.pos, info.heading, 0, 6.2 + fileLift * 0.6 + (v - 1) * 2.5, 7.6 + (v - 1) * 7),
+      target: local(info.pos, info.heading, 0, 1.2 + fileLift * 0.8, -7),
     };
   }
   return {
     pos: local(info.pos, info.heading, 0, 8.8 + (v - 1) * 4, 9.5 + (v - 1) * 10),
-    target: local(info.pos, info.heading, 0, 0.6, -16),
+    target: local(info.pos, info.heading, 0, 0.6 + fileLift * 0.3, -16),
   };
 }
 

@@ -247,7 +247,7 @@ export class World {
 
   layout() {
     this.layoutInfo = new Map();
-    for (const [path, info] of computeLayout(this.machine)) this.layoutInfo.set(path, { ...info, pos: v3(info.pos) });
+    for (const [path, info] of computeLayout(this.machine, { fileLift: this.fileLift || 0 })) this.layoutInfo.set(path, { ...info, pos: v3(info.pos) });
   }
 
   /** unzip added nodes: re-run the layout, glide moved objects, build the new ones. */
@@ -440,12 +440,13 @@ export class World {
     const g = rec.group;
     const baseY = rec.pos.y;
     const from = rec.level;
-    this.tween(flicker ? 1300 : 800, (k) => {
+    const drop = rec.node.type === 'file' && this.fileRise ? this.fileRise : 1.4;
+    this.tween(flicker ? 1300 : rec.node.type === 'file' && this.fileRise ? 1200 : 800, (k) => {
       let lv = from + (to - from) * easeOut(k);
       if (flicker && k < 0.75) lv *= (Math.sin(k * 60) > 0.2 ? 0.9 : 0.25) * k + 0.05;
       this.setLevel(rec, lv);
       g.scale.setScalar((rec.node.type === 'dir' ? this.dirScale(rec) : 1) * (0.55 + 0.45 * easeOut(k)));
-      g.position.y = baseY - 1.4 * (1 - easeOut(k));
+      g.position.y = baseY - drop * (1 - easeOut(k));
     }, delay, () => { g.position.y = baseY; g.scale.setScalar(rec.node.type === 'dir' ? this.dirScale(rec) : 1); });
   }
 
@@ -495,7 +496,7 @@ export class World {
 
   // ---------------------------------------------------------------- camera
   viewFor(path) {
-    const v = cameraView(this.machine, this.layoutInfo, path, this.viewScale || 1);
+    const v = cameraView(this.machine, this.layoutInfo, path, this.viewScale || 1, this.fileLift || 0);
     return { pos: v3(v.pos), target: v3(v.target) };
   }
 
@@ -845,7 +846,7 @@ export class World {
     if (!this.reduced) {
       this.particles.rotation.y = t * 0.006;
       this.particles.position.y = Math.sin(t * 0.2) * 0.6;
-      this.streamTex.offset.y = -t * 0.25;
+      this.streamTex.offset.y = -t * (this.streamSpeed ?? 0.25);
     }
     for (const rec of this.objects.values()) {
       if (!rec.group.visible) continue;

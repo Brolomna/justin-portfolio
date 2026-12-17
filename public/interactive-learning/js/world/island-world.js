@@ -57,6 +57,52 @@ function signTexture(text, ink) {
   return { tex: crispText(new THREE.CanvasTexture(c)), aspect: c.width / c.height };
 }
 
+/** Paper for text files: grain, a little folder mark (like the houses) and ink lines. */
+function paperTexture(kind) {
+  const W = 260, H = 330;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const pal = {
+    text: { paper: '#f4e8cf', ink: '#7a6248', mark: '#b9a3e6', tab: '#cdb9f0' },
+    log: { paper: '#e4eefc', ink: '#476a96', mark: '#9fbbe6', tab: '#bcd2f2' },
+    hidden: { paper: '#e6dbff', ink: '#5a3aa0', mark: '#9a7fe6', tab: '#b9a0f5' },
+  }[kind];
+  ctx.fillStyle = pal.paper; ctx.fillRect(0, 0, W, H);
+  // paper grain
+  for (let i = 0; i < 1800; i++) {
+    ctx.fillStyle = `rgba(110,80,40,${(0.03 + Math.random() * 0.05).toFixed(3)})`;
+    ctx.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 2, 1 + Math.random() * 2);
+  }
+  // soft darker edge, like aged paper
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(90,60,30,0.22)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // a small folder mark, the same silhouette as the folder houses
+  ctx.fillStyle = pal.tab;
+  ctx.beginPath(); ctx.moveTo(24, 38); ctx.lineTo(24, 26); ctx.lineTo(48, 26); ctx.lineTo(54, 32); ctx.lineTo(84, 32); ctx.lineTo(84, 38); ctx.fill();
+  ctx.fillStyle = pal.mark;
+  ctx.beginPath(); ctx.roundRect(22, 36, 64, 40, 5); ctx.fill();
+  // title + ruled ink lines
+  ctx.strokeStyle = pal.ink; ctx.lineCap = 'round';
+  ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(102, 50); ctx.lineTo(186, 50); ctx.stroke();
+  ctx.lineWidth = 6; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.moveTo(102, 70); ctx.lineTo(150, 70); ctx.stroke();
+  ctx.globalAlpha = 0.85; ctx.lineWidth = 7;
+  const widths = [190, 160, 205, 120, 175, 95];
+  widths.forEach((w, i) => {
+    const y = 118 + i * 30;
+    ctx.beginPath();
+    if (kind === 'log') { ctx.moveTo(26, y); ctx.lineTo(56, y); ctx.moveTo(70, y); ctx.lineTo(70 + w * 0.75, y); }
+    else { ctx.moveTo(26, y); ctx.lineTo(26 + w, y); }
+    ctx.stroke();
+  });
+  ctx.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
 function streakTexture() {
   const c = document.createElement('canvas');
   c.width = 64; c.height = 256;
@@ -90,6 +136,9 @@ function skyTexture() {
 export class IslandWorld extends World {
   constructor(container, opts) {
     super(container, opts);
+    this.fileLift = 4;      // files float above the trees
+    this.fileRise = 5.4;    // ...and rise up out of the island when they appear
+    this.streamSpeed = -0.9; // waterfalls flow down
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.15;
   }
@@ -438,20 +487,23 @@ export class IslandWorld extends World {
       }
       body.rotation.y = 0.6;
     } else {
-      const paperCol = hidden ? '#ddd0ff' : kind === 'log' ? '#dcecff' : '#f6ecd6';
-      body.add(new THREE.Mesh(this.shared.paperGeo, track(new THREE.MeshStandardMaterial({ color: paperCol, roughness: 0.9, emissive: hidden ? '#4a2a8a' : '#5a3c18', emissiveIntensity: 0.3 }))));
-      const ink = track(new THREE.MeshBasicMaterial({ color: hidden ? '#5a3aa0' : '#7a6248' }), 0.85);
-      for (let i = 0; i < 5; i++) {
-        const l = new THREE.Mesh(this.shared.lineGeo, ink);
-        l.scale.x = i === 4 ? 0.55 : 0.75 + ((i * 37) % 25) / 100;
-        l.position.set(-0.4 + (l.scale.x * 0.8) / 2, 0.5 - i * 0.22, 0.03);
-        body.add(l);
+      // a chunky card, sculpted like the folder houses: dog-eared corner,
+      // trim in the folder-tab colour, and a paper texture with a folder mark
+      if (!this.shared.cardGeo) {
+        const card = shapeOf([[-0.65, -0.825], [0.65, -0.825], [0.65, 0.5], [0.325, 0.825], [-0.65, 0.825]]);
+        this.shared.cardGeo = new THREE.ExtrudeGeometry(card, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.04, bevelSegments: 2 });
+        this.shared.cardGeo.translate(0, 0, -0.04);
+        this.shared.earGeo = new THREE.ExtrudeGeometry(shapeOf([[0.325, 0.825], [0.325, 0.5], [0.65, 0.5]]), { depth: 0.03, bevelEnabled: false });
       }
-      // a folded corner
-      const corner = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), track(new THREE.MeshStandardMaterial({ color: '#d8c8a8', side: THREE.DoubleSide })));
-      corner.position.set(0.45, 0.6, 0.035);
-      corner.rotation.z = Math.PI / 4;
-      body.add(corner);
+      const tex = paperTexture(hidden ? 'hidden' : kind === 'log' ? 'log' : 'text');
+      tex.repeat.set(1 / 1.3, 1 / 1.65);
+      tex.offset.set(0.5, 0.5);
+      const face = track(new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, emissive: hidden ? '#3a1f70' : '#4a3010', emissiveIntensity: 0.28 }));
+      const trim = track(new THREE.MeshStandardMaterial({ color: hidden ? '#9a7fe6' : kind === 'log' ? '#9fbbe6' : '#b9a3e6', roughness: 0.8, emissive: '#2a1a40', emissiveIntensity: 0.3 }));
+      body.add(new THREE.Mesh(this.shared.cardGeo, [face, trim]));
+      const ear = new THREE.Mesh(this.shared.earGeo, track(new THREE.MeshStandardMaterial({ color: hidden ? '#c4b0f2' : '#dcc7a0', roughness: 0.85, emissive: '#3a2410', emissiveIntensity: 0.25 })));
+      ear.position.z = 0.07;
+      body.add(ear);
     }
     group.add(body);
     const label = makeLabel(node.name, color, { size: 38, bg: 'rgba(22,12,40,0.75)' });

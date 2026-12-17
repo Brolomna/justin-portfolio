@@ -78,7 +78,10 @@ const URL = process.env.BAKE_URL || 'http://localhost:4173/learning-new-c.html';
       g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.setScalar(1); g.visible = true;
       g.traverse((o) => {
         if (o.isSprite) o.visible = false;
-        if (o.material) { o.material.opacity = o.material.userData.base ?? 1; if (o.material.blending === THREE.AdditiveBlending && !o.isSprite) { o.material.blending = THREE.NormalBlending; o.material.opacity = 0.55; } }
+        for (const m of [].concat(o.material || [])) {
+          m.opacity = m.userData.base ?? 1;
+          if (m.blending === THREE.AdditiveBlending && !o.isSprite) { m.blending = THREE.NormalBlending; m.opacity = 0.55; }
+        }
       });
       return g;
     };

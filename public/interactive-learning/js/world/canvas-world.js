@@ -93,7 +93,7 @@ export class CanvasWorld {
     this.holo = null;
     this.machine = machine;
     this.view = view;
-    this.layout = computeLayout(machine);
+    this.layout = computeLayout(machine, { fileLift: this.fileLift || 0 });
     this.objects.clear();
     for (const node of machine.fs.all()) this.addRec(node);
     this.applyVisibility(view, { animate: false });
@@ -113,7 +113,7 @@ export class CanvasWorld {
 
   /** unzip added nodes: re-run the layout, glide moved objects, add the new ones. */
   grow(view) {
-    this.layout = computeLayout(this.machine);
+    this.layout = computeLayout(this.machine, { fileLift: this.fileLift || 0 });
     for (const node of this.machine.fs.all()) {
       const rec = this.objects.get(node.path);
       if (!rec || rec.dying) { if (rec?.dying) continue; this.addRec(node); continue; }
@@ -160,7 +160,7 @@ export class CanvasWorld {
   }
 
   placeCamera(path) {
-    const v = cameraView(this.machine, this.layout, path, this.viewScale);
+    const v = cameraView(this.machine, this.layout, path, this.viewScale, this.fileLift || 0);
     this.cam = { pos: copy(v.pos), target: copy(v.target) };
     this.rest = copy(v.pos);
   }
@@ -183,12 +183,14 @@ export class CanvasWorld {
       if (next === 'shown' && (cur === 'none' || cur === 'ghost') && !rec.noMaterialize) {
         const flicker = reveal === 'hidden' && isHidden(rec.node.name);
         const from = rec.level;
-        this.tween(flicker ? 1300 : 800, (k) => {
+        const rise = rec.node.type === 'file' && this.fileRise;
+        const drop = rise ? this.fileRise : 1.4;
+        this.tween(flicker ? 1300 : rise ? 1200 : 800, (k) => {
           let lv = from + (to - from) * easeOut(k);
           if (flicker && k < 0.75) lv *= (Math.sin(k * 60) > 0.2 ? 0.9 : 0.25) * k + 0.05;
           rec.level = lv;
           rec.grow = 0.55 + 0.45 * easeOut(k);
-          rec.yOff = -1.4 * (1 - easeOut(k));
+          rec.yOff = -drop * (1 - easeOut(k));
         }, (i++) * 120, () => { rec.grow = 1; rec.yOff = 0; });
       } else if (Math.abs(rec.level - to) > 0.005) {
         const from = rec.level;
@@ -238,7 +240,7 @@ export class CanvasWorld {
 
   // --------------------------------------------------------------- camera
   travel(from, to, direction) {
-    const end = cameraView(this.machine, this.layout, to, this.viewScale);
+    const end = cameraView(this.machine, this.layout, to, this.viewScale, this.fileLift || 0);
     const pts = travelPoints(this.layout, from, to, direction, copy(this.cam.pos), end.pos);
     const startT = copy(this.cam.target);
     this.cameraBusy = true;
