@@ -6,10 +6,17 @@ export const isHidden = (name) => name.startsWith('.');
 
 const ZIP = Symbol('zip');
 const GPG = Symbol('gpg');
+const IMG = Symbol('img');
 
 /** A gpg-encrypted file in a machine spec (made with `gpg -c`). */
 export function gpgFile(plain, password) {
   return { [GPG]: true, plain, password };
+}
+
+/** An image file in a machine spec: opened with `display`, shown in the GUI.
+ *  `spec` = { alt, tone:[c1,c2], subject (emoji), caption, banner }. */
+export function image(spec) {
+  return { [IMG]: true, ...spec };
 }
 
 // What `cat` shows for an encrypted file: binary noise.
@@ -34,6 +41,16 @@ export function zip(entries, { password = null } = {}) {
   return { [ZIP]: true, entries, password };
 }
 
+// What `cat` shows for an image: a binary header and noise, then a gentle hint.
+function imageBytes(name) {
+  let h = 5;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const junk = '\u00ff\u00d8\u00e0\u2592\u00a4\u00b6\u0091\u00f0\u00e8\u00c2\u00a9\u2593';
+  let out = '\u00ff\u00d8\u00ff\u00e0\u0000\u0010JFIF ';
+  for (let i = 0; i < 20; i++) { h = (h * 1103515245 + 12345) >>> 0; out += junk[h % junk.length]; }
+  return out + `\n(this is an image — open it with:  display ${name})`;
+}
+
 // What `cat` shows for an archive: compressed bytes, not text (like a real terminal).
 function archiveBytes(name) {
   let h = 7;
@@ -56,6 +73,7 @@ export function createFilesystem(spec) {
     if (typeof value === 'string') node = { name, type: 'file', path, parent, content: value };
     else if (value && value[ZIP]) node = { name, type: 'file', path, parent, content: archiveBytes(name), archive: value };
     else if (value && value[GPG]) node = { name, type: 'file', path, parent, content: cipherBytes(name + value.plain), encrypted: value };
+    else if (value && value[IMG]) node = { name, type: 'file', path, parent, content: imageBytes(name), image: value };
     else node = { name, type: 'dir', path, parent, children: new Map() };
     node.mtime = stamp(clock);
     parent.children.set(name, node);
@@ -69,6 +87,7 @@ export function createFilesystem(spec) {
     if (node.type === 'dir') return Object.fromEntries([...node.children].map(([n, c]) => [n, toSpec(c)]));
     if (node.archive) return node.archive;
     if (node.encrypted) return node.encrypted;
+    if (node.image) return node.image;
     return node.content;
   };
   const remove = (node) => {
@@ -90,7 +109,7 @@ export function createFilesystem(spec) {
       const node = index.get(path);
       if (node) {
         node.content = append ? node.content + content : content;
-        delete node.archive; delete node.encrypted;
+        delete node.archive; delete node.encrypted; delete node.image;
         node.mtime = stamp(clock);
         return { created: false };
       }
@@ -170,6 +189,7 @@ export function sortNames(names) {
 /** File kind drives how the 3D world draws it. */
 export function fileKind(name) {
   if (/\.zip$/i.test(name)) return 'archive';
+  if (/\.(jpe?g|png|gif|webp|bmp)$/i.test(name)) return 'image';
   if (/\.log$/i.test(name)) return 'log';
   return 'text';
 }

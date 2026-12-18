@@ -6,7 +6,7 @@ import { isHidden, fileKind } from '../fs/filesystem.js';
 import { pathChain, parentOf } from '../fs/path.js';
 import { visibilityOf } from './visibility.js';
 import {
-  HIDDEN_COLOR, ERROR_COLOR, BG, ease, easeOut, local, colorFor, inFocus, isHomeAncestor,
+  HIDDEN_COLOR, ERROR_COLOR, BG, ease, easeOut, local, colorFor, inFocus, immediateFocus, isHomeAncestor,
   computeLayout, cameraView, travelPoints, ICON, LABEL_Y, iconBackOutline, iconFrontOutline,
 } from './layout.js';
 
@@ -177,10 +177,15 @@ export class CanvasWorld {
       rec.archVisible = !isCurrent || rec.node.path === keepArch;
       rec.labelVisible = !(rec.node.type === 'dir' && isCurrent);
       const near = inFocus(rec.node.path, view.cwd);
-      const to = next === 'shown' ? (near ? 1 : 0.26) : next === 'ghost' ? (near ? 0.1 : 0.05) : 0;
+      // Only the current directory's contents (and the breadcrumb to it) are clear.
+      // Far folders stay faint landmarks; their files fall away, to avoid clutter.
+      const here = immediateFocus(rec.node.path, view.cwd);
+      const to = next === 'shown'
+        ? (here ? 1 : rec.node.type === 'dir' ? 0.12 : 0)
+        : next === 'ghost' ? (near ? 0.1 : 0.05) : 0;
       rec.target = to;
       if (!animate) { rec.level = to; continue; }
-      if (next === 'shown' && (cur === 'none' || cur === 'ghost') && !rec.noMaterialize) {
+      if (next === 'shown' && (cur === 'none' || cur === 'ghost') && !rec.noMaterialize && to > 0.01) {
         const flicker = reveal === 'hidden' && isHidden(rec.node.name);
         const from = rec.level;
         const rise = rec.node.type === 'file' && this.fileRise;
@@ -296,8 +301,15 @@ export class CanvasWorld {
       }
       case 'gpg-decrypt': {
         this.ring(here.pos, '#ffc45c', { radius: 8, dur: 1000 });
-        if (!event.out) this.openHologram(event.path, event.content, 'gpg -d');
+        if (!event.out) this.flash(this.objects.get(event.path), '#ffc45c', 900);
         break;
+      }
+      case 'image': {
+        this.ring(here.pos, '#ff9ad2', { radius: 9, dur: 1000 });
+        this.flash(this.objects.get(event.path), '#ff9ad2', 1100);
+        break;
+      }
+      case 'man': break;
       }
       case 'grep': case 'find': case 'head': case 'tail': case 'wc': case 'sort': case 'base64': case 'sha256sum': case 'history': case 'echo': case 'whoami': case 'hostname': case 'date': {
         this.ring(here.pos, '#00cfff', { radius: 10, dur: 900, width: 1.5 });
@@ -372,8 +384,8 @@ export class CanvasWorld {
         break;
       }
       case 'cat': {
-        for (const f of event.files.slice(0, -1)) this.flash(this.objects.get(f.path), 'white', 600);
-        if (event.path && !event.redirect) this.openHologram(event.path, event.content);
+        for (const f of event.files || []) this.flash(this.objects.get(f.path), 'white', 700);
+        if (event.path && !event.redirect) this.ring(here.pos, '#00cfff', { radius: 9, dur: 800 });
         break;
       }
       case 'error': {

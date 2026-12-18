@@ -7,10 +7,14 @@ import { isHidden, sortNames, fileKind, archiveListing } from './filesystem.js';
 import { resolvePath, parentOf, displayPath } from './path.js';
 import { extraCommands, globToRegExp, FILTERS, STANDALONE } from './commands.js';
 import { crackCommands, CRACK_NOT_YET } from './crack.js';
+import { uiCommands } from './man.js';
 
 // cupp is interactive, so (like gpg) it stands alone — never inside a pipe.
 // fcrackzip and crunch are producers: they may begin a pipe (e.g. into grep/head).
+// man and display open a GUI panel; they run on their own, not in a pipe.
 STANDALONE.add('cupp');
+STANDALONE.add('man');
+STANDALONE.add('display');
 
 export const MAX_INPUT = 200;
 
@@ -333,6 +337,7 @@ export function createShell(machine) {
   };
   Object.assign(commands, extraCommands(api));
   Object.assign(commands, crackCommands(api));
+  Object.assign(commands, uiCommands(api));
 
   const fresh = () => ({ created: [], removed: [], modified: [] });
   const finish = (res, command) => {
@@ -396,7 +401,7 @@ export function createShell(machine) {
       if (bad) return finish(fail(bad, 'usage', null, `bash: ${bad} can't read from a pipe here. Pipe into grep, head, tail, wc, sort, base64, sha256sum or cat.`), text.trim());
       if (stages.length > 4) return finish(fail('', 'usage', null, 'bash: this training machine allows up to 4 commands in one pipe'), text.trim());
     }
-    if (redirect && ['cd', 'unzip', 'gpg', 'clear', 'cupp'].includes(names[names.length - 1])) {
+    if (redirect && ['cd', 'unzip', 'gpg', 'clear', 'cupp', 'man', 'display'].includes(names[names.length - 1])) {
       return finish(fail(names[0], 'usage', null, `bash: ${names[names.length - 1]} can't be redirected on this training machine`), text.trim());
     }
     let stdin = null; let res = null;
@@ -422,8 +427,9 @@ export function createShell(machine) {
 
   return {
     run,
-    /** While a program waits for an answer: { label, secret } (secret = a password, don't echo it), else null. */
-    get awaiting() { return pending ? { label: pending.label, secret: !!pending.secret } : null; },
+    /** While a program waits for an answer: { label, secret, command }
+     *  (secret = a password, don't echo it), else null. */
+    get awaiting() { return pending ? { label: pending.label, secret: !!pending.secret, command: pending.command || '' } : null; },
     /** Ctrl+C / Escape during a password prompt. */
     cancel() {
       if (!pending) return null;

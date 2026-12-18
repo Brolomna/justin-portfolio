@@ -2,7 +2,7 @@
 // directories, strings are text files, zip(...) is an archive. Every machine's
 // root holds only /home, so `cd ..` from home leads to /home and then to /.
 
-import { zip, gpgFile } from './filesystem.js';
+import { zip, gpgFile, image } from './filesystem.js';
 import { base64Encode, sha256 } from './codec.js';
 
 
@@ -431,7 +431,8 @@ export function crunchMachine() {
 // Test 4 — The Break-In (ultimate). Explore a machine, gather the owner's
 // personal details (some hidden), build a custom wordlist with cupp, and crack
 // the locked archive. Password = Pet + birth year (Rex1996).
-export const BREAKIN_ARCHIVE = '/home/mhale/secret.zip';
+// The archive is itself a hidden file: a normal listing won't show it.
+export const BREAKIN_ARCHIVE = '/home/mhale/.secret.zip';
 export function breakinMachine() {
   const fiction = '\n\n[ Fictional machine, for a training game. ]';
   return {
@@ -444,8 +445,9 @@ export function breakinMachine() {
     tree: {
       home: {
         mhale: {
-          'README.txt': 'You have landed on the target\'s own account during an authorized test.\nThe owner locked secret.zip with a personal password.\n\nClues about who they are are scattered across this machine — some in plain\nsight, some in hidden files. Gather their details, build a wordlist with\ncupp, and open secret.zip.' + fiction,
-          'secret.zip': zip({
+          'README.txt': 'You have landed on the target\'s own account during an authorized test.\nThe owner hid a personal archive and locked it with a personal password.\n\nNothing you need is in plain sight. The archive itself is a hidden file,\nand the clues to the password are scattered — in a photo, and in hidden\nfiles. Explore (remember: ls -a), open the photo with "display", gather\nthe owner\'s details, build a wordlist with cupp, and open the archive.' + fiction,
+          // the locked target — hidden, so you must list with ls -a to find it
+          '.secret.zip': zip({
             'findings.txt': 'You built a wordlist from the owner\'s own life and it worked.\nPeople hand attackers their passwords every day: a pet\'s name, a\nbirthday, a nickname on a public profile. Audit yourself the same way.',
           }, { password: 'Rex1996' }),
           Documents: {
@@ -453,12 +455,20 @@ export function breakinMachine() {
             'resume.txt': 'MARCUS HALE\nSystems administrator\n\nFriends and colleagues just call me "Ace".\nReferences available on request.',
           },
           Pictures: {
-            'dog.txt': '[photo] Me at the park with Rex, my golden retriever. Best boy.',
-            'caption.txt': 'Rex again, asleep on the sofa. Spoiled dog.',
+            // the dog's name lives only in this photo — you must `display` it
+            'lake.jpg': image({
+              alt: 'A man at a lake holding a golden retriever. A collar tag reads REX.',
+              tone: ['#2a5b7a', '#0d2136'],
+              subject: '🐕',
+              banner: 'collar tag: REX',
+              caption: 'Me and my dog at the lake 🐾',
+            }),
+            'readme.txt': 'The dog photos are my favourites. Don\'t delete them.',
           },
           '.private': {
+            // the birth year lives only in this hidden file
             'id-scan.txt': 'IDENTITY CARD (scan)\n  Name: Marcus Hale\n  Date of birth: 09 / 11 / 1996\n  Card no: HALE-887120',
-            'notes.txt': 'Note to self: stop using Rex and my birth year for everything.',
+            'notes.txt': 'Note to self: stop building passwords out of the dog and my birth year.',
           },
         },
       },

@@ -306,23 +306,41 @@ check('ls -l shows sizes and times', () => assert.match(text(sh2().run('ls -l Do
     assert.ok(mole.done(s.run('echo "Felix Morrow" > case/mole.txt').event, machine.fs));
   });
   const breakin = missions.find((x) => x.id === 'breakin');
-  check('breakin: full solve (explore → cupp → crack → unzip)', () => {
+  check('breakin: full solve (explore → display → cupp → crack → unzip)', () => {
     const machine = buildMachine(breakin.machine()); const s = createShell(machine);
     const t = (c) => text(s.run(c));
-    // the owner's details are discoverable, some hidden
+    // name + nickname are in the résumé
     assert.match(t('cat Documents/resume.txt'), /Marcus Hale/i);
     assert.match(t('cat Documents/resume.txt'), /Ace/);
-    assert.match(t('cat Pictures/dog.txt'), /Rex/);
+    // the pet's name lives only in the photo — opened with `display`
+    assert.ok(!text(s.run('ls')).includes('.secret.zip'), 'the archive is hidden from a plain ls');
+    const pic = s.run('display Pictures/lake.jpg');
+    assert.equal(pic.event.type, 'image');
+    assert.match(JSON.stringify(pic.event.image), /Rex/i);
+    // the birth year lives only in a hidden file; the archive is hidden too
     assert.match(t('ls -a'), /\.private/);
+    assert.match(t('ls -a'), /\.secret\.zip/);
     assert.match(t('cat .private/id-scan.txt'), /1996/);
     // build the wordlist from what we found
     s.run('cupp -i');
     for (const a of ['Marcus', 'Hale', 'Ace', '09111996', 'Rex', '', 'n', 'n', 'n']) s.run(a);
     assert.match(t('cat marcus.txt'), /Rex1996/);
     // crack, then open — done only fires on the unzip of the right archive
-    assert.match(t('fcrackzip -u -D -p marcus.txt secret.zip'), /Rex1996/);
-    assert.ok(!breakin.done(s.run('fcrackzip -u -D -p marcus.txt secret.zip').event));
-    assert.ok(breakin.done(s.run('unzip -P Rex1996 secret.zip').event));
+    assert.match(t('fcrackzip -u -D -p marcus.txt .secret.zip'), /Rex1996/);
+    assert.ok(!breakin.done(s.run('fcrackzip -u -D -p marcus.txt .secret.zip').event));
+    assert.ok(breakin.done(s.run('unzip -P Rex1996 .secret.zip').event));
+  });
+  check('man and display commands', () => {
+    const machine = buildMachine(breakin.machine()); const s = createShell(machine);
+    const man = s.run('man ls');
+    assert.equal(man.event.type, 'man'); assert.ok(man.event.page.summary);
+    assert.equal(s.run('man nope').ok, false);
+    assert.match(text(s.run('man')), /base64/); // bare man lists available pages
+    const img = s.run('display Pictures/lake.jpg');
+    assert.equal(img.event.type, 'image'); assert.ok(img.event.image.caption);
+    assert.equal(s.run('display Documents/resume.txt').ok, false); // not an image
+    assert.match(text(s.run('cat Pictures/lake.jpg')), /display/); // cat hints to open it
+    assert.equal(s.run('man ls | grep x').ok, false); // man stands alone, no pipe
   });
 }
 console.log(`\n${count} checks passed`);

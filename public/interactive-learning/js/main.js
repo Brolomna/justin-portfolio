@@ -6,6 +6,7 @@ import { buildMachine, sortNames } from './fs/filesystem.js';
 import { createShell } from './fs/shell.js';
 import { pathChain } from './fs/path.js';
 import { createTerminal, esc } from './ui/terminal.js';
+import { createPanel } from './ui/panel.js';
 import { createLessonCard } from './ui/lesson.js';
 import { createVoice, voiceKey } from './ui/voice.js';
 import { missions as allMissions } from './lessons/missions.js';
@@ -57,9 +58,17 @@ const term = createTerminal({
   log: $('termLog'), form: $('termForm'), input: $('termInput'),
   promptEl: $('termPrompt'), idEl: $('termId'),
   onSubmit: (line) => submit(line),
-  onEscape: () => world?.closeHologram(),
+  onEscape: () => { world?.closeHologram(); panel.close(); },
   onInterrupt: () => interrupt(),
 });
+// The GUI panel: readable/scrollable file viewer, image viewer, man pages, and
+// the interactive prompt box (cupp etc.). Answers route back through the terminal.
+const panel = createPanel({
+  root: $('panel'),
+  onClose: () => term.focus(),
+  onSubmit: (line) => submit(line),
+});
+const base = (p) => String(p).split('/').pop();
 
 // ------------------------------------------------------------------ world
 // Renderer order: WebGL 3D -> Canvas 2D (same world, drawn without the GPU) -> text map.
@@ -175,6 +184,7 @@ function loadMachine(spec) {
   term.clear();
   term.resetHistory();
   term.setPrompt(state.shell.prompt());
+  panel.close();
   world.load(state.machine, state.view);
   describeWorld();
 }
@@ -198,8 +208,35 @@ function interrupt() {
   if (res) {
     term.echoSecret(state.lastSecretLabel || '', res.out, false);
     term.setQuestion(null);
+    panel.closePrompt();
   } else {
     term.echo(term.prompt, '^C', []);
+  }
+}
+
+// Decide what the GUI panel shows after a command: an interactive question,
+// readable content (file / decrypted text / image / man page), or nothing.
+const PROMPT_UI = {
+  cupp: { title: 'cupp · build a wordlist', tag: 'interactive' },
+  'unzip (password)': { title: 'unzip · password', tag: 'password' },
+  'unzip (answer)': { title: 'unzip', tag: 'question' },
+};
+function syncPanel(event, res, awaiting) {
+  if (awaiting) {
+    const ui = PROMPT_UI[awaiting.command] || { title: awaiting.command || 'input', tag: 'input' };
+    panel.prompt({ title: ui.title, tag: ui.tag, label: awaiting.label, secret: awaiting.secret });
+    return;
+  }
+  if (res.ok && event.type === 'cat' && event.path && !event.redirect && !state.machine.fs.get(event.path)?.image) {
+    panel.text({ title: base(event.path), content: event.content, tag: 'cat' });
+  } else if (res.ok && event.type === 'gpg-decrypt' && event.content && !event.out) {
+    panel.text({ title: base(event.path), content: event.content, tag: 'gpg -d' });
+  } else if (res.ok && event.type === 'image') {
+    panel.image({ name: event.name || base(event.path), image: event.image });
+  } else if (event.type === 'man' && event.page) {
+    panel.man({ name: event.name, page: event.page });
+  } else if (event.type !== 'noop') {
+    panel.close();
   }
 }
 
@@ -217,7 +254,7 @@ async function run(line) {
 
   if (!asked && line.trim() === 'help') {
     const known = knownCommands();
-    term.echo(shownPrompt, line, [[{ t: known.length ? `Commands you have learned: ${known.join(', ')}` : "You haven't learned any commands yet. Follow the lesson card.", c: 'content' }]]);
+    term.echo(shownPrompt, line, [[{ t: known.length ? `Commands you have learned: ${known.join(', ')}. For any command, try: man <command>` : "You haven't learned any commands yet. Follow the lesson card.", c: 'content' }]]);
     return;
   }
 
@@ -232,6 +269,7 @@ async function run(line) {
   const awaiting = state.shell.awaiting;
   state.lastSecretLabel = awaiting?.label || null;
   term.setQuestion(awaiting ? awaiting.label : null, { hidden: !!awaiting?.secret });
+  syncPanel(event, res, awaiting);
 
   // update the single source of truth
   const v = state.view;
@@ -467,7 +505,7 @@ async function boot() {
   // Typing anywhere goes to the terminal; clicking the world closes a hologram.
   document.addEventListener('keydown', (e) => {
     if (!$('intro').hidden) return;
-    if (e.key === 'Escape' && !term.passwordMode) { world.closeHologram(); return; }
+    if (e.key === 'Escape' && !term.passwordMode) { world.closeHologram(); panel.close(); return; }
     const t = e.target;
     if (t.closest?.('input, textarea, button, a, [contenteditable]')) return;
     if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) term.focus();

@@ -80,9 +80,9 @@
   "text": "The password is lantern. Remember it."
  },
  "breakin-brief": {
-  "hash": "4703c732b1bdc329",
-  "seconds": 28.7,
-  "text": "Final challenge. You are on the target's own machine, with permission, during an authorized test. A personal password locks secret dot zip. Clues about who they are are scattered across this machine, and some are hidden. Explore, gather their details, build a custom wordlist with cupp, and crack the archive."
+  "hash": "1eec06c21c75313f",
+  "seconds": 35.8,
+  "text": "Final challenge. You are on the target's own machine, with permission, during an authorized test. A personal password locks a hidden archive. Nothing you need is in plain sight: the archive itself is hidden, and the clues are in a photo and in hidden files. List hidden names with ls dash a, open the photo with display, gather the details, build a custom wordlist with cupp, and crack the archive."
  },
  "breakin-success": {
   "hash": "d4c60837716f62dc",

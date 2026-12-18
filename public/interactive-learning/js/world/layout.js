@@ -4,7 +4,7 @@
 // Coordinates: y is up, heading 0 faces -z, headings turn toward +x.
 
 import { isHidden, fileKind, sortNames } from '../fs/filesystem.js';
-import { pathChain } from '../fs/path.js';
+import { pathChain, parentOf } from '../fs/path.js';
 
 export const PALETTE = ['#00f5a0', '#00cfff', '#3be8c8', '#7fd6ff'];
 export const HIDDEN_COLOR = '#a98bff';
@@ -24,7 +24,7 @@ export function colorFor(node) {
   if (node.path.split('/').some((p) => p && isHidden(p))) return HIDDEN_COLOR;
   if (node.type === 'file') {
     const k = fileKind(node.name);
-    return k === 'archive' ? '#ffb547' : k === 'log' ? '#7fd6ff' : '#c9fff0';
+    return k === 'archive' ? '#ffb547' : k === 'image' ? '#ff9ad2' : k === 'log' ? '#7fd6ff' : '#c9fff0';
   }
   let h = 0;
   for (const ch of node.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -58,6 +58,15 @@ export function isHomeAncestor(machine, path) {
 export function inFocus(path, cwd) {
   if (path === cwd || cwd.startsWith(path === '/' ? '/' : path + '/')) return true;
   return path.startsWith(cwd === '/' ? '/' : cwd + '/');
+}
+
+/** Only what should be clearly visible: the directory you're in, its direct
+ *  contents, and the breadcrumb of directories leading down to it. Everything
+ *  deeper or off to the side stays decluttered even once discovered. */
+export function immediateFocus(path, cwd) {
+  if (path === cwd) return true;                                   // where you stand
+  if (cwd.startsWith(path === '/' ? '/' : path + '/')) return true; // an ancestor on the way here
+  return parentOf(path) === cwd;                                    // a direct child of here
 }
 
 /** Map<path, { pos, heading, depth }> for every node. */

@@ -7,7 +7,7 @@ import { isHidden, fileKind } from '../fs/filesystem.js';
 import { pathChain, parentOf } from '../fs/path.js';
 import { visibilityOf } from './visibility.js';
 import {
-  HIDDEN_COLOR, ERROR_COLOR, BG, ease, easeOut, local, colorFor, inFocus, isHomeAncestor,
+  HIDDEN_COLOR, ERROR_COLOR, BG, ease, easeOut, local, colorFor, inFocus, immediateFocus, isHomeAncestor,
   computeLayout, cameraView, travelPoints, ICON, LABEL_Y, iconBackOutline, iconFrontOutline,
 } from './layout.js';
 
@@ -410,10 +410,16 @@ export class World {
       const isCurrent = rec.node.path === view.cwd;
       if (rec.node.type === 'dir') { rec.label.visible = !isCurrent; rec.arch.visible = !isCurrent || rec.node.path === keepArch; }
       const near = inFocus(rec.node.path, view.cwd);
-      const to = next === 'shown' ? (near ? 1 : 0.26) : next === 'ghost' ? (near ? 0.09 : 0.04) : 0;
+      // Only the current directory's own contents (and the breadcrumb to it) show
+      // clearly. Other discovered places recede: far folders stay as faint
+      // landmarks, their files drop away entirely, so the view never clutters.
+      const here = immediateFocus(rec.node.path, view.cwd);
+      const to = next === 'shown'
+        ? (here ? 1 : rec.node.type === 'dir' ? 0.12 : 0)
+        : next === 'ghost' ? (near ? 0.09 : 0.04) : 0;
       rec.target = to;
       if (!animate) { this.setLevel(rec, to); continue; }
-      if (next === 'shown' && (cur === 'none' || cur === 'ghost') && !rec.noMaterialize) {
+      if (next === 'shown' && (cur === 'none' || cur === 'ghost') && !rec.noMaterialize && to > 0.01) {
         const hidden = reveal === 'hidden' && isHidden(rec.node.name);
         this.materialize(rec, (i++) * 120, hidden, to);
       } else if (Math.abs(rec.level - to) > 0.005) {
@@ -708,10 +714,18 @@ export class World {
         break;
       }
       case 'gpg-decrypt': {
+        // the decrypted text opens in the GUI panel; here we just pulse the file
         this.ringPulse(here, '#ffc45c', { radius: 8, dur: 1000, width: 0.2 });
-        if (!event.out) this.openHologram(event.path, event.content, 'gpg -d');
+        if (!event.out) this.flashRecord(this.objects.get(event.path), '#ffc45c', 900);
         break;
       }
+      case 'image': {
+        // an image opened with `display`: the file glows, the picture shows in the panel
+        this.ringPulse(here, '#ff9ad2', { radius: 9, dur: 1000, width: 0.18 });
+        this.flashRecord(this.objects.get(event.path), '#ff9ad2', 1100);
+        break;
+      }
+      case 'man': break; // the manual page lives entirely in the GUI panel
       case 'grep': case 'find': case 'head': case 'tail': case 'wc': case 'sort': case 'base64': case 'sha256sum': case 'history': case 'echo': case 'whoami': case 'hostname': case 'date': {
         // reading and searching: a quick cyan scan where you are, matching files light up
         this.ringPulse(here, '#00cfff', { radius: 10, dur: 900, width: 0.15 });
@@ -796,8 +810,9 @@ export class World {
         break;
       }
       case 'cat': {
-        for (const f of event.files.slice(0, -1)) this.flashRecord(this.objects.get(f.path), '#ffffff', 600);
-        if (event.path && !event.redirect) this.openHologram(event.path, event.content);
+        // the file's text opens in the GUI panel; the world just lights the file(s) up
+        for (const f of event.files || []) this.flashRecord(this.objects.get(f.path), '#ffffff', 700);
+        if (event.path && !event.redirect) this.ringPulse(here, '#00cfff', { radius: 9, dur: 800, width: 0.14 });
         break;
       }
       case 'error': {
