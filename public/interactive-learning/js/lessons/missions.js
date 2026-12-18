@@ -2,13 +2,16 @@
 // steps; tests have one objective, concept-only hints and a done(event) check.
 // Nothing is locked or scored: learners can open any mission at any time.
 
-import { lessonMachine, practiceMachine, archivesMachine, vaultMachine, filesMachine, organizeMachine, searchMachine, ciphersMachine, moleMachine, PRACTICE_TARGET, VAULT_ARCHIVE, MOLE_FILE } from '../fs/machines.js';
+import { lessonMachine, practiceMachine, archivesMachine, vaultMachine, filesMachine, organizeMachine, searchMachine, ciphersMachine, moleMachine, backupMachine, cuppMachine, crunchMachine, breakinMachine, PRACTICE_TARGET, VAULT_ARCHIVE, MOLE_FILE, BREAKIN_ARCHIVE } from '../fs/machines.js';
 import * as exploring from './exploring-linux.js';
 import * as archives from './archives.js';
 import * as files from './files.js';
 import * as organize from './organize.js';
 import * as search from './search.js';
 import * as ciphers from './ciphers.js';
+import * as cracking from './cracking.js';
+import * as cuppLesson from './cupp-lesson.js';
+import * as crunchLesson from './crunch-lesson.js';
 
 const LESSON1_COMMANDS = exploring.finale.recap.map(([c]) => c);
 const recapOf = (l) => l.finale.recap.map(([c]) => c);
@@ -151,6 +154,57 @@ export const missions = [
     success: 'Report filed: <b>Felix Morrow</b>, badge B-77. Case closed.',
     successSay: 'Report filed. Felix Morrow, badge B 77. Case closed, analyst. You have completed every mission.',
     known: [...LESSON1_COMMANDS, ...LESSON2_COMMANDS, ...recapOf(files), ...recapOf(organize), ...recapOf(search), ...recapOf(ciphers)],
+  },
+  {
+    id: 'cracking', kind: 'lesson', beta: true,
+    label: 'Lesson 7',
+    title: 'The Locked Backup',
+    subtitle: 'Build a wordlist by hand and crack a forgotten zip password.',
+    teaches: ['echo >', 'echo >>', 'wordlists', 'fcrackzip', 'unzip -P'],
+    storyTitle: 'The Forgotten Password',
+    story: cracking.story, say: cracking.say,
+    machine: backupMachine, steps: cracking.steps, finale: cracking.finale,
+  },
+  {
+    id: 'cupp', kind: 'lesson', beta: true,
+    label: 'Lesson 8',
+    title: 'Targeted Wordlists',
+    subtitle: 'Turn someone\'s details into a wordlist with cupp.',
+    teaches: ['cupp -i', 'social engineering', 'fcrackzip', 'unzip -P'],
+    storyTitle: 'The Password Audit',
+    story: cuppLesson.story, say: cuppLesson.say,
+    machine: cuppMachine, steps: cuppLesson.steps, finale: cuppLesson.finale,
+  },
+  {
+    id: 'crunch', kind: 'lesson', beta: true,
+    label: 'Lesson 9',
+    title: 'Brute Force',
+    subtitle: 'Generate every password of a known shape with crunch.',
+    teaches: ['crunch MIN MAX', 'crunch -t', 'crunch -o', 'fcrackzip'],
+    storyTitle: 'The Known Shape',
+    story: crunchLesson.story, say: crunchLesson.say,
+    machine: crunchMachine, steps: crunchLesson.steps, finale: crunchLesson.finale,
+  },
+  {
+    id: 'breakin', kind: 'test', ultimate: true, beta: true,
+    label: 'Test 4 · Break-In',
+    title: 'The Break-In',
+    subtitle: 'Explore, profile the owner, build a wordlist, crack the archive.',
+    teaches: ['everything from Lessons 7 to 9'],
+    storyTitle: 'The Break-In',
+    story: ['You are on the target\'s own account during an authorized test.', 'A personal password locks <b>secret.zip</b>.', 'Their details are scattered across the machine — some hidden. Gather them, build a wordlist, break in.'],
+    say: 'Final challenge. You are on the target\'s own machine, with permission, during an authorized test. A personal password locks secret dot zip. Clues about who they are are scattered across this machine, and some are hidden. Explore, gather their details, build a custom wordlist with cupp, and crack the archive.',
+    machine: breakinMachine,
+    objective: 'Find the owner\'s details, build a wordlist with <b>cupp</b>, and open <b>secret.zip</b>.',
+    hints: [
+      'Explore everything first. Read the documents and pictures; list hidden files with ls -a, and look inside hidden directories.',
+      'You need their name, nickname, pet and birth year. The year hides in a hidden folder. Feed all of it to cupp -i.',
+      'Crack with  fcrackzip -u -D -p NAME.txt secret.zip , then open it with  unzip -P PASSWORD secret.zip .',
+    ],
+    done: (e) => e.type === 'unzip' && e.path === BREAKIN_ARCHIVE,
+    success: 'BROKEN IN. <code>secret.zip</code> is open — cracked with a wordlist built from the owner\'s own life.',
+    successSay: 'You are in. secret dot zip cracked, with a password built from the owner\'s own life. You have finished every mission. This is exactly how real attackers work, and exactly why your own passwords must never come from your name, your pet, or your birthday.',
+    known: [...LESSON1_COMMANDS, ...LESSON2_COMMANDS, ...recapOf(files), ...recapOf(organize), ...recapOf(search), ...recapOf(ciphers), ...recapOf(cracking), ...recapOf(cuppLesson), ...recapOf(crunchLesson)],
   },
 ];
 

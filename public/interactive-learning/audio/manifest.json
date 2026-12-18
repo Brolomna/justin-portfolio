@@ -79,6 +79,16 @@
   "seconds": 3.4,
   "text": "The password is lantern. Remember it."
  },
+ "breakin-brief": {
+  "hash": "4703c732b1bdc329",
+  "seconds": 28.7,
+  "text": "Final challenge. You are on the target's own machine, with permission, during an authorized test. A personal password locks secret dot zip. Clues about who they are are scattered across this machine, and some are hidden. Explore, gather their details, build a custom wordlist with cupp, and crack the archive."
+ },
+ "breakin-success": {
+  "hash": "d4c60837716f62dc",
+  "seconds": 23.1,
+  "text": "You are in. secret dot zip cracked, with a password built from the owner's own life. You have finished every mission. This is exactly how real attackers work, and exactly why your own passwords must never come from your name, your pet, or your birthday."
+ },
  "ciphers-brief": {
   "hash": "fa9212c6e6a6b9f2",
   "seconds": 15.9,
@@ -168,6 +178,196 @@
   "hash": "12525fbeb3486b1d",
   "seconds": 10.2,
   "text": "O K. The file is exactly what its author published. If anyone had tampered with it, this would say failed."
+ },
+ "cracking-append": {
+  "hash": "ef0c1e8c2d76593d",
+  "seconds": 15.7,
+  "text": "Add the next word. This time use two greater-than signs. Two means add to the end. Echo letmein, then two greater-than signs, then words dot T X T."
+ },
+ "cracking-append-done": {
+  "hash": "25739d5119f2481b",
+  "seconds": 10.7,
+  "text": "Two lines now. Remember the difference: two greater-than signs add a line, one on its own would wipe the file."
+ },
+ "cracking-brief": {
+  "hash": "fb7d5b588db1c030",
+  "seconds": 23.7,
+  "text": "Here is a problem everyone has had. You locked an archive, and you have forgotten the password. But you only ever use a handful of favourite words. In this lesson you will write those words into a list, and a real tool will try every one until it opens the backup."
+ },
+ "cracking-check": {
+  "hash": "87a82f24769d5a57",
+  "seconds": 5.9,
+  "text": "Before cracking, look at the list. Cat words dot T X T."
+ },
+ "cracking-check-done": {
+  "hash": "37f777cef592138c",
+  "seconds": 5.7,
+  "text": "All five are there. Time to let a tool try them against the backup."
+ },
+ "cracking-crack": {
+  "hash": "2f8f6a8dd2e51b35",
+  "seconds": 22.7,
+  "text": "Now the real tool. Type F C R A C K zip, dash U, dash D, dash P, then words dot T X T, then backup dot zip. Dash U tries to unzip with each guess, dash D is dictionary mode, dash P is your password list."
+ },
+ "cracking-crack-done": {
+  "hash": "6cfd08d98efabeda",
+  "seconds": 10.3,
+  "text": "Password found: sunshine. The tool simply tried every line in your list until one opened the archive."
+ },
+ "cracking-finale": {
+  "hash": "308f770b74cfadc3",
+  "seconds": 14.0,
+  "text": "Lesson seven complete. You built a wordlist by hand and cracked a zip with it. Next, you will learn to build far bigger, smarter lists automatically."
+ },
+ "cracking-finish": {
+  "hash": "8318647f2f9dfe18",
+  "seconds": 11.7,
+  "text": "Now add the other three, each with two greater-than signs: sunshine, then dragon, then football. One command for each."
+ },
+ "cracking-finish-done": {
+  "hash": "c31445d4359c0c73",
+  "seconds": 6.7,
+  "text": "Five words, five lines. That is a complete wordlist, built by hand."
+ },
+ "cracking-open": {
+  "hash": "ea59257ea94a40fb",
+  "seconds": 6.8,
+  "text": "Open it. Unzip, dash capital P, then sunshine, then backup dot zip."
+ },
+ "cracking-open-done": {
+  "hash": "2ab8063711293474",
+  "seconds": 11.1,
+  "text": "Backup recovered. You just saw why short, common passwords do not protect anything: a list of five words was enough."
+ },
+ "cracking-remember": {
+  "hash": "c4979273a17010a7",
+  "seconds": 7.8,
+  "text": "Start by reading reminder dot T X T. It lists the passwords you tend to reuse."
+ },
+ "cracking-remember-done": {
+  "hash": "1b2413e8c3938b22",
+  "seconds": 9.5,
+  "text": "Five candidates. One of them should be the password. Now you will turn them into a list a tool can read."
+ },
+ "cracking-start": {
+  "hash": "70b4a535729bf0aa",
+  "seconds": 16.6,
+  "text": "A wordlist is nothing special: a plain text file, one password per line. Make it. Echo the word password, then a single greater-than sign, then words dot T X T."
+ },
+ "cracking-start-done": {
+  "hash": "1950b714bb48873e",
+  "seconds": 10.0,
+  "text": "That created words dot T X T with one line in it. The single greater-than sign writes a fresh file."
+ },
+ "crunch-brief": {
+  "hash": "c24c9ef794966f13",
+  "seconds": 22.7,
+  "text": "Sometimes you have no personal details at all. But you know the shape of the password: how long it is, what kind of characters. When the shape is small enough, you can simply generate every possibility and try them all. The tool for that is crunch."
+ },
+ "crunch-crack": {
+  "hash": "918233cacd808b6e",
+  "seconds": 13.2,
+  "text": "Throw the whole list at the archive. F C R A C K zip, dash U, dash D, dash P, list dot T X T, evidence dot zip."
+ },
+ "crunch-crack-done": {
+  "hash": "22252a791f9d3ed2",
+  "seconds": 8.2,
+  "text": "Cracked: node forty-two. One out of a hundred, and the machine tried them all in an instant."
+ },
+ "crunch-finale": {
+  "hash": "aab0129d0a657cf4",
+  "seconds": 15.2,
+  "text": "Lesson nine complete. You have cracked passwords three ways now: by hand, from a person's life, and by brute force. The final test puts all of it together."
+ },
+ "crunch-open": {
+  "hash": "f792a8f80934b731",
+  "seconds": 6.9,
+  "text": "Open it. Unzip, dash capital P, node forty-two, evidence dot zip."
+ },
+ "crunch-open-done": {
+  "hash": "1086ba574008fb73",
+  "seconds": 13.9,
+  "text": "Open. The lesson of brute force: the shorter and more predictable the password, the faster it falls. Length and unpredictability are everything."
+ },
+ "crunch-pattern": {
+  "hash": "273d04cc6e105843",
+  "seconds": 19.3,
+  "text": "Now match the exact shape. Length six to six, dash T for template, then node percent percent. Each percent sign is one digit. Dash O writes it to a file: list dot T X T."
+ },
+ "crunch-pattern-done": {
+  "hash": "64e49e23d8ffbba9",
+  "seconds": 13.6,
+  "text": "A hundred candidates, node zero zero through node nine nine, saved to list dot T X T. Exactly the shape the note described."
+ },
+ "crunch-see": {
+  "hash": "29041801eea53243",
+  "seconds": 15.3,
+  "text": "First see how it works with a tiny example. Type crunch, one, two, then the letters a b. It prints every string one to two characters long using only a and b."
+ },
+ "crunch-see-done": {
+  "hash": "b82e91d8bc0fb7a9",
+  "seconds": 9.8,
+  "text": "a, b, a a, a b, b a, b b. Every possibility, in order, nothing left out. That is brute force."
+ },
+ "crunch-shape": {
+  "hash": "ba398870068c8537",
+  "seconds": 10.2,
+  "text": "Read note dot T X T. It is the only clue: the password is the word node, followed by two numbers."
+ },
+ "crunch-shape-done": {
+  "hash": "0e7840e2ef79a03c",
+  "seconds": 10.2,
+  "text": "So the shape is node, then two digits. That is only a hundred possibilities, from zero zero to nine nine."
+ },
+ "cupp-brief": {
+  "hash": "fef5bfe0c6831e78",
+  "seconds": 31.0,
+  "text": "A five-word list works on lazy passwords. But most people think they are clever: they use a pet, a birthday, a nickname. In this lesson you turn a person's own details into a wordlist automatically, with a tool called cupp, and show that a personal password is no password at all. This is an authorized test, with the client's consent."
+ },
+ "cupp-crack": {
+  "hash": "24163c557ec4e16c",
+  "seconds": 14.5,
+  "text": "Point fcrackzip at the report with his wordlist. F C R A C K zip, dash U, dash D, dash P, daniel dot T X T, report dot zip."
+ },
+ "cupp-crack-done": {
+  "hash": "2e66c62262bd3d8a",
+  "seconds": 11.6,
+  "text": "Cracked. The password was Simba two thousand and one: his dog and his birth year. He was sure no one else would guess it."
+ },
+ "cupp-dossier": {
+  "hash": "d073376ee7ef0aff",
+  "seconds": 12.4,
+  "text": "Read the dossier dot T X T. It holds Daniel's public details: his name, nickname, birthday, his dog, his company."
+ },
+ "cupp-dossier-done": {
+  "hash": "ff38074fded038b3",
+  "seconds": 7.3,
+  "text": "That is everything cupp needs. People build passwords out of exactly these facts."
+ },
+ "cupp-finale": {
+  "hash": "0dfd054ca6ff0c1a",
+  "seconds": 17.9,
+  "text": "Lesson eight complete. You turned someone's life into a wordlist and it opened their file. Next, a different tool for when you have no personal details at all: only the shape of the password."
+ },
+ "cupp-open": {
+  "hash": "5f6c547bbe993153",
+  "seconds": 9.6,
+  "text": "Open it to confirm. Unzip, dash capital P, Simba two thousand and one, report dot zip."
+ },
+ "cupp-open-done": {
+  "hash": "1b4d7cfaec03b0c8",
+  "seconds": 10.3,
+  "text": "Confirmed. The finding for your client writes itself: never build a password from your own name, pet, or birthday."
+ },
+ "cupp-profile": {
+  "hash": "6ac18b524a578048",
+  "seconds": 31.5,
+  "text": "Run cupp, dash I, for interactive. It will ask one thing at a time. Enter his first name Daniel, surname Carter, nickname danny, birthdate two three zero five two zero zero one, his dog Simba, company Hollis. If it asks anything you do not have, just press enter. For the yes or no questions at the end, answer n for now."
+ },
+ "cupp-profile-done": {
+  "hash": "e63335e013d9b2a1",
+  "seconds": 15.8,
+  "text": "cupp saved a wordlist named after him: daniel dot T X T. Hundreds of combinations of his own life, including ones no human would type out by hand."
  },
  "exploring-brief": {
   "hash": "19c4636ba4c93818",

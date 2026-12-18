@@ -350,3 +350,118 @@ export function moleMachine() {
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// Lesson 7 — The Locked Backup: build a wordlist by hand and recover your own
+// forgotten zip password with fcrackzip, then unzip it.
+export function backupMachine() {
+  return {
+    id: 'backup',
+    user: 'sam',
+    host: 'laptop',
+    home: '/home/sam',
+    start: '/home/sam',
+    tree: {
+      home: {
+        sam: {
+          'README.txt': 'You encrypted this backup months ago and forgot the password.\nYou never write passwords down, but you always reuse a handful of favourites.\nList those favourites, then let a tool try each one for you.',
+          'reminder.txt': 'Passwords I tend to use:\n  password\n  letmein\n  sunshine\n  dragon\n  football\n(one of these should open the backup)',
+          'backup.zip': zip({
+            backup: {
+              'bank-codes.txt': 'Current account recovery codes:\n  4471-9920-1183\n  8830-6675-2049\n\nGlad you got back in. Now pick a stronger password next time.',
+              'passport-scan.txt': '[ scan of your passport — keep this archive locked ]',
+            },
+          }, { password: 'sunshine' }),
+        },
+      },
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 8 — Targeted Wordlists with cupp. Authorized password-strength test:
+// turn someone's personal details into a wordlist and show how guessable a
+// personal password is.
+export function cuppMachine() {
+  return {
+    id: 'cupp',
+    user: 'tester',
+    host: 'kali',
+    home: '/home/tester',
+    start: '/home/tester',
+    tree: {
+      home: {
+        tester: {
+          'README.txt': 'AUTHORIZED ENGAGEMENT\n\nClient: Hollis & Carter Ltd. They hired you to prove that staff pick\nguessable passwords. Manager Daniel Carter locked a report with a\npersonal password. Everything in his dossier is public information.\n\nUse cupp to turn his details into a wordlist, then see if it opens report.zip.',
+          'dossier.txt': 'TARGET DOSSIER (public info, with consent)\n\n  First name:  Daniel\n  Surname:     Carter\n  Nickname:    danny\n  Birthdate:   23 May 2001   (DDMMYYYY: 23052001)\n  Pet (dog):   Simba\n  Company:     Hollis',
+          'report.zip': zip({
+            'q3-report.txt': 'CONFIDENTIAL — Q3 figures.\n\nIf you are reading this, the password was guessable from public facts.\nThat is exactly the finding to put in the report: never build a password\nout of your own name, pet or birthday.',
+          }, { password: 'Simba2001' }),
+        },
+      },
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Lesson 9 — Brute Force with crunch. When you know the SHAPE of a password
+// but not the words, crunch generates every candidate that fits.
+export function crunchMachine() {
+  return {
+    id: 'crunch',
+    user: 'tester',
+    host: 'kali',
+    home: '/home/tester',
+    start: '/home/tester',
+    tree: {
+      home: {
+        tester: {
+          'README.txt': 'A seized archive, evidence.zip, is locked.\nYou have no personal details this time — only the shape of the password.\nGenerate every candidate of that shape with crunch, then try them all.',
+          'note.txt': 'Recovered sticky note:\n\n  "zip password = the word  node  then 2 digits"\n\nSo the password looks like  node##  (## = two numbers).',
+          'evidence.zip': zip({
+            'evidence.txt': 'CASE EVIDENCE\n\nCracked by brute force: when a password has a known, short shape,\nthere are few enough combinations to simply try them all.',
+          }, { password: 'node42' }),
+        },
+      },
+    },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Test 4 — The Break-In (ultimate). Explore a machine, gather the owner's
+// personal details (some hidden), build a custom wordlist with cupp, and crack
+// the locked archive. Password = Pet + birth year (Rex1996).
+export const BREAKIN_ARCHIVE = '/home/mhale/secret.zip';
+export function breakinMachine() {
+  const fiction = '\n\n[ Fictional machine, for a training game. ]';
+  return {
+    id: 'breakin',
+    user: 'mhale',
+    host: 'workstation',
+    home: '/home/mhale',
+    start: '/home/mhale',
+    target: BREAKIN_ARCHIVE,
+    tree: {
+      home: {
+        mhale: {
+          'README.txt': 'You have landed on the target\'s own account during an authorized test.\nThe owner locked secret.zip with a personal password.\n\nClues about who they are are scattered across this machine — some in plain\nsight, some in hidden files. Gather their details, build a wordlist with\ncupp, and open secret.zip.' + fiction,
+          'secret.zip': zip({
+            'findings.txt': 'You built a wordlist from the owner\'s own life and it worked.\nPeople hand attackers their passwords every day: a pet\'s name, a\nbirthday, a nickname on a public profile. Audit yourself the same way.',
+          }, { password: 'Rex1996' }),
+          Documents: {
+            'letter.txt': 'Dear Mr Marcus Hale,\n\nThank you for registering your workstation. Your warranty is now active.\n\nRegards,\nSupport',
+            'resume.txt': 'MARCUS HALE\nSystems administrator\n\nFriends and colleagues just call me "Ace".\nReferences available on request.',
+          },
+          Pictures: {
+            'dog.txt': '[photo] Me at the park with Rex, my golden retriever. Best boy.',
+            'caption.txt': 'Rex again, asleep on the sofa. Spoiled dog.',
+          },
+          '.private': {
+            'id-scan.txt': 'IDENTITY CARD (scan)\n  Name: Marcus Hale\n  Date of birth: 09 / 11 / 1996\n  Card no: HALE-887120',
+            'notes.txt': 'Note to self: stop using Rex and my birth year for everything.',
+          },
+        },
+      },
+    },
+  };
+}

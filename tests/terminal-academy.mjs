@@ -277,6 +277,9 @@ check('ls -l shows sizes and times', () => assert.match(text(sh2().run('ls -l Do
     organize: [['cd Desktop', 'ls'], ['ls -l'], ['mkdir photos'], ['mv beach.jpg photos/'], ['mv *.jpg photos/'], ['mv report_draft.txt report.txt'], ['cp report.txt report_backup.txt'], ['cp -r photos photos_backup']],
     search: [['cd logs', 'ls'], ['head app.log'], ['tail -n 5 app.log'], ['wc -l app.log'], ['grep ERROR app.log'], ['grep -i disk app.log | wc -l'], ['find ~ -name "*.conf"'], ['cat ~/server/settings/backup.conf'], ['history']],
     ciphers: [['cat message.b64'], ['base64 -d message.b64'], ['echo hello | base64'], ['cd downloads', 'sha256sum installer.sh'], ['sha256sum -c installer.sha256'], ['cd ~', 'gpg -d vault.txt.gpg', 'moonlight'], ['gpg -c diary.txt', 'secret1', 'secret1'], ['rm diary.txt']],
+    cracking: [['cat reminder.txt'], ['echo password > words.txt'], ['echo letmein >> words.txt'], ['echo sunshine >> words.txt', 'echo dragon >> words.txt', 'echo football >> words.txt'], ['cat words.txt'], ['fcrackzip -u -D -p words.txt backup.zip'], ['unzip -P sunshine backup.zip']],
+    cupp: [['cat dossier.txt'], ['cupp -i', 'Daniel', 'Carter', 'danny', '23052001', 'Simba', 'Hollis', 'n', 'n', 'n'], ['fcrackzip -u -D -p daniel.txt report.zip'], ['unzip -P Simba2001 report.zip']],
+    crunch: [['cat note.txt'], ['crunch 1 2 ab'], ['crunch 6 6 -t node%% -o list.txt'], ['fcrackzip -u -D -p list.txt evidence.zip'], ['unzip -P node42 evidence.zip']],
   };
   for (const [id, script] of Object.entries(scripts)) {
     const m = missions.find((x) => x.id === id);
@@ -301,6 +304,25 @@ check('ls -l shows sizes and times', () => assert.match(text(sh2().run('ls -l Do
     s.run('mkdir case');
     assert.ok(!mole.done(s.run('echo "Dana Price" > case/mole.txt').event, machine.fs));
     assert.ok(mole.done(s.run('echo "Felix Morrow" > case/mole.txt').event, machine.fs));
+  });
+  const breakin = missions.find((x) => x.id === 'breakin');
+  check('breakin: full solve (explore → cupp → crack → unzip)', () => {
+    const machine = buildMachine(breakin.machine()); const s = createShell(machine);
+    const t = (c) => text(s.run(c));
+    // the owner's details are discoverable, some hidden
+    assert.match(t('cat Documents/resume.txt'), /Marcus Hale/i);
+    assert.match(t('cat Documents/resume.txt'), /Ace/);
+    assert.match(t('cat Pictures/dog.txt'), /Rex/);
+    assert.match(t('ls -a'), /\.private/);
+    assert.match(t('cat .private/id-scan.txt'), /1996/);
+    // build the wordlist from what we found
+    s.run('cupp -i');
+    for (const a of ['Marcus', 'Hale', 'Ace', '09111996', 'Rex', '', 'n', 'n', 'n']) s.run(a);
+    assert.match(t('cat marcus.txt'), /Rex1996/);
+    // crack, then open — done only fires on the unzip of the right archive
+    assert.match(t('fcrackzip -u -D -p marcus.txt secret.zip'), /Rex1996/);
+    assert.ok(!breakin.done(s.run('fcrackzip -u -D -p marcus.txt secret.zip').event));
+    assert.ok(breakin.done(s.run('unzip -P Rex1996 secret.zip').event));
   });
 }
 console.log(`\n${count} checks passed`);
