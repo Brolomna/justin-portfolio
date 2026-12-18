@@ -68,7 +68,6 @@ const panel = createPanel({
   onClose: () => term.focus(),
   onSubmit: (line) => submit(line),
 });
-const base = (p) => String(p).split('/').pop();
 
 // ------------------------------------------------------------------ world
 // Renderer order: WebGL 3D -> Canvas 2D (same world, drawn without the GPU) -> text map.
@@ -227,13 +226,9 @@ function syncPanel(event, res, awaiting) {
     panel.prompt({ title: ui.title, tag: ui.tag, label: awaiting.label, secret: awaiting.secret });
     return;
   }
-  if (res.ok && event.type === 'cat' && event.path && !event.redirect && !state.machine.fs.get(event.path)?.image) {
-    panel.text({ title: base(event.path), content: event.content, tag: 'cat' });
-  } else if (res.ok && event.type === 'gpg-decrypt' && event.content && !event.out) {
-    panel.text({ title: base(event.path), content: event.content, tag: 'gpg -d' });
-  } else if (res.ok && event.type === 'image') {
-    panel.image({ name: event.name || base(event.path), image: event.image });
-  } else if (event.type === 'man' && event.page) {
+  // `cat` text, decrypted text and opened photos render as in-world holograms;
+  // only the man page (reference) stays in the side panel.
+  if (event.type === 'man' && event.page) {
     panel.man({ name: event.name, page: event.page });
   } else if (event.type !== 'noop') {
     panel.close();
@@ -510,7 +505,7 @@ async function boot() {
     if (t.closest?.('input, textarea, button, a, [contenteditable]')) return;
     if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) term.focus();
   });
-  $('stage').addEventListener('click', () => world.closeHologram());
+  $('stage').addEventListener('click', () => { if (world?.draggedHologram?.()) return; world.closeHologram(); });
   $('terminal').addEventListener('mouseup', () => {
     if (!window.getSelection()?.toString()) term.focus();
   });

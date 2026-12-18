@@ -62,6 +62,15 @@ export class CanvasWorld {
     }));
     this.onResize = () => this.resize();
     window.addEventListener('resize', this.onResize);
+    // scroll a long hologram (wheel on desktop, drag on touch)
+    this.onHoloWheel = (e) => { if (this.holo?.scrollable) { if (this.scrollHologram(e.deltaY > 0 ? 1 : -1)) e.preventDefault(); } };
+    this.onHoloDown = (e) => { if (this.holo?.scrollable) { this._holoDrag = { y: e.clientY, off: this.holo.offset }; this._holoMoved = false; } };
+    this.onHoloDrag = (e) => { const d = this._holoDrag, h = this.holo; if (!d || !h) return; const next = Math.max(0, Math.min(h.lines.length - h.visibleLines, Math.round(d.off - (e.clientY - d.y) / 22))); if (next !== h.offset) { h.offset = next; this._holoMoved = true; } };
+    this.onHoloUp = () => { this._holoDrag = null; };
+    this.canvas.addEventListener('wheel', this.onHoloWheel, { passive: false });
+    this.canvas.addEventListener('pointerdown', this.onHoloDown);
+    window.addEventListener('pointermove', this.onHoloDrag);
+    window.addEventListener('pointerup', this.onHoloUp);
     this.resize();
     this.start = performance.now();
     this.running = true;
@@ -264,9 +273,12 @@ export class CanvasWorld {
   }
 
   // ------------------------------------------------------------- hologram
-  openHologram(path, content, tag = 'cat') {
+  openHologram(path, content, tag = 'cat', opts = {}) {
     const rec = this.objects.get(path);
-    this.holo = { tag, name: path.split('/').pop(), lines: wrap(content, 46), color: rec ? rec.color : rgb('#c9fff0'), k: 0 };
+    const image = opts.image || null;
+    const lines = image ? [] : wrap(String(content ?? ''), 46);
+    const visibleLines = Math.min(lines.length, 12);
+    this.holo = { tag, name: opts.name || path.split('/').pop(), lines, color: rec ? rec.color : rgb('#c9fff0'), k: 0, image, offset: 0, visibleLines, scrollable: !image && lines.length > visibleLines };
     const h = this.holo;
     if (rec) {
       rec.flying = 1;
@@ -301,16 +313,16 @@ export class CanvasWorld {
       }
       case 'gpg-decrypt': {
         this.ring(here.pos, '#ffc45c', { radius: 8, dur: 1000 });
-        if (!event.out) this.flash(this.objects.get(event.path), '#ffc45c', 900);
+        if (event.content != null && !event.out) this.openHologram(event.path, event.content, 'gpg -d');
+        else if (!event.out) this.flash(this.objects.get(event.path), '#ffc45c', 900);
         break;
       }
       case 'image': {
         this.ring(here.pos, '#ff9ad2', { radius: 9, dur: 1000 });
-        this.flash(this.objects.get(event.path), '#ff9ad2', 1100);
+        this.openHologram(event.path, null, 'display', { image: event.image, name: event.name });
         break;
       }
       case 'man': break;
-      }
       case 'grep': case 'find': case 'head': case 'tail': case 'wc': case 'sort': case 'base64': case 'sha256sum': case 'history': case 'echo': case 'whoami': case 'hostname': case 'date': {
         this.ring(here.pos, '#00cfff', { radius: 10, dur: 900, width: 1.5 });
         for (const f of [...(event.files || []), ...(event.found || [])].slice(0, 12)) this.flash(this.objects.get(f), '#00cfff', 800);
@@ -385,7 +397,8 @@ export class CanvasWorld {
       }
       case 'cat': {
         for (const f of event.files || []) this.flash(this.objects.get(f.path), 'white', 700);
-        if (event.path && !event.redirect) this.ring(here.pos, '#00cfff', { radius: 9, dur: 800 });
+        if (event.path && !event.redirect && event.content != null) this.openHologram(event.path, event.content, 'cat');
+        else if (event.path && !event.redirect) this.ring(here.pos, '#00cfff', { radius: 9, dur: 800 });
         break;
       }
       case 'error': {
@@ -750,10 +763,13 @@ export class CanvasWorld {
     const px = Math.max(13, Math.min(18, w / 30));
     const lh = px * 1.55;
     const head = px * 2.6;
-    const ph = head + px * 1.4 + h.lines.length * lh;
+    const shownLines = h.image ? 0 : (h.scrollable ? h.visibleLines : h.lines.length);
+    const bodyH = h.image ? w * 0.6 : (px * 1.4 + shownLines * lh + px * 0.8);
+    const ph = head + bodyH;
     const x = left + (areaW - w) / 2;
     const cy = top + (this.H - top - bottom) * 0.42;
     const y = cy - (ph * h.k) / 2;
+    h._hit = { x, y, w, ph };
     ctx.save();
     ctx.globalAlpha = Math.min(1, h.k * 1.6);
     ctx.beginPath();
@@ -765,18 +781,73 @@ export class CanvasWorld {
     ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(x + 1, y + 1, w - 2, head - 6);
     ctx.font = `600 ${px}px "JetBrains Mono", ui-monospace, monospace`;
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = rgba(h.color, 1); ctx.fillText(`▤ ${h.name}`, x + px * 1.2, y + head / 2 - 2);
+    ctx.fillStyle = rgba(h.color, 1); ctx.fillText(`${h.image ? '▦' : '▤'} ${h.name}`, x + px * 1.2, y + head / 2 - 2);
     ctx.fillStyle = 'rgba(201,255,240,0.5)'; ctx.textAlign = 'right'; ctx.fillText(h.tag || 'cat', x + w - px * 1.2, y + head / 2 - 2); ctx.textAlign = 'left';
-    ctx.font = `400 ${px}px "JetBrains Mono", ui-monospace, monospace`;
-    ctx.fillStyle = '#eafff8';
-    h.lines.forEach((l, i) => ctx.fillText(l, x + px * 1.4, y + head + px * 0.6 + i * lh + lh / 2));
+    if (h.image) {
+      this.drawHoloImage(ctx, h, x, y + head, w, bodyH, px);
+    } else {
+      ctx.font = `400 ${px}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.fillStyle = '#eafff8';
+      const start = h.offset, end = Math.min(h.lines.length, start + shownLines);
+      for (let i = start; i < end; i++) ctx.fillText(h.lines[i], x + px * 1.4, y + head + px * 0.8 + (i - start) * lh + lh / 2);
+      if (h.scrollable) {
+        const tX = x + w - px * 0.9, tY = y + head + px * 0.4, tH = bodyH - px * 1.2;
+        ctx.fillStyle = 'rgba(255,255,255,0.1)'; roundRect(ctx, tX, tY, 5, tH, 3); ctx.fill();
+        const maxOff = h.lines.length - shownLines;
+        const thH = Math.max(22, tH * (shownLines / h.lines.length));
+        const thY = tY + (tH - thH) * (maxOff ? h.offset / maxOff : 0);
+        ctx.fillStyle = rgba(h.color, 0.7); roundRect(ctx, tX, thY, 5, thH, 3); ctx.fill();
+      }
+    }
     ctx.restore();
+  }
+
+  drawHoloImage(ctx, h, x, y, w, bh, px) {
+    const img = h.image;
+    const pad = px * 0.6;
+    const ix = x + pad, iy = y, iw = w - pad * 2, ih = bh - pad;
+    const tone = img.tone || ['#2a5b7a', '#0d2136'];
+    ctx.save();
+    roundRect(ctx, ix, iy, iw, ih, 12); ctx.clip();
+    const g = ctx.createLinearGradient(ix, iy, ix, iy + ih);
+    g.addColorStop(0, tone[0]); g.addColorStop(1, tone[1]);
+    ctx.fillStyle = g; ctx.fillRect(ix, iy, iw, ih);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `${Math.round(ih * 0.4)}px serif`;
+    ctx.fillText(img.subject || '🖼️', ix + iw / 2, iy + ih * 0.4);
+    if (img.banner) {
+      const by = iy + ih * 0.66;
+      ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(ix, by - px, iw, px * 1.9);
+      ctx.font = `600 ${Math.round(px * 0.95)}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.fillStyle = '#ffe9a8'; ctx.fillText(img.banner, ix + iw / 2, by);
+    }
+    if (img.caption) {
+      ctx.font = `400 ${Math.round(px * 0.9)}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillText(img.caption, ix + iw / 2, iy + ih - px);
+    }
+    ctx.restore();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  }
+
+  draggedHologram() { const m = this._holoMoved; this._holoMoved = false; return m; }
+
+  scrollHologram(dir) {
+    const h = this.holo;
+    if (!h || !h.scrollable) return false;
+    const maxOff = h.lines.length - h.visibleLines;
+    const next = Math.max(0, Math.min(maxOff, h.offset + dir));
+    if (next === h.offset) return false;
+    h.offset = next; return true;
   }
 
   dispose() {
     this.running = false;
     cancelAnimationFrame(this.raf);
     window.removeEventListener('resize', this.onResize);
+    this.canvas.removeEventListener('wheel', this.onHoloWheel);
+    this.canvas.removeEventListener('pointerdown', this.onHoloDown);
+    window.removeEventListener('pointermove', this.onHoloDrag);
+    window.removeEventListener('pointerup', this.onHoloUp);
     this.canvas.remove();
   }
 }

@@ -44,9 +44,18 @@ export class FallbackWorld {
   react(event, view) {
     this.render(view);
     this.closeHologram();
-    if (event.type === 'cat') {
+    if (event.type === 'cat' && event.path && !event.redirect && event.content != null) {
       this.file.hidden = false;
       this.file.innerHTML = `<strong>${escapeHtml(event.path.split('/').pop())}</strong><pre>${escapeHtml(event.content)}</pre>`;
+    }
+    if (event.type === 'gpg-decrypt' && event.content != null && !event.out) {
+      this.file.hidden = false;
+      this.file.innerHTML = `<strong>${escapeHtml((event.path || '').split('/').pop())} · gpg -d</strong><pre>${escapeHtml(event.content)}</pre>`;
+    }
+    if (event.type === 'image' && event.image) {
+      const img = event.image;
+      this.file.hidden = false;
+      this.file.innerHTML = `<strong>${escapeHtml(event.name || (event.path || '').split('/').pop())}</strong><pre>${escapeHtml([img.subject || '🖼️', img.caption, img.banner, img.alt].filter(Boolean).join('\n'))}</pre>`;
     }
     if (event.type === 'error') { this.container.classList.add('warn'); setTimeout(() => this.container.classList.remove('warn'), 600); }
     return Promise.resolve();

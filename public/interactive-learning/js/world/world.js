@@ -114,6 +114,15 @@ export class World {
     this.buildEnvironment();
     this.onResize = () => this.resize();
     window.addEventListener('resize', this.onResize);
+    // scrolling a long hologram (wheel on desktop, drag on touch)
+    this.onHoloWheel = (e) => { if (this.holoState?.scrollable) { if (this.scrollHologram(e.deltaY > 0 ? 1 : -1)) e.preventDefault(); } };
+    this.onHoloDown = (e) => { if (this.holoState?.scrollable) { this._holoDrag = { y: e.clientY, off: this.holoState.offset }; this._holoMoved = false; } };
+    this.onHoloDrag = (e) => { const d = this._holoDrag, s = this.holoState; if (!d || !s) return; const next = Math.max(0, Math.min(s.lines.length - s.visibleLines, Math.round(d.off - (e.clientY - d.y) / 26))); if (next !== s.offset) { s.offset = next; this._holoMoved = true; this.drawHologram(); } };
+    this.onHoloUp = () => { this._holoDrag = null; };
+    this.renderer.domElement.addEventListener('wheel', this.onHoloWheel, { passive: false });
+    this.renderer.domElement.addEventListener('pointerdown', this.onHoloDown);
+    window.addEventListener('pointermove', this.onHoloDrag);
+    window.addEventListener('pointerup', this.onHoloUp);
     this.resize();
     this.clock = new THREE.Clock();
     this.running = true;
@@ -626,32 +635,31 @@ export class World {
   }
 
   // ---------------------------------------------------------------- hologram
-  openHologram(path, content, tag = 'cat') {
+  openHologram(path, content, tag = 'cat', opts = {}) {
     this.closeHologram(true);
     const rec = this.objects.get(path);
-    const lines = [];
-    for (const raw of content.split('\n')) {
-      if (raw.length <= 46) { lines.push(raw); continue; }
-      let rest = raw;
-      while (rest.length > 46) { const cut = rest.lastIndexOf(' ', 46) > 10 ? rest.lastIndexOf(' ', 46) : 46; lines.push(rest.slice(0, cut)); rest = rest.slice(cut).trimStart(); }
-      lines.push(rest);
-    }
+    const color = rec?.color || '#c9fff0';
+    const name = opts.name || path.split('/').pop();
+    const image = opts.image || null;
     const W = 1024, lh = 52, pad = 56, head = 86;
-    const H = head + pad + lines.length * lh + pad * 0.6;
+    // wrap text (unless this is a photo)
+    const lines = [];
+    if (!image) {
+      for (const raw of String(content ?? '').split('\n')) {
+        if (raw.length <= 46) { lines.push(raw); continue; }
+        let rest = raw;
+        while (rest.length > 46) { const cut = rest.lastIndexOf(' ', 46) > 10 ? rest.lastIndexOf(' ', 46) : 46; lines.push(rest.slice(0, cut)); rest = rest.slice(cut).trimStart(); }
+        lines.push(rest);
+      }
+    }
+    const maxVisible = 13;                 // scroll past this many lines
+    const scrollable = !image && lines.length > maxVisible;
+    const visibleLines = image ? 0 : Math.min(lines.length, maxVisible);
+    const bodyH = image ? Math.round(W * 0.62) : (pad + visibleLines * lh + pad * 0.6);
+    const H = head + bodyH;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const ctx = c.getContext('2d');
-    const color = rec?.color || '#c9fff0';
-    ctx.fillStyle = 'rgba(4,16,20,0.9)';
-    ctx.beginPath(); ctx.roundRect(2, 2, W - 4, H - 4, 26); ctx.fill();
-    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.globalAlpha = 0.8; ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(2, 2, W - 4, head);
-    ctx.font = '600 30px "JetBrains Mono", ui-monospace, monospace';
-    ctx.fillStyle = color; ctx.fillText(`▤ ${path.split('/').pop()}`, pad * 0.7, 54);
-    ctx.fillStyle = 'rgba(201,255,240,0.5)'; ctx.textAlign = 'right'; ctx.fillText(tag, W - pad * 0.7, 54); ctx.textAlign = 'left';
-    ctx.font = '400 34px "JetBrains Mono", ui-monospace, monospace';
-    ctx.fillStyle = '#eafff8';
-    lines.forEach((l, i) => ctx.fillText(l, pad, head + pad + i * lh));
     const tex = new THREE.CanvasTexture(c);
     crispText(tex);
     const width = 5.4;
@@ -665,6 +673,8 @@ export class World {
     mesh.lookAt(this.camera.position);
     this.fxGroup.add(mesh);
     this.holo = mesh;
+    this.holoState = { ctx, tex, W, H, lh, pad, head, color, name, tag, lines, image, visibleLines, scrollable, offset: 0 };
+    this.drawHologram();
     // the file object flies toward the hologram, then the document unfolds
     if (rec) {
       const start = rec.group.position.clone();
@@ -678,10 +688,88 @@ export class World {
     this.tween(700, (k) => { const e = easeOut(k); mesh.scale.set(0.6 + 0.4 * e, 0.05 + 0.95 * e, 1); mesh.material.opacity = Math.min(1, k * 1.6); }, rec ? 420 : 0);
   }
 
+  drawHologram() {
+    const s = this.holoState; if (!s) return;
+    const { ctx, W, H, head, pad, color, name, tag } = s;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(4,16,20,0.9)';
+    ctx.beginPath(); ctx.roundRect(2, 2, W - 4, H - 4, 26); ctx.fill();
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.globalAlpha = 0.8; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(2, 2, W - 4, head);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '600 30px "JetBrains Mono", ui-monospace, monospace';
+    ctx.fillStyle = color; ctx.fillText(`${s.image ? '▦' : '▤'} ${name}`, pad * 0.7, 54);
+    ctx.fillStyle = 'rgba(201,255,240,0.5)'; ctx.textAlign = 'right'; ctx.fillText(tag, W - pad * 0.7, 54); ctx.textAlign = 'left';
+    if (s.image) this.drawHoloImage(s);
+    else this.drawHoloText(s);
+    s.tex.needsUpdate = true;
+  }
+
+  drawHoloText(s) {
+    const { ctx, W, H, lh, pad, head } = s;
+    const start = s.offset, end = Math.min(s.lines.length, start + s.visibleLines);
+    ctx.font = '400 34px "JetBrains Mono", ui-monospace, monospace';
+    ctx.fillStyle = '#eafff8';
+    for (let i = start; i < end; i++) ctx.fillText(s.lines[i], pad, head + pad + (i - start) * lh);
+    if (s.scrollable) {
+      const tX = W - 24, tY = head + 16, tH = (H - head) - 46;
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.beginPath(); ctx.roundRect(tX, tY, 8, tH, 4); ctx.fill();
+      const maxOff = s.lines.length - s.visibleLines;
+      const thumbH = Math.max(30, tH * (s.visibleLines / s.lines.length));
+      const thumbY = tY + (tH - thumbH) * (maxOff ? s.offset / maxOff : 0);
+      ctx.globalAlpha = 0.7; ctx.fillStyle = s.color;
+      ctx.beginPath(); ctx.roundRect(tX, thumbY, 8, thumbH, 4); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.font = '400 20px "JetBrains Mono", ui-monospace, monospace';
+      ctx.fillStyle = 'rgba(201,255,240,0.45)'; ctx.textAlign = 'right';
+      ctx.fillText('scroll ↕', W - pad * 0.7, H - 18); ctx.textAlign = 'left';
+    }
+  }
+
+  drawHoloImage(s) {
+    const img = s.image;
+    const { ctx, W, H, head } = s;
+    const x0 = 22, y0 = head + 14, w = W - 44, h = H - head - 28;
+    const tone = img.tone || ['#2a5b7a', '#0d2136'];
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 18); ctx.clip();
+    const g = ctx.createLinearGradient(x0, y0, x0, y0 + h);
+    g.addColorStop(0, tone[0]); g.addColorStop(1, tone[1]);
+    ctx.fillStyle = g; ctx.fillRect(x0, y0, w, h);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '200px serif';
+    ctx.fillText(img.subject || '🖼️', x0 + w / 2, y0 + h * 0.4);
+    if (img.banner) {
+      const by = y0 + h * 0.64;
+      ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(x0, by - 36, w, 58);
+      ctx.textBaseline = 'middle';
+      ctx.font = '600 30px "JetBrains Mono", ui-monospace, monospace';
+      ctx.fillStyle = '#ffe9a8'; ctx.fillText(img.banner, x0 + w / 2, by - 7);
+    }
+    if (img.caption) {
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = '400 28px "JetBrains Mono", ui-monospace, monospace';
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillText(img.caption, x0 + w / 2, y0 + h - 26);
+    }
+    ctx.restore();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+
+  draggedHologram() { const m = this._holoMoved; this._holoMoved = false; return m; }
+
+  scrollHologram(dir) {
+    const s = this.holoState;
+    if (!this.holo || !s || !s.scrollable) return false;
+    const maxOff = s.lines.length - s.visibleLines;
+    const next = Math.max(0, Math.min(maxOff, s.offset + dir));
+    if (next === s.offset) return false;
+    s.offset = next; this.drawHologram(); return true;
+  }
+
   closeHologram(instant = false) {
     const m = this.holo;
-    if (!m) return;
-    this.holo = null;
+    if (!m) { this.holoState = null; return; }
+    this.holo = null; this.holoState = null; this._holoDrag = null;
     const ret = this.holoReturn; this.holoReturn = null;
     if (instant) { this.dropFx(m); ret?.(); return; }
     this.tween(260, (k) => { m.material.opacity = 1 - k; m.scale.y = 1 - 0.9 * k; }, 0, () => { this.dropFx(m); ret?.(); });
@@ -714,15 +802,16 @@ export class World {
         break;
       }
       case 'gpg-decrypt': {
-        // the decrypted text opens in the GUI panel; here we just pulse the file
+        // the decrypted text unfolds as a hologram
         this.ringPulse(here, '#ffc45c', { radius: 8, dur: 1000, width: 0.2 });
-        if (!event.out) this.flashRecord(this.objects.get(event.path), '#ffc45c', 900);
+        if (event.content != null && !event.out) this.openHologram(event.path, event.content, 'gpg -d');
+        else if (!event.out) this.flashRecord(this.objects.get(event.path), '#ffc45c', 900);
         break;
       }
       case 'image': {
-        // an image opened with `display`: the file glows, the picture shows in the panel
+        // an image opened with `display` shows as a holographic photo
         this.ringPulse(here, '#ff9ad2', { radius: 9, dur: 1000, width: 0.18 });
-        this.flashRecord(this.objects.get(event.path), '#ff9ad2', 1100);
+        this.openHologram(event.path, null, 'display', { image: event.image, name: event.name });
         break;
       }
       case 'man': break; // the manual page lives entirely in the GUI panel
@@ -810,9 +899,10 @@ export class World {
         break;
       }
       case 'cat': {
-        // the file's text opens in the GUI panel; the world just lights the file(s) up
+        // the file's text unfolds as a hologram; the world lights the file(s) up
         for (const f of event.files || []) this.flashRecord(this.objects.get(f.path), '#ffffff', 700);
-        if (event.path && !event.redirect) this.ringPulse(here, '#00cfff', { radius: 9, dur: 800, width: 0.14 });
+        if (event.path && !event.redirect && event.content != null) this.openHologram(event.path, event.content, 'cat');
+        else if (event.path && !event.redirect) this.ringPulse(here, '#00cfff', { radius: 9, dur: 800, width: 0.14 });
         break;
       }
       case 'error': {
@@ -885,6 +975,10 @@ export class World {
     this.running = false;
     cancelAnimationFrame(this.raf);
     window.removeEventListener('resize', this.onResize);
+    this.renderer.domElement.removeEventListener('wheel', this.onHoloWheel);
+    this.renderer.domElement.removeEventListener('pointerdown', this.onHoloDown);
+    window.removeEventListener('pointermove', this.onHoloDrag);
+    window.removeEventListener('pointerup', this.onHoloUp);
     this.clearWorld();
     this.disposeTree(this.scene);
     for (const v of Object.values(this.shared)) v.dispose?.();
